@@ -1,0 +1,121 @@
+# CI của vCraft – chạy trên mọi pull request và mỗi lần đẩy lên main.
+#
+# Hai việc chạy song song:
+# - Kiểm tra mã: ESLint, kiểm tra kiểu TypeScript, unit test Vitest.
+# - Build và chạy thử: PostgreSQL 16 như docker-compose.yml, áp migration lên CSDL trống, kiểm tra schema.prisma
+#   khớp migration, nạp dữ liệu mẫu, build production, mở máy chủ rồi chạy scripts/smoke.mjs (trang chính,
+#   chuyển hướng đăng nhập, ba vai demo, phòng báo giá giữ huy hiệu Optimistic Lock và sáu trạng thái).
+#
+# Không cần secret nào: khóa mã hóa sinh ngẫu nhiên cho từng lượt, trợ lý AI tự chạy chế độ tra cứu cục bộ.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Một PR chỉ giữ lượt chạy mới nhất; các lượt trên main chạy đủ để mỗi commit đều có kết quả.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+  CHECKPOINT_DISABLE: "1" # Prisma CLI không gọi kiểm tra phiên bản mới
+
+jobs:
+  kiem-tra:
+    name: Kiểm tra mã
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Cài gói (npm ci, sinh Prisma Client)
+        run: npm ci
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Kiểm tra kiểu TypeScript
+        run: npm run typecheck
+
+      - name: Unit test (Vitest)
+        run: npm test
+
+  build:
+    name: Build và chạy thử
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: vcraft
+          POSTGRES_PASSWORD: vcraft
+          POSTGRES_DB: vcraft
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U vcraft -d vcraft"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://vcraft:vcraft@localhost:5432/vcraft?schema=public
+      APP_URL: http://localhost:3000
+      DEMO_MODE: "true"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Cài gói (npm ci, sinh Prisma Client)
+        run: npm ci
+
+      - name: Khóa mã hóa dùng một lần cho lượt chạy
+        run: |
+          key="$(openssl rand -base64 32)"
+          echo "::add-mask::$key"
+          echo "DATA_ENCRYPTION_KEY=$key" >> "$GITHUB_ENV"
+
+      - name: Áp migration lên CSDL trống
+        run: npx prisma migrate deploy
+
+      - name: Kiểm tra schema.prisma khớp migration
+        run: npx prisma migrate diff --from-url "$DATABASE_URL" --to-schema-datamodel prisma/schema.prisma --exit-code
+
+      - name: Nạp dữ liệu mẫu
+        run: npm run db:seed
+
+      - name: Bộ đệm build Next.js
+        uses: actions/cache@v6
+        with:
+          path: .next/cache
+          key: nextjs-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**', 'next.config.ts', 'postcss.config.mjs') }}
+          restore-keys: |
+            nextjs-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+
+      - name: Build production
+        run: npm run build
+
+      - name: Chạy thử các trang chính
+        run: |
+          npm run start -- --port 3000 > next-start.log 2>&1 &
+          npm run smoke
+
+      - name: Nhật ký máy chủ khi chạy thử lỗi
+        if: failure()
+        run: cat next-start.log || true

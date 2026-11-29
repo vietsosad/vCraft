@@ -8,6 +8,8 @@ Triển lãm số · Truy xuất nguồn gốc bằng QR · Bản đồ làng ng
 
 Bài tập lớn INT3306 – Phát triển ứng dụng web · Học kỳ Fall 2026
 
+[![CI](https://github.com/vietsosad/vDraft/actions/workflows/ci.yml/badge.svg)](https://github.com/vietsosad/vDraft/actions/workflows/ci.yml)
+
 </div>
 
 ---
@@ -95,9 +97,10 @@ Ba vai trò làm việc ở **ba khu riêng**, mỗi khu có cổng đăng nhậ
 ## 5. Cấu trúc thư mục
 
 ```text
+.github/workflows/      ci.yml – CI trên GitHub Actions (kiểm tra mã; build với PostgreSQL và chạy thử)
 prisma/                 schema.prisma, migrations, seed.ts (dữ liệu mẫu Bát Tràng)
 public/seed/            89 ảnh tư liệu đã tối ưu + manifest.json (ghi công): xưởng, hiện vật bảo tàng, Con đường gốm sứ, sông Hồng khoảng 1915
-scripts/                fetch-seed-images.ts – tải lại ảnh mẫu từ Wikimedia Commons
+scripts/                fetch-seed-images.ts – tải lại ảnh mẫu từ Wikimedia Commons; smoke.mjs – chạy thử sau build
 src/
   app/                  trang (Server Components) và REST API (app/api/**/route.ts)
     api/                auth, products, workshops, quotes, bids, bookings, reviews, favorites, account, me/*, admin/*, upload, chat
@@ -162,9 +165,25 @@ Các xưởng và nghệ nhân trong dữ liệu mẫu là **hư cấu**, đặt
 | `npm run dev` / `build` / `start` | Phát triển / build / chạy production |
 | `npm run typecheck` · `npm run lint` | Kiểm tra kiểu · ESLint |
 | `npm test` | Unit test (Vitest) |
+| `npm run smoke` | Chạy thử máy chủ đang chạy ở `localhost:3000`: trang chính, chuyển hướng đăng nhập, ba vai demo, phòng báo giá (cần dữ liệu mẫu và `DEMO_MODE=true`) |
 | `npm run db:seed` | Nạp lại dữ liệu mẫu (xóa sạch trước, chạy lại bao nhiêu lần cũng được) |
 | `npm run db:reset` | Xóa CSDL, migrate lại và seed |
 | `npm run images:fetch` | Tải lại ảnh mẫu từ Wikimedia Commons |
+
+### CI trên GitHub
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) chạy trên mọi pull request và mỗi lần đẩy lên `main`, gồm hai việc song song trên Node theo [`.nvmrc`](.nvmrc):
+
+- **Kiểm tra mã:** `npm run lint`, `npm run typecheck`, `npm test`.
+- **Build và chạy thử:** PostgreSQL 16 như `docker-compose.yml`; áp migration lên CSDL trống và kiểm tra `schema.prisma` khớp migration (`prisma migrate diff --exit-code`, quên tạo migration là đỏ); nạp dữ liệu mẫu; `npm run build`; mở máy chủ rồi `npm run smoke`. Bước chạy thử giữ yêu cầu của đề bài: phòng báo giá phải còn huy hiệu `Record vN · Optimistic Lock` và đủ sáu trạng thái.
+
+CI không cần secret: khóa mã hóa sinh ngẫu nhiên cho từng lượt chạy, trợ lý AI tự dùng chế độ tra cứu cục bộ. Chạy lại đúng các bước ấy trên máy trước khi mở pull request:
+
+```bash
+npm run lint && npm run typecheck && npm test
+npm run build && npm start        # cửa sổ 1
+npm run smoke                     # cửa sổ 2
+```
 
 ## 8. Ánh xạ barem
 
