@@ -51,7 +51,7 @@ function NavMarker({ pathname }: { pathname: string }) {
       const active = nav.querySelector<HTMLElement>('[aria-current="page"]');
       if (!active?.offsetWidth) { delete nav.dataset.vach; return; }
       vach.style.setProperty("--x", `${active.offsetLeft + 11}px`);
-      vach.style.setProperty("--w", `${Math.max(0, active.offsetWidth - 22)}px`);
+      vach.style.setProperty("--w", String(Math.max(0, active.offsetWidth - 22)));
       nav.dataset.vach = "";
     };
     place();
@@ -77,7 +77,17 @@ export function LangShell({ user, badges = {}, children }: { user: ShellUser; ba
   const zone = ZONES[user.role];
   const pathname = usePathname();
   const [more, setMore] = useState(false);
+  const giam = useReducedMotion();
+  const dongKhac = useRef<HTMLButtonElement>(null);
   useEffect(() => setMore(false), [pathname]);
+  // Tấm "Khác": mở ra thì đưa tiêu điểm vào nút Đóng, Esc để đóng
+  useEffect(() => {
+    if (!more) return;
+    dongKhac.current?.focus();
+    const onKey = (e: globalThis.KeyboardEvent) => { if (e.key === "Escape") setMore(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [more]);
 
   const count = (l: ZoneLink) => (l.badgeKey ? badges[l.badgeKey] ?? 0 : 0);
   const top = TOP.map((h) => zone.nav.find((n) => n.href === h)!).filter(Boolean);
@@ -95,7 +105,7 @@ export function LangShell({ user, badges = {}, children }: { user: ShellUser; ba
             <LogoMark tone="lam" className="size-10 transition-transform duration-500 group-hover:-rotate-6" />
             <span className="flex min-w-0 flex-col leading-tight">
               <span className="font-serif text-[1.45rem] font-extrabold giong-ke">v<span className="text-datnung">Craft</span></span>
-              <span className="truncate text-[13px] text-tro">Đường làng của {firstName}</span>
+              <span className="truncate text-[13px] text-tro max-[399px]:hidden">Đường làng của {firstName}</span>
             </span>
           </Link>
           <nav aria-label="Các điểm dừng trên đường làng" className="nav-lang ml-2 hidden flex-1 items-center gap-0.5 xl:flex">
@@ -180,27 +190,29 @@ export function LangShell({ user, badges = {}, children }: { user: ShellUser; ba
 
       <AnimatePresence>
         {more && (
-          <motion.div className="fixed inset-0 z-[60] lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          <motion.div className="fixed inset-0 z-[60] lg:hidden" initial={giam ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={giam ? { opacity: 1 } : { opacity: 0 }} transition={{ duration: giam ? 0 : 0.18 }}>
             <button className="absolute inset-0 bg-dem/55" aria-label="Đóng" onClick={() => setMore(false)} />
             <motion.div
               role="dialog"
               aria-label="Các điểm dừng khác"
-              initial={{ y: "100%" }}
+              aria-modal="true"
+              initial={giam ? false : { y: "100%" }}
               animate={{ y: 0 }}
-              exit={{ y: "100%" }}
-              transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
+              exit={giam ? { y: 0 } : { y: "100%" }}
+              transition={giam ? { duration: 0 } : { duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
               className="absolute inset-x-0 bottom-0 rounded-t-[16px] border-t border-vua bg-nga pb-[env(safe-area-inset-bottom)]"
             >
               <div className="flex items-center justify-between px-4 pb-1 pt-3">
-                <p className="font-serif text-[1.25rem] font-bold giong-ke">Đường làng của {firstName}</p>
-                <button onClick={() => setMore(false)} className="grid size-11 place-items-center rounded-[6px] hover:bg-nga-dam" aria-label="Đóng"><X className="size-5" /></button>
+                <p className="text-lg font-semibold">Đường làng của {firstName}</p>
+                <button ref={dongKhac} onClick={() => setMore(false)} className="grid size-11 place-items-center rounded-[6px] hover:bg-nga-dam" aria-label="Đóng"><X className="size-5" /></button>
               </div>
               <ul className="grid grid-cols-1 gap-1.5 p-3 pt-1">
                 {[...rest, { href: "/", label: "Trang triển lãm", icon: Globe } as ZoneLink].map((l, i) => (
-                  <motion.li key={l.href} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 + i * 0.04, ease: [0.16, 1, 0.3, 1] }}>
+                  <motion.li key={l.href} initial={giam ? false : { opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.03 + i * 0.03, duration: 0.2, ease: [0.16, 1, 0.3, 1] }}>
                     <Link href={l.href} aria-current={isActive(pathname, l) ? "page" : undefined} className="viec min-h-14 gap-3 py-2.5 aria-[current=page]:border-lam">
                       <span className="tile tile-lam grid size-10 shrink-0 place-items-center text-giay"><l.icon className="size-5" aria-hidden /></span>
                       <span className="flex-1 font-semibold">{l.label}</span>
+                      {isActive(pathname, l) && <span className="text-sm font-semibold text-lam">Đang xem</span>}
                       <Count n={count(l)} kind={l.badgeKey} />
                     </Link>
                   </motion.li>

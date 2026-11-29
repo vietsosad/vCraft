@@ -27,7 +27,7 @@ export function VillageScene({ heading, lead, actions, aside }: { heading: React
 
   return (
     <section aria-label="Bến làng gốm Bát Tràng" className="lang-scene md:h-[620px]" onPointerMove={move} onPointerLeave={() => setP({ x: 0, y: 0 })}>
-      <div className="canh-ve relative h-[300px] md:absolute md:inset-0 md:h-auto" aria-hidden>
+      <div className="canh-ve relative h-[clamp(168px,26svh,232px)] md:absolute md:inset-0 md:h-auto" aria-hidden>
         <svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 block size-full">
           <defs>
             <linearGradient id="lang-troi" x1="0" y1="0" x2="0" y2="1">
@@ -183,15 +183,18 @@ export function VillageScene({ heading, lead, actions, aside }: { heading: React
         </div>
       </div>
 
-      {/* lời chào */}
+      {/* màn sương màu trời sau cột chữ: cảnh vẫn hiện, chữ không phải đọc trên mái ngói */}
+      <div className="suong pointer-events-none absolute inset-0 hidden md:block" aria-hidden />
+
+      {/* lời chào, câu dẫn, nút cùng một trục trái; trên điện thoại thẻ xưởng đang mở đứng sau các nút */}
       <div className="relative md:h-full">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-start justify-between gap-6 px-4 pb-8 pt-6 md:px-6 md:pt-16">
-          <div className="gan-vien max-w-2xl">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 pb-8 pt-6 md:flex-row md:flex-wrap md:items-start md:justify-between md:px-6 md:pt-12">
+          <div className="max-w-2xl">
             {heading}
-            <div className="mt-4 max-w-xl text-[1.2rem] leading-[1.5] text-[var(--hero-soft)] md:text-[1.35rem]">{lead}</div>
-            {actions && <div className="mt-6 flex flex-wrap gap-2.5">{actions}</div>}
+            <div className="mt-4 max-w-[36rem] text-[1.125rem] leading-[1.55] text-[var(--hero-soft)] md:text-[1.3rem]">{lead}</div>
+            {actions && <div className="mt-6 flex flex-wrap gap-3">{actions}</div>}
           </div>
-          {aside && <div className="gan-vien md:mt-[210px]" style={{ animationDelay: ".25s" }}>{aside}</div>}
+          {aside && <div className="md:mt-[208px]">{aside}</div>}
         </div>
       </div>
     </section>
