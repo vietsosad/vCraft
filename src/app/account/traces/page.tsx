@@ -33,13 +33,13 @@ export default async function AccountTraces() {
         actions={<Link href="/scan" className={NUT.lam}><QrCode className="size-4" aria-hidden /> Quét tem QR</Link>}
       />
 
-      <div className="mx-auto max-w-7xl space-y-12 px-4 pb-16 pt-9 md:px-6">
+      <div className="mx-auto max-w-7xl space-y-12 px-4 pb-16 pt-8 md:px-6 md:pt-12">
         <Passport
           stamps={stamps}
           empty={empty}
           left={
             <>
-              <h2 className="font-serif text-[1.9rem] font-bold leading-tight giong-ke">
+              <h2 className="text-[1.375rem] font-semibold leading-snug">
                 {items.length ? `Sổ của ${firstName}: ${items.length} con triện` : `Sổ của ${firstName} còn trắng trang`}
               </h2>
               <p className="chu-so mt-3 max-w-md">
@@ -54,7 +54,7 @@ export default async function AccountTraces() {
 
         {items.length > 0 && (
           <section aria-labelledby="so-truy-xuat">
-            <h2 id="so-truy-xuat" className="mb-5 font-serif text-[1.6rem] font-bold leading-tight giong-ke">Từng trang trong sổ</h2>
+            <h2 id="so-truy-xuat" className="mb-4 text-xl font-semibold leading-snug md:text-[1.375rem]">Từng trang trong sổ</h2>
             <ul className="grid grid-cols-1 gap-5 lg:grid-cols-2">
               {items.map((t, i) => <li key={t.code} className="gan-vien" style={{ animationDelay: `${Math.min(i, 8) * 70}ms` }}><TraceCard t={t} /></li>)}
             </ul>

@@ -30,16 +30,16 @@ export default async function AccountNotifications() {
         lead={<p>{unread ? `${hoaDau(soChu(unread))} lá thư mới cập bến. ` : ""}Chào giá mới, lịch hẹn được xác nhận và tin từ Ban quản lý làng.</p>}
         actions={unread > 0 ? <MarkAllRead variant="outline" size="md" /> : undefined}
       />
-      <div className="mx-auto max-w-7xl space-y-10 px-4 pb-16 pt-9 md:px-6">
+      <div className="mx-auto max-w-7xl space-y-12 px-4 pb-16 pt-8 md:px-6 md:pt-12">
         {items.length === 0 ? (
-          <p className="font-serif text-[1.25rem] text-tro giong-ke">Chưa có thư nào. Lời mời chào giá, lịch hẹn được xác nhận và tin từ Ban quản lý sẽ cập bến ở đây.</p>
+          <p className="max-w-2xl text-tro">Chưa có thư nào. Lời mời chào giá, lịch hẹn được xác nhận và tin từ Ban quản lý sẽ cập bến ở đây.</p>
         ) : (
           [...groups.entries()].map(([day, list]) => (
             <section key={day} aria-labelledby={`ngay-${day}`}>
-              <h2 id={`ngay-${day}`} className="mb-3.5 flex flex-wrap items-baseline gap-x-3 font-serif text-[1.35rem] font-bold leading-tight giong-ke">
+              <h2 id={`ngay-${day}`} className="mb-4 flex flex-wrap items-baseline gap-x-3 text-lg font-semibold leading-snug">
                 {day} <span className="font-sans text-sm font-semibold text-tro">{list.length} thư</span>
               </h2>
-              <ul className="grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3">
+              <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
                 {list.map((n, i) => <li key={n.id} className="gan-vien" style={{ animationDelay: `${Math.min(i, 6) * 70}ms` }}><LetterCard n={n} /></li>)}
               </ul>
             </section>

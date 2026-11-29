@@ -21,7 +21,8 @@ export const dynamic = "force-dynamic";
 
 const nutChinh = "inline-flex min-h-[52px] items-center gap-2.5 rounded-[6px] bg-lam px-7 text-base font-semibold text-on shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_-2px_0_rgb(0_0_0/0.12),var(--shadow-soft)] transition hover:bg-lam-sang active:translate-y-px";
 const nutPhu = "inline-flex min-h-[52px] items-center gap-2.5 rounded-[6px] border border-muc/20 bg-su/75 px-7 text-base font-semibold text-muc backdrop-blur-sm transition hover:border-muc/45 hover:bg-su active:translate-y-px";
-const tieuDe = "font-serif text-[1.75rem] font-bold leading-tight giong-ke md:text-[1.9rem]";
+/** Tiêu đề nhóm của từng điểm dừng: chữ thao tác 20 → 22px, viết hoa đầu câu. */
+const tieuDe = "text-xl font-semibold leading-snug md:text-[1.375rem]";
 const lienKet = "inline-flex min-h-11 items-center gap-1.5 font-semibold text-lam hover:underline underline-offset-4";
 
 /** Đường làng: một buổi dạo làng gốm, sáu điểm dừng là sáu việc của khách với làng. */
@@ -121,8 +122,8 @@ export default async function VillageHome() {
     /* ---------- 1. Cổng làng: việc chờ bạn ---------- */
     <div key="cong" className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
       <div>
-        <h2 className="flex items-baseline gap-3.5">
-          <span className="font-display text-[4.2rem] leading-none text-lam dau-hieu">{tasks.length}</span>
+        <h2 className="flex items-baseline gap-3">
+          <span className="font-display text-[3.5rem] leading-none text-lam dau-hieu md:text-[4rem]">{tasks.length}</span>
           <span className={tieuDe}>{tasks.length ? "việc chờ bạn ở cổng làng" : "việc nào chờ bạn hôm nay"}</span>
         </h2>
         <p className="mt-3 max-w-md text-tro">
@@ -141,7 +142,7 @@ export default async function VillageHome() {
         </div>
       ) : (
         <div className="viec flex-col items-start gap-2 p-6">
-          <p className="font-serif text-[1.3rem] font-bold giong-ke">Cổng làng thong thả</p>
+          <p className="text-lg font-semibold">Cổng làng thong thả</p>
           <p className="text-tro">Muốn đặt gốm số lượng lớn cho sự kiện? Gửi một yêu cầu, các xưởng có sở trường sẽ chào giá kín để bạn so.</p>
           <Link href="/account/quotes/new" className={`mt-1 ${lienKet}`}>Tạo yêu cầu báo giá <ArrowGo className="size-4" /></Link>
         </div>
@@ -152,7 +153,7 @@ export default async function VillageHome() {
     <div key="lo" className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
       {featured ? <KilnDial q={featured} /> : (
         <div className="ke-then flex flex-col items-center gap-3 rounded-[12px] p-8 text-center shadow-lift">
-          <p className="font-serif text-[1.4rem] font-bold text-[#fffdf8] giong-ke">Lò đang nghỉ lửa</p>
+          <p className="text-xl font-semibold text-[#fffdf8]">Lò đang nghỉ lửa</p>
           <p className="max-w-xs text-sm text-[#e6d9bf]">Chưa có đơn nào đang chạy. Một yêu cầu mới sẽ nhóm lửa lò này.</p>
           <Link href="/account/quotes/new" className="mt-1 inline-flex min-h-11 items-center gap-2 rounded-[6px] bg-[#f3dc9f] px-5 font-semibold text-[#1e1511] hover:bg-[#f7e6b8]">Tạo yêu cầu báo giá</Link>
         </div>
@@ -172,7 +173,7 @@ export default async function VillageHome() {
             <ol className="mt-4 grid grid-cols-6 gap-1.5 px-[17px] text-[12px] text-tro sm:text-[13px]" aria-hidden>
               {CONG_DOAN.map((c) => <li key={c} className="truncate">{c}</li>)}
             </ol>
-            <ul className="mt-2 grid grid-cols-1 gap-2.5">
+            <ul className="mt-2 grid grid-cols-1 gap-3">
               {shownOrders.map((q, i) => <li key={q.id} className="gan-vien" style={{ animationDelay: `${i * 85}ms` }}><OrderCard q={q} compact /></li>)}
             </ul>
           </>
@@ -203,7 +204,7 @@ export default async function VillageHome() {
                 : " Các xưởng mở lớp theo giờ của làng; đặt trước để giữ chỗ."}
             </p>
             {classes.length > 0 && (
-              <ul className="mt-4 grid grid-cols-1 gap-2.5">
+              <ul className="mt-4 grid grid-cols-1 gap-3">
                 {classes.slice(0, 2).map((w, i) => (
                   <OpenWorkshopRow key={w.slug} delay={i * 100} w={{ slug: w.slug, workshopName: w.workshopName, artisanName: w.artisanName, artisanTitle: w.artisanTitle, openLabel: w.openState.label, isOpenNow: w.openState.isOpenNow }} />
                 ))}
@@ -244,11 +245,11 @@ export default async function VillageHome() {
       empty={Math.max(0, (traced.length < 3 ? 3 : Math.ceil(traced.length / 3) * 3) - traced.length)}
       left={
         <>
-          <h2 className="font-serif text-[1.9rem] font-bold leading-tight giong-ke">
+          <h2 className="text-[1.375rem] font-semibold leading-snug">
             {tracedTotal ? `Hộ chiếu làng nghề: ${firstName} đã kiểm chứng ${tracedTotal} lô gốm` : `Hộ chiếu làng nghề của ${firstName} còn trắng trang`}
           </h2>
           <p className="chu-so mt-3 max-w-md">Mỗi lần lật đáy món gốm và quét tem QR khi đã đăng nhập, Ban quản lý làng đóng một con triện vào sổ này: lô nào, của xưởng nào, ra lò ngày nào. Bấm vào triện để xem hành trình của lô.</p>
-          <div className="mt-5 flex flex-wrap gap-2.5">
+          <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/scan" className="inline-flex min-h-11 items-center gap-2 rounded-[6px] bg-doson px-5 font-semibold text-on hover:bg-doson-dam"><QrCode className="size-4" aria-hidden /> Quét tem mới</Link>
             {tracedTotal > 0 && <Link href="/account/traces" className="inline-flex min-h-11 items-center rounded-[6px] px-5 font-semibold shadow-[inset_0_0_0_1px_rgb(28_26_23/0.3)]">Mở sổ truy xuất</Link>}
           </div>
@@ -275,7 +276,7 @@ export default async function VillageHome() {
   return (
     <>
       <VillageScene
-        heading={<h1 className="chu-troi font-display text-[clamp(2.2rem,4.3vw,3.9rem)] leading-[0.98] text-[var(--hero-ink)] dau-hieu">Chào {firstName},<br /> làng gốm đang đợi bạn</h1>}
+        heading={<h1 className="chu-troi max-w-[18ch] font-display text-[clamp(2rem,1.3rem+2.9vw,3.625rem)] leading-[1.1] text-[var(--hero-ink)] dau-hieu">Chào {firstName}, làng{"\u00a0"}gốm đang đợi{"\u00a0"}bạn</h1>}
         lead={<p className="chu-troi font-serif giong-ke">{lead}</p>}
         actions={
           <>
@@ -300,11 +301,11 @@ export default async function VillageHome() {
         }
       />
 
-      <section id="duong-lang" className="grout scroll-mt-24 py-14 md:py-[72px]" aria-labelledby="duong-lang-tieu-de">
+      <section id="duong-lang" className="grout scroll-mt-24 py-12" aria-labelledby="duong-lang-tieu-de">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
-          <div className="mb-7 flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-            <h2 id="duong-lang-tieu-de" className="max-w-[16ch] font-display text-[clamp(2rem,4vw,3.2rem)] leading-none dau-hieu">Đường làng hôm nay</h2>
-            <p className="max-w-xl font-serif text-[1.2rem] leading-[1.5] text-tro giong-ke">Mỗi điểm dừng là một việc của bạn với làng. Chọn một điểm, người lữ khách đội nón lá sẽ theo con đường gạch đi tới đó.</p>
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-x-12 gap-y-3">
+            <h2 id="duong-lang-tieu-de" className="font-display text-[clamp(1.75rem,1.3rem+1.8vw,2.5rem)] leading-[1.1] dau-hieu">Đường làng hôm nay</h2>
+            <p className="max-w-xl font-serif text-[1.125rem] leading-[1.55] text-tro giong-ke">Mỗi điểm dừng là một việc của bạn với làng. Chọn một điểm, người lữ khách đội nón lá sẽ theo con đường gạch đi tới đó.</p>
           </div>
           <VillageRoad stations={stations} panels={panels} />
         </div>
