@@ -20,7 +20,7 @@ export function Logo({ compact = false, tone = "lam", sub = "Làng gốm Bát Tr
       <LogoMark tone={tone} className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-6" />
       {!compact && (
         <span className="leading-none">
-          <span className="block font-serif text-[1.55rem] font-extrabold tracking-tight">
+          <span className="chu-hieu block font-serif text-[1.55rem] font-extrabold tracking-tight">
             v<span className="text-datnung">Craft</span>
           </span>
           <span className="mt-0.5 hidden text-[10.5px] font-semibold tracking-wide text-tro sm:block">{sub}</span>

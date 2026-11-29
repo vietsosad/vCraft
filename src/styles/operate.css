@@ -9,6 +9,7 @@
  * - JetBrains Mono chỉ cho mã lô, mã yêu cầu.
  * - Phudu chỉ ở dấu hiệu nhận diện có chủ đích (biển hiệu, số đếm lớn): gắn lớp .dau-hieu.
  * - Alegreya chỉ cho giọng kể (câu chuyện nghệ nhân, trích dẫn, bài viết): gắn lớp .giong-ke cho khối đó.
+ * - Chữ "vCraft" của Logo (.chu-hieu) là nhãn hiệu: giữ Alegreya ExtraBold ở mọi khu như trên trang chủ.
  * Thang cố định theo vai trò (không co giãn theo khung nhìn), chỉ đổi một nấc ở 768px.
  */
 @layer components {
@@ -48,7 +49,7 @@
   .ui-operate .title-xl:not(.dau-hieu) { font-size: 2rem; line-height: 1.22; }
   .ui-operate .title-lg:not(.dau-hieu) { font-size: var(--op-h1); }
   .ui-operate .title-md:not(.dau-hieu) { font-size: var(--op-h2); line-height: 1.35; }
-  .ui-operate .font-serif:not(.giong-ke, .giong-ke *) { letter-spacing: -0.006em; line-height: 1.4; }
+  .ui-operate .font-serif:not(.giong-ke, .giong-ke *, .chu-hieu) { letter-spacing: -0.006em; line-height: 1.4; }
   .ui-operate .giong-ke { line-height: 1.65; }
 
   /* Dấu hiệu nhận diện giữ chữ của thế giới (Phudu chữ hoa) */
@@ -94,7 +95,8 @@
  */
 .ui-operate :is(h1, h2, h3, h4) { font-family: var(--font-sans); }
 .ui-operate :is(.font-display, .title-xl, .title-lg, .title-md):not(.dau-hieu) { font-family: var(--font-sans); }
-.ui-operate .font-serif:not(.giong-ke, .giong-ke *) { font-family: var(--font-sans); }
+/* .chu-hieu: chữ "vCraft" của Logo là nhãn hiệu, giữ Alegreya ở mọi khu như kế hoạch chữ (Logo giữ nguyên mặc định) */
+.ui-operate .font-serif:not(.giong-ke, .giong-ke *, .chu-hieu) { font-family: var(--font-sans); }
 .ui-operate :is(h1, h2, h3, h4).dau-hieu,
 .ui-operate .dau-hieu.font-display { font-family: var(--font-display); }
 .ui-operate :is(h1, h2, h3, h4).giong-ke,
