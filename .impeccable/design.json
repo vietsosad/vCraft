@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T00:00:00.000Z",
+  "generatedAt": "2026-11-29T00:00:00.000Z",
   "title": "Design System: vCraft",
   "extensions": {
     "colorMeta": {
@@ -678,13 +678,38 @@
       },
       "lang-hero": {
         "displayName": "Lời chào bến sông (Phudu)",
-        "purpose": "Lời chào trên bến sông, tiêu đề trang con, 'Đường làng hôm nay', số lớn của Cổng làng: Phudu 800 chữ hoa qua .font-display.dau-hieu; lời chào ngắt dòng sau dấu phẩy, có quầng màu trời (.chu-troi).",
+        "purpose": "Chỉ lời chào trên bến sông (32 → 58px, line-height 1.1, tự xuống dòng; 'làng gốm', 'đợi bạn' không ngắt), 'Đường làng hôm nay', số lớn của Cổng làng, ngày trên vé buổi nặn, số trong Thẻ du khách: Phudu 800 chữ hoa qua .font-display.dau-hieu, có quầng màu trời (.chu-troi).",
         "scope": "Đường làng (khu khách hàng /account)"
       },
-      "lang-story": {
-        "displayName": "Giọng kể của làng (Alegreya)",
-        "purpose": "Tiêu đề từng điểm dừng, tên điểm dừng, tên xưởng và tác phẩm, tiêu đề thư, lời chào giá, lời đánh giá, tiêu đề phòng báo giá: Alegreya 700 qua .font-serif.giong-ke, số thẳng hàng (lining-nums).",
+      "lang-task-h1": {
+        "displayName": "Tiêu đề tác vụ (Be Vietnam Pro)",
+        "purpose": "h1 trang con và phòng báo giá: 24/26 → 32px 700, viết hoa đầu câu, số việc màu lam đứng trước.",
         "scope": "Đường làng (khu khách hàng /account)"
+      },
+      "lang-task-h2": {
+        "displayName": "Tiêu đề nhóm (Be Vietnam Pro)",
+        "purpose": "h2 nhóm và tiêu đề từng điểm dừng: 20 → 22px 600; tên xưởng, tên lô, tiêu đề thư 17–18px 600; tên điểm dừng trên bản đồ 15px 600.",
+        "scope": "Đường làng (khu khách hàng /account)"
+      },
+      "lang-lead": {
+        "displayName": "Câu dẫn giọng kể (Alegreya)",
+        "purpose": "Câu dẫn của bến sông và đầu trang con (18 → 20.8px), lời chào giá, lời đánh giá, tên tác phẩm trên kệ: Alegreya qua .font-serif.giong-ke, số thẳng hàng.",
+        "scope": "Đường làng (khu khách hàng /account)"
+      },
+      "login-title": {
+        "displayName": "Lời chào cổng đăng nhập (Alegreya)",
+        "purpose": "h1.cong-chao: Alegreya 800, 36 → 50px, line-height 1.1, giãn -0.012em, viết bằng mực men của cổng (lam / đất nung / ngọc) như chữ men lam trên đồ gốm; cả ba câu chào một dòng từ 360px.",
+        "scope": "Cổng đăng nhập /login, /login/artisan, /login/admin"
+      },
+      "login-lead": {
+        "displayName": "Câu dẫn cổng đăng nhập (Alegreya)",
+        "purpose": ".cong-dan: giọng kể Alegreya 18 → 20px, line-height 1.55, màu tro, cân hai dòng như cặp câu đối; từ ghép nối bằng khoảng trắng không ngắt để ngắt đúng chỗ ngắt nghĩa.",
+        "scope": "Cổng đăng nhập /login, /login/artisan, /login/admin"
+      },
+      "login-bien": {
+        "displayName": "Biển cổng (Phudu)",
+        "purpose": "Tên cổng trên hoành phi gốm: Phudu 800 chữ hoa thếp chỉ nhạt #f3dc9f trên men của cổng; biển lớn trong bức ghép 20 → 28px (7cqi) giãn 0.1em, biển nhỏ treo trên dải cảnh 15px giãn 0.12em. Tên cổng chỉ nằm ở đây.",
+        "scope": "Cổng đăng nhập /login, /login/artisan, /login/admin"
       }
     },
     "shadows": [
@@ -819,13 +844,13 @@
       },
       {
         "name": "lang-traveler",
-        "value": "đi theo getPointAtLength của con đường, 500–1500ms, easeInOutCubic, nảy bước 6 lần",
-        "purpose": "Đường làng: người lữ khách đi giữa các điểm dừng, quay mặt theo hướng đi; giảm chuyển động thì đứng sẵn ở điểm mới."
+        "value": "đi theo getPointAtLength của con đường, 350–900ms, chậm dần; bấm liên tiếp thì đi tiếp từ chỗ đang đứng",
+        "purpose": "Đường làng: phản hồi đi kèm khi chọn điểm dừng (nút và nội dung đổi ngay); giảm chuyển động thì đứng sẵn ở điểm mới."
       },
       {
         "name": "lang-hien / lang-gan-vien / lang-dong-dau",
-        "value": "0.55s trồi 14px; 0.85s gắn vào lệch 3°, cách nhau 70–110ms; 0.7s triện đóng xuống, cách nhau 220ms",
-        "purpose": "Đường làng: nội dung điểm dừng, danh sách, triện son."
+        "value": "hien 0.2s trồi 8px; gan-vien 0.6s chỉ ở danh sách trang con (tắt trong khối điểm dừng); dong-dau 0.7s cách nhau 220ms",
+        "purpose": "Đường làng: một phản hồi chính cho mỗi thao tác."
       },
       {
         "name": "lang-press",
@@ -851,6 +876,21 @@
         "name": "lang-reduced-motion",
         "value": ".lang * không animation, không transition; kim đồng hồ đứng sẵn ở chặng",
         "purpose": "Đường làng: đường thay thế khi giảm chuyển động."
+      },
+      {
+        "name": "lang-interaction",
+        "value": "màu/viền 120–180ms; nhấc 1–2px chỉ khi @media (hover: hover); lún 1px khi bấm; vạch điều hướng translateX + scaleX",
+        "purpose": "Đường làng: nút, liên kết, thẻ, điểm dừng."
+      },
+      {
+        "name": "cong-enter",
+        "value": "biển cổng trồi 10px 240ms; lớp cảnh dịu vào 280ms; tiêu đề và biểu mẫu sẵn từ khung hình đầu",
+        "purpose": "Cổng đăng nhập: mở hoặc chuyển cổng (src/styles/cong.css); giảm chuyển động hiện ngay."
+      },
+      {
+        "name": "cong-scene",
+        "value": "vòng lặp chậm: khói lò 7s, sông 9s/15s, thuyền 4.2s, tre 6.5s, chim 40s, thuyền xa 80s; lửa lò 1.6s, tàn lửa 4.5s, bàn xoay 1.8s/vòng; chấm xưởng loang 2.2s, đường điều phối 1.6s; đèn lồng 3s, sao 3.4s",
+        "purpose": "Ba cảnh cổng đăng nhập (CanhCong: bến sông, xưởng, hiên đình); giảm chuyển động thì cảnh đứng yên."
       }
     ],
     "breakpoints": [
