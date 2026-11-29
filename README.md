@@ -8,7 +8,7 @@ Triển lãm số · Truy xuất nguồn gốc bằng QR · Bản đồ làng ng
 
 Bài tập lớn INT3306 – Phát triển ứng dụng web · Học kỳ Fall 2026
 
-[![CI](https://github.com/vietsosad/vDraft/actions/workflows/ci.yml/badge.svg)](https://github.com/vietsosad/vDraft/actions/workflows/ci.yml)
+[![CI](https://github.com/vietsosad/vCraft/actions/workflows/ci.yml/badge.svg)](https://github.com/vietsosad/vCraft/actions/workflows/ci.yml)
 
 </div>
 
