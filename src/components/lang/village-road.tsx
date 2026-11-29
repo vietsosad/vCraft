@@ -28,6 +28,8 @@ export function VillageRoad({ stations, panels, initial = 0 }: { stations: Stati
   const path = useRef<SVGPathElement>(null);
   const lens = useRef<number[] | null>(null);
   const raf = useRef(0);
+  /** Chỗ người lữ khách đang đứng trên con đường (độ dài), kể cả khi đang đi dở. */
+  const dangO = useRef<number | null>(null);
   const nut = useRef<(HTMLButtonElement | null)[]>([]);
 
   /** Độ dài trên con đường tại chỗ người lữ khách đứng ở từng điểm dừng. */
@@ -62,24 +64,34 @@ export function VillageRoad({ stations, panels, initial = 0 }: { stations: Stati
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  /**
+   * Chọn điểm dừng: nút và nội dung đổi ngay; người lữ khách là phản hồi đi kèm (350–900ms, nhanh dần rồi chậm lại).
+   * Bấm liên tiếp thì người lữ khách đi tiếp từ chỗ đang đứng và luôn dừng ở điểm chọn cuối cùng.
+   */
   function go(i: number) {
     if (i === station) return;
-    const from = station;
     setStation(i);
     const p = path.current;
-    const dir: 1 | -1 = i > from ? 1 : -1;
     // dải cuộn ngang trên điện thoại không vẽ con đường: người lữ khách đứng sẵn ở điểm mới
-    if (!p || reduce || !p.getBoundingClientRect().width) { setPos({ ...standAt(i), hop: 0, dir }); return; }
+    if (!p || reduce || !p.getBoundingClientRect().width) {
+      cancelAnimationFrame(raf.current);
+      dangO.current = null;
+      setPos({ ...standAt(i), hop: 0, dir: i > station ? 1 : -1 });
+      return;
+    }
     lens.current ??= measure(p);
-    const a = lens.current[from]!, b = lens.current[i]!;
-    const dur = Math.min(1500, 500 + Math.abs(b - a) * 0.9);
+    const a = dangO.current ?? lens.current[station]!, b = lens.current[i]!;
+    const dir: 1 | -1 = b >= a ? 1 : -1;
+    const dur = Math.min(900, 350 + Math.abs(b - a) * 0.45);
     const t0 = performance.now();
     cancelAnimationFrame(raf.current);
     const step = (now: number) => {
       const k = Math.min(1, (now - t0) / dur);
-      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-      const pt = p.getPointAtLength(a + (b - a) * e);
-      setPos({ x: pt.x, y: pt.y, hop: Math.abs(Math.sin(k * Math.PI * 6)) * (1 - k), dir });
+      const e = 1 - Math.pow(1 - k, 3);
+      const l = a + (b - a) * e;
+      dangO.current = k < 1 ? l : null;
+      const pt = p.getPointAtLength(l);
+      setPos({ x: pt.x, y: pt.y, hop: Math.abs(Math.sin(k * Math.PI * 4)) * (1 - k), dir });
       if (k < 1) raf.current = requestAnimationFrame(step);
     };
     raf.current = requestAnimationFrame(step);
@@ -122,7 +134,7 @@ export function VillageRoad({ stations, panels, initial = 0 }: { stations: Stati
             {stations.map((s, i) => (
               <button key={s.label} ref={(el) => { nut.current[i] = el; }} type="button" className={`tram tram-${i + 1}`} aria-pressed={i === station} aria-controls="diem-dung" onClick={() => go(i)}>
                 <span className="tram-icon"><TramIcon kind={s.icon} /></span>
-                <span className="font-serif text-[1.05rem] font-bold leading-tight giong-ke">{s.label}</span>
+                <span className="text-[15px] font-semibold leading-tight">{s.label}</span>
                 <span className="text-[13px] text-tro">{s.sub}</span>
                 {s.count ? <span className="tram-dem" aria-hidden>{s.count > 9 ? "9+" : s.count}</span> : null}
               </button>
@@ -149,7 +161,7 @@ export function VillageRoad({ stations, panels, initial = 0 }: { stations: Stati
         </div>
       </div>
 
-      <div id="diem-dung" role="region" aria-label={stations[station]?.label} className="mt-7">
+      <div id="diem-dung" role="region" aria-label={stations[station]?.label} className="mt-8">
         <div key={station} className="hien">{panels[station]}</div>
       </div>
     </div>

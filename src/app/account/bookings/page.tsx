@@ -13,7 +13,8 @@ export const metadata: Metadata = { title: "Bàn xoay – lịch nặn gốm" };
 export const dynamic = "force-dynamic";
 
 const MONTH = (d: Date) => `Tháng ${d.getUTCMonth() + 1}, ${d.getUTCFullYear()}`;
-const nhom = "mb-4 flex flex-wrap items-baseline gap-x-3 font-serif text-[1.6rem] font-bold leading-tight giong-ke";
+/** Tiêu đề nhóm: chữ thao tác 20 → 22px, số đếm 14px bên cạnh. */
+const nhom = "mb-4 flex flex-wrap items-baseline gap-x-3 text-xl font-semibold leading-snug md:text-[1.375rem]";
 
 export default async function AccountBookings() {
   const user = await pageRequireRole("/account/bookings", "BUYER");
@@ -51,7 +52,7 @@ export default async function AccountBookings() {
         actions={<Link href="/map" className={NUT.lam}><MapPin className="size-4" aria-hidden /> Đặt buổi mới</Link>}
       />
 
-      <div className="mx-auto max-w-7xl space-y-12 px-4 pb-16 pt-9 md:px-6">
+      <div className="mx-auto max-w-7xl space-y-12 px-4 pb-16 pt-8 md:px-6 md:pt-12">
         {upcoming.length > 0 ? (
           [...months.entries()].map(([m, list]) => (
             <section key={m} aria-labelledby={`thang-${m}`}>
@@ -71,10 +72,10 @@ export default async function AccountBookings() {
               <PotteryWheel id="lang-ban-xoay-trang" className="w-full max-w-[280px]" />
             </div>
             <div>
-              <h2 id="ban-xoay-cho" className="font-serif text-[1.9rem] font-bold leading-tight giong-ke">Bàn xoay đang chờ đôi tay bạn</h2>
+              <h2 id="ban-xoay-cho" className="text-xl font-semibold leading-snug md:text-[1.375rem]">Bàn xoay đang chờ đôi tay bạn</h2>
               <p className="mt-2 max-w-xl text-tro">Mỗi buổi hai tiếng, nghệ nhân cầm tay chỉ việc từ lúc nhào đất đến khi vuốt xong hình; món bạn nặn được xưởng tráng men, nung và giữ lại cho bạn.</p>
               {classes.length > 0 && (
-                <ul className="mt-5 grid grid-cols-1 gap-2.5">
+                <ul className="mt-6 grid grid-cols-1 gap-3">
                   {classes.map((w, i) => (
                     <OpenWorkshopRow key={w.slug} delay={i * 100} w={{ slug: w.slug, workshopName: w.workshopName, artisanName: w.artisanName, artisanTitle: w.artisanTitle, openLabel: w.openState.label, isOpenNow: w.openState.isOpenNow }} />
                   ))}

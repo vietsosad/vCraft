@@ -12,7 +12,8 @@ import { LangHead, Seal, hoaDau, soChu } from "@/components/lang/pieces";
 export const metadata: Metadata = { title: "Đánh giá" };
 export const dynamic = "force-dynamic";
 
-const nhom = "mb-4 flex flex-wrap items-baseline gap-x-3 font-serif text-[1.6rem] font-bold leading-tight giong-ke";
+/** Tiêu đề nhóm: chữ thao tác 20 → 22px, số đếm 14px bên cạnh. */
+const nhom = "mb-4 flex flex-wrap items-baseline gap-x-3 text-xl font-semibold leading-snug md:text-[1.375rem]";
 
 export default async function AccountReviews() {
   const user = await pageRequireRole("/account/reviews", "BUYER");
@@ -35,7 +36,7 @@ export default async function AccountReviews() {
         lead={<p>Chỉ khách đã nhận hàng hoặc đã ghé xưởng mới được đánh giá, nên mỗi lời nhận xét trên trang của xưởng đều có thật.</p>}
       />
 
-      <div className="mx-auto max-w-7xl space-y-12 px-4 pb-16 pt-9 md:px-6">
+      <div className="mx-auto max-w-7xl space-y-12 px-4 pb-16 pt-8 md:px-6 md:pt-12">
         {worked.length > 0 && (
           <section aria-labelledby="da-lam-cung">
             <h2 id="da-lam-cung" className={nhom}>
@@ -60,14 +61,14 @@ export default async function AccountReviews() {
         <section aria-labelledby="cho-danh-gia">
           <h2 id="cho-danh-gia" className={nhom}>Chờ bạn đánh giá <span className="font-sans text-sm font-semibold text-tro">{pending.length}</span></h2>
           {pending.length === 0 ? (
-            <p className="font-serif text-[1.2rem] text-tro giong-ke">Không có đơn hàng hay buổi trải nghiệm nào đang chờ lời của bạn.</p>
+            <p className="max-w-2xl text-tro">Không có đơn hàng hay buổi trải nghiệm nào đang chờ lời của bạn.</p>
           ) : (
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
               {pending.map((p, i) => (
                 <article id={`review-${p.ref}-${p.artisan.id}`} key={`${p.ref}-${p.artisan.id}`} className="viec gan-vien scroll-mt-28 flex-col items-stretch gap-0 p-6" style={{ animationDelay: `${i * 80}ms` }}>
                   <div className="flex items-start justify-between gap-4">
                     <div className="min-w-0">
-                      <h3 className="font-serif text-[1.35rem] font-bold leading-snug giong-ke">{p.artisan.workshopName}</h3>
+                      <h3 className="text-lg font-semibold leading-snug">{p.artisan.workshopName}</h3>
                       <p className="text-sm text-tro">{p.title}</p>
                       <p className="mt-1 text-[13px] text-tro">
                         {p.kind === "quote" ? "Đơn sỉ" : "Buổi nặn gốm"} <span className="code">{p.ref}</span> · {formatDate(p.date)}
@@ -92,7 +93,7 @@ export default async function AccountReviews() {
         <section aria-labelledby="loi-da-viet">
           <h2 id="loi-da-viet" className={nhom}>Lời bạn đã viết <span className="font-sans text-sm font-semibold text-tro">{mine.length}</span></h2>
           {mine.length === 0 ? (
-            <p className="font-serif text-[1.2rem] text-tro giong-ke">Bạn chưa viết đánh giá nào.</p>
+            <p className="max-w-2xl text-tro">Bạn chưa viết đánh giá nào.</p>
           ) : (
             <ul className="grid grid-cols-1 gap-5 lg:grid-cols-2">
               {mine.map((r, i) => (
@@ -100,7 +101,7 @@ export default async function AccountReviews() {
                   <article className="viec thu-do h-full flex-col items-stretch gap-0 p-6">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <Link href={`/artisans/${r.artisan.slug}#danh-gia`} className="font-serif text-[1.3rem] font-bold leading-snug hover:underline giong-ke">{r.artisan.workshopName}</Link>
+                        <Link href={`/artisans/${r.artisan.slug}#danh-gia`} className="text-lg font-semibold leading-snug underline-offset-4 hover:underline">{r.artisan.workshopName}</Link>
                         <div className="mt-1"><Stars value={r.rating} /></div>
                       </div>
                       <Seal name={r.artisan.workshopName} size={44} />
@@ -111,7 +112,7 @@ export default async function AccountReviews() {
                       {r.quoteRequest ? <>đơn sỉ <span className="code">{r.quoteRequest.requestCode}</span></> : <>buổi nặn gốm <span className="code">{r.booking?.code}</span></>}
                     </p>
                     {r.artisanReply && (
-                      <div className="mt-4 rounded-[6px] border-l-[3px] border-ngoc bg-ngoc-nhat/60 p-4 text-sm">
+                      <div className="mt-4 rounded-[6px] bg-ngoc-nhat/70 p-4 text-sm">
                         <p className="font-semibold text-ngoc">Nghệ nhân trả lời</p>
                         <p className="mt-1">{r.artisanReply}</p>
                       </div>

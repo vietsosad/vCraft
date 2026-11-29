@@ -69,12 +69,12 @@ export function OrderCard({ q, compact = false }: { q: BuyerQuote; compact?: boo
   const href = `/account/quotes/${q.code}`;
   const next = q.next ? q.next.label : q.status === "DELIVERED" ? "Đơn đã hoàn tất" : q.status === "CANCELLED" ? "Đơn đã hủy" : "Đang chờ phía xưởng";
   return (
-    <article className="viec relative flex-col items-stretch gap-2.5">
-      <div className="flex items-baseline justify-between gap-3">
-        <h3 className={cn("min-w-0 leading-snug", compact ? "text-base" : "text-lg")}>
+    <article className="viec relative flex-col items-stretch gap-3">
+      <div className="flex flex-col-reverse gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+        <h3 className={cn("min-w-0 font-semibold leading-snug", compact ? "text-base" : "text-lg")}>
           <Link href={href} className="phu-ca after:absolute after:inset-0 focus-visible:outline-none">{q.title}</Link>
         </h3>
-        <span className="code shrink-0 text-[13px] text-lam">{q.code}</span>
+        <span className="code shrink-0 text-sm text-lam">{q.code}</span>
       </div>
       <StageTrack status={q.status} />
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">
@@ -135,7 +135,7 @@ export type Task = { key: string; href: string; title: string; detail: string; u
 
 export function TaskList({ tasks }: { tasks: Task[] }) {
   return (
-    <ul className="grid grid-cols-1 gap-2.5">
+    <ul className="grid grid-cols-1 gap-3">
       {tasks.map((t, i) => (
         <li key={t.key} className="gan-vien" style={{ animationDelay: `${i * 85}ms` }}>
           <Link href={t.href} className="viec">
@@ -146,7 +146,7 @@ export function TaskList({ tasks }: { tasks: Task[] }) {
               <span className="block font-semibold leading-snug">{t.title}</span>
               <span className="block truncate text-sm text-tro">{t.detail}</span>
             </span>
-            {t.code && <span className="code hidden shrink-0 text-[13px] text-tro sm:inline">{t.code}</span>}
+            {t.code && <span className="code hidden shrink-0 text-sm text-tro sm:inline">{t.code}</span>}
             <ArrowGo className="shrink-0 text-tro" />
           </Link>
         </li>
@@ -191,15 +191,15 @@ export function VisitCard({ b, actions, past = false }: { b: VisitBooking; actio
   return (
     <article className={cn("grid grid-cols-[5.5rem_minmax(0,1fr)] overflow-hidden rounded-[10px] border border-vua bg-su shadow-soft sm:grid-cols-[7rem_minmax(0,1fr)]", past && "opacity-90")}>
       <div className={cn("flex flex-col items-center justify-center px-2 py-5 text-center", live ? "tile-lam text-giay" : "bg-nga-dam text-muc/75")}>
-        <span className="text-[13px] font-semibold">{dowOf(b.visitDate)}</span>
+        <span className="text-sm font-semibold">{dowOf(b.visitDate)}</span>
         <span className="font-display text-[2.4rem] leading-none dau-hieu">{b.visitDate.getUTCDate()}</span>
-        <span className="text-[13px] font-semibold">tháng {b.visitDate.getUTCMonth() + 1}</span>
+        <span className="text-sm font-semibold">tháng {b.visitDate.getUTCMonth() + 1}</span>
       </div>
       <div className="min-w-0 px-5 py-4">
-        <h3 className="font-serif text-[1.25rem] font-bold leading-snug giong-ke">
-          <Link href={`/artisans/${b.artisan.slug}`} className="hover:underline">{b.artisan.workshopName}</Link>
+        <h3 className="text-lg font-semibold leading-snug">
+          <Link href={`/artisans/${b.artisan.slug}`} className="underline-offset-4 hover:underline">{b.artisan.workshopName}</Link>
         </h3>
-        <p className={cn("mt-1 flex flex-wrap items-center gap-x-2 text-[13px] font-semibold", s.tone)}>
+        <p className={cn("mt-1 flex flex-wrap items-center gap-x-2 text-sm font-semibold", s.tone)}>
           <StatusMark mark={s.mark} /> {s.label}
           <span aria-hidden className="font-normal text-tro">·</span>
           <span className="code font-normal text-tro">{b.code}</span>
@@ -267,9 +267,9 @@ export function OpenWorkshopRow({ w, delay = 0 }: { w: OpenWorkshop; delay?: num
   return (
     <li className="viec gan-vien justify-between" style={{ animationDelay: `${delay}ms` }}>
       <span className="min-w-0">
-        <span className="block font-serif text-[1.15rem] font-bold giong-ke">{w.workshopName}</span>
+        <span className="block text-base font-semibold leading-snug">{w.workshopName}</span>
         <span className="block text-sm text-tro">{w.artisanTitle} {w.artisanName}</span>
-        <span className={cn("mt-1.5 inline-flex items-center gap-1.5 rounded-[4px] px-2 py-0.5 text-xs font-semibold", w.isOpenNow ? "bg-ngoc-nhat text-ngoc" : "bg-tro/10 text-tro")}>
+        <span className={cn("mt-2 inline-flex items-center gap-1.5 rounded-[4px] px-2 py-0.5 text-sm font-semibold", w.isOpenNow ? "bg-ngoc-nhat text-ngoc" : "bg-tro/10 text-tro")}>
           <StatusMark mark={w.isOpenNow ? "dot" : "ring"} /> {w.openLabel}
         </span>
       </span>
@@ -361,16 +361,16 @@ export function TraceCard({ t }: { t: TracedBatch }) {
         <div className="absolute inset-0"><VImage image={t.image} ratio="auto" sizes="(max-width: 640px) 100vw, 160px" className="h-full" imgClassName="transition-transform duration-300 group-hover:scale-[1.03]" /></div>
       </div>
       <div className="min-w-0 p-5">
-        <h3 className="font-serif text-[1.25rem] font-bold leading-snug giong-ke">
+        <h3 className="text-lg font-semibold leading-snug">
           <Link href={`/trace/${t.code}`} className="phu-ca after:absolute after:inset-0 focus-visible:outline-none">{t.product?.name ?? t.title}</Link>
         </h3>
-        <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[13px] text-tro">
+        <p className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-tro">
           <span className="code text-sm text-lam">{t.code}</span><span aria-hidden>·</span><span>{GLAZES[t.glaze].label}</span>
         </p>
         <p className="mt-1 text-sm text-tro">
           {t.artisan.workshopName}
           {t.artisan.verificationStatus === "APPROVED" && (
-            <span className="ml-1.5 inline-flex items-center gap-1 align-middle text-[13px] font-semibold text-doson"><ShieldCheck className="size-3.5" aria-hidden /> Hộ nghề xác thực</span>
+            <span className="ml-1.5 inline-flex items-center gap-1 align-middle text-sm font-semibold text-doson"><ShieldCheck className="size-3.5" aria-hidden /> Hộ nghề xác thực</span>
           )}
         </p>
         <dl className="mt-3 grid grid-cols-3 gap-2 text-sm">
@@ -399,7 +399,7 @@ export function LetterCard({ n }: { n: Letter }) {
     >
       {!n.readAt && <span className="dau-moi absolute right-3.5 top-3.5"><span aria-hidden>Mới</span><span className="sr-only">Thư chưa đọc</span></span>}
       <span className="muc-do text-[13px]">{timeAgo(n.createdAt)}</span>
-      <span className={cn("pr-14 font-serif text-[1.2rem] leading-snug giong-ke", n.readAt ? "font-medium" : "font-bold")}>{n.title}</span>
+      <span className={cn("pr-14 text-[1.0625rem] leading-snug", n.readAt ? "font-medium" : "font-semibold")}>{n.title}</span>
       <span className="muc-do text-sm">{n.body}</span>
     </NotificationLink>
   );
@@ -436,8 +436,8 @@ export function Seal({ name, size = 48, faded = false, className }: { name: stri
 /* ================= Đầu trang của từng điểm dừng ================= */
 
 /**
- * Đầu trang con: một dải trời làng thu nhỏ (mái ngói, lò bầu tỏa khói) với biểu tượng điểm dừng,
- * tiêu đề biển hiệu, lời dẫn giọng kể và các thao tác.
+ * Đầu trang con: một dải trời làng thu nhỏ (mái ngói, lò bầu tỏa khói) với viên biểu tượng điểm dừng,
+ * tiêu đề thao tác cùng trục với nội dung, lời dẫn giọng kể và thao tác ngay dưới lời dẫn.
  */
 export function LangHead({ icon, title, count, lead, actions, back }: { icon: TramKind; title: string; count?: number; lead?: ReactNode; actions?: ReactNode; back?: ReactNode }) {
   return (
@@ -465,19 +465,15 @@ export function LangHead({ icon, title, count, lead, actions, back }: { icon: Tr
           <g className="lop-den"><ellipse cx="1145" cy="160" rx="4" ry="5.5" fill="#d9502e" /><circle cx="1145" cy="160" r="11" fill="#ffb56b" opacity=".3" /><ellipse cx="1295" cy="166" rx="4" ry="5.5" fill="#d9502e" /><circle cx="1295" cy="166" r="11" fill="#ffb56b" opacity=".3" /></g>
         </g>
       </svg>
-      <div className="relative mx-auto max-w-7xl px-4 pb-9 pt-8 md:px-6 md:pb-11 md:pt-10">
-        {back && <div className="mb-3">{back}</div>}
-        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
-          <div className="flex min-w-0 max-w-3xl items-start gap-4">
-            <span className="tile tile-lam hidden size-16 shrink-0 place-items-center text-giay sm:grid"><TramIcon kind={icon} size={40} /></span>
-            <div className="min-w-0">
-              <h1 className="font-display text-[clamp(2rem,4.4vw,3.2rem)] leading-[1.02] text-[var(--hero-ink)] dau-hieu">
-                {count ? <span className="text-lam">{count} </span> : null}{title}
-              </h1>
-              {lead && <div className="mt-2.5 max-w-2xl font-serif text-[1.15rem] leading-[1.5] text-[var(--hero-soft)] giong-ke md:text-[1.25rem]">{lead}</div>}
-            </div>
-          </div>
-          {actions && <div className="flex flex-wrap gap-2.5">{actions}</div>}
+      <div className="relative mx-auto max-w-7xl px-4 py-8 md:px-6 md:py-12">
+        {back && <div className="mb-4 -ml-1">{back}</div>}
+        <div className="max-w-3xl">
+          <span className="tile tile-lam mb-4 grid size-12 place-items-center text-giay" aria-hidden><TramIcon kind={icon} size={30} /></span>
+          <h1 className="text-[1.625rem] font-bold leading-[1.25] text-[var(--hero-ink)] md:text-[2rem]">
+            {count ? <span className="tabular text-lam">{count} </span> : null}{title}
+          </h1>
+          {lead && <div className="mt-2 max-w-2xl font-serif text-[1.125rem] leading-[1.55] text-[var(--hero-soft)] giong-ke md:text-[1.25rem]">{lead}</div>}
+          {actions && <div className="mt-6 flex flex-wrap gap-3">{actions}</div>}
         </div>
       </div>
       <HoiVan id={`lang-hoi-van-${icon}`} className="relative text-lam opacity-30" />
@@ -488,10 +484,10 @@ export function LangHead({ icon, title, count, lead, actions, back }: { icon: Tr
 /** Khối trống mời hành động (không nói "không có dữ liệu"). */
 export function Invite({ title, children, action }: { title: string; children: ReactNode; action?: ReactNode }) {
   return (
-    <div className="viec max-w-2xl flex-col items-start gap-2 p-7">
-      <h2 className="font-serif text-[1.5rem] font-bold leading-snug giong-ke">{title}</h2>
+    <div className="viec max-w-2xl flex-col items-start gap-2 p-6">
+      <h2 className="text-xl font-semibold leading-snug">{title}</h2>
       <div className="text-tro">{children}</div>
-      {action && <div className="mt-3">{action}</div>}
+      {action && <div className="mt-4">{action}</div>}
     </div>
   );
 }

@@ -122,17 +122,53 @@ typography:
     lineHeight: 1.5
   lang-hero:
     fontFamily: "Phudu, Be Vietnam Pro, system-ui, sans-serif"
-    fontSize: "clamp(2.2rem, 4.3vw, 3.9rem)"
+    fontSize: "clamp(2rem, 1.3rem + 2.9vw, 3.625rem)"
     fontWeight: 800
-    lineHeight: 0.98
-  lang-story:
-    fontFamily: "Alegreya, Georgia, serif"
-    fontSize: "1.75rem"
+    lineHeight: 1.1
+  lang-task-h1:
+    fontFamily: "Be Vietnam Pro, system-ui, sans-serif"
+    fontSize: "1.625rem"
     fontWeight: 700
-    lineHeight: 1.15
+    lineHeight: 1.25
+  lang-task-h2:
+    fontFamily: "Be Vietnam Pro, system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 600
+    lineHeight: 1.375
+  lang-lead:
+    fontFamily: "Alegreya, Georgia, serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.55
     fontFeature: "\"lnum\""
+  login-title:
+    fontFamily: "Alegreya, Georgia, serif"
+    fontSize: "clamp(2.25rem, 1.6rem + 2.2vw, 3.125rem)"
+    fontWeight: 800
+    lineHeight: 1.1
+    letterSpacing: "-0.012em"
+    fontFeature: "\"lnum\""
+  login-lead:
+    fontFamily: "Alegreya, Georgia, serif"
+    fontSize: "1.25rem"
+    fontWeight: 400
+    lineHeight: 1.55
+    fontFeature: "\"lnum\""
+  login-bien:
+    fontFamily: "Phudu, Be Vietnam Pro, system-ui, sans-serif"
+    fontSize: "clamp(1.25rem, 7cqi, 1.75rem)"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "0.1em"
+  login-bien-nho:
+    fontFamily: "Phudu, Be Vietnam Pro, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "0.12em"
 rounded:
   hairline: "2px"
+  khung: "3px"
   badge: "4px"
   tile: "6px"
   card: "8px"
@@ -386,9 +422,21 @@ Từ đợt tinh gọn 28/11/2026 (`docs/UI_TYPOGRAPHY_PLAN.md`), mọi màn ngo
 - **Chuyển động trong phạm vi:** nội dung không ẩn chờ cuộn (`data-reveal` hiện ngay, chữ trồi từng từ và ảnh mở mặt nạ đứng yên), không nghiêng 3D, không trôi parallax, không vệt sáng lướt trên thẻ; chuyển trang 0.2s; chuyển trạng thái 150-200ms. Thẻ `.tile.bg-su` chỉ còn một viền mảnh `vua`.
 
 ### Đường làng
-- **Biển hiệu** (Phudu 800 chữ hoa, `.font-display.dau-hieu`): lời chào trên bến sông (`lang-hero`, `clamp(2.2rem, 4.3vw, 3.9rem)`, ngắt dòng ngay sau dấu phẩy), tiêu đề trang con (`clamp(2rem, 4.4vw, 3.2rem)`, số việc đứng trước tiêu đề màu lam), "Đường làng hôm nay", số lớn của Cổng làng, ngày trên cuống vé buổi nặn, số trong Thẻ du khách.
-- **Giọng kể** (Alegreya 700, `.font-serif.giong-ke`, `lang-story`): tiêu đề của từng điểm dừng (1.75 → 1.9rem), tên điểm dừng trên bản đồ, tên xưởng, tên tác phẩm trên kệ, tiêu đề thư, lời chào giá của xưởng, lời đánh giá, tiêu đề phòng báo giá. Số trong giọng kể là số thẳng hàng (`lining-nums`) để "5.000" không đọc thành "5.ooo".
-- **Chữ thao tác** Be Vietnam Pro theo phạm vi `.ui-operate`: mô tả, nhãn, nút, biểu mẫu; mã đơn, mã lô JetBrains Mono màu lam.
+Theo đợt tinh chỉnh 29/11/2026 (`docs/UI_POLISH_PLAN.md`): mỗi họ chữ một vai, tiêu đề tác vụ viết hoa đầu câu.
+- **Biển hiệu** (Phudu 800 chữ hoa, `.font-display.dau-hieu`): chỉ lời chào trên bến sông (`lang-hero`, 32 → 58px, line-height 1.1, tự xuống dòng theo tên và khung nhìn; "làng gốm" và "đợi bạn" nối bằng khoảng trắng không ngắt), "Đường làng hôm nay" (28 → 40px), số lớn của Cổng làng, ngày trên cuống vé buổi nặn, số trong Thẻ du khách.
+- **Tiêu đề tác vụ** (Be Vietnam Pro): `h1` trang con và phòng báo giá 24/26 → 32px 700 (`lang-task-h1`, số việc màu lam đứng trước); `h2` nhóm và tiêu đề từng điểm dừng 20 → 22px 600 (`lang-task-h2`); tên điểm dừng trên bản đồ 15px 600; tên xưởng, tên lô, tiêu đề thư 17–18px 600.
+- **Giọng kể** (Alegreya, `.font-serif.giong-ke`): câu dẫn của bến sông và đầu trang con (`lang-lead`, 18 → 20.8px), lời chào giá của xưởng, lời đánh giá, tên tác phẩm trên kệ, khẩu hiệu chân trang. Số thẳng hàng (`lining-nums`) để "5.000" không đọc thành "5.ooo".
+- **Chữ thao tác** Be Vietnam Pro: nội dung 16px; nhãn 14–16px; từ 14px cho ngày, giá, trạng thái và việc cần làm (trạng thái vé buổi nặn, khoang lò, giờ mở cửa, "tối đa …" của chào giá); siêu dữ liệu 12–14px. Mã đơn, mã lô JetBrains Mono 14px màu lam.
+
+### Cổng đăng nhập
+Theo đợt chỉnh chữ 29/11/2026, ba trang `/login`, `/login/artisan`, `/login/admin` (`AuthShell login`, quy tắc trong `src/styles/cong.css`) dùng mỗi họ chữ một vai và mỗi thông tin một chỗ:
+- **Biển cổng** (Phudu 800 chữ hoa, chữ thếp `chỉ nhạt` #f3dc9f trên men của cổng): tên cổng chỉ nằm ở đây. Biển lớn trong bức ghép `login-bien` 20 → 28px giãn 0.1em, cỡ co theo bề rộng biển (`7cqi`); biển nhỏ treo trên dải cảnh ở điện thoại `login-bien-nho` 15px giãn 0.12em.
+- **Lời chào** (`login-title`, `h1.cong-chao.giong-ke`): Alegreya 800, 36 → 50px, line-height 1.1, giãn -0.012em, viết bằng mực men của cổng (`text-lam`, `text-datnung`, `text-ngoc`, tự đổi sang men sáng ở chế độ tối) như chữ men lam trên đồ gốm. Cả ba câu chào nằm một dòng từ 360px.
+- **Câu dẫn** (`login-lead`, `.cong-dan.giong-ke`): Alegreya 18 → 20px, line-height 1.55, `tro`, cân hai dòng như một cặp câu đối. Từ ghép nối bằng khoảng trắng không ngắt (` `) để chỗ ngắt rơi vào chỗ ngắt nghĩa: "Duyệt hộ nghề, điều phối đơn sỉ / và phát bản tin cho cả làng."
+- **Chữ thao tác** Be Vietnam Pro như phạm vi thao tác: nhãn ô 14px, ô nhập 16px trên điện thoại. Dòng hỗ trợ dưới nút 14px canh trái cùng trục, ngắt kiểu tham lam (`text-wrap`), liên kết đăng ký không bị tách (`whitespace-nowrap`), "tài khoản" và "không tự đăng ký" đi liền.
+- **Dấu vCraft** giữ Alegreya ExtraBold như trang chủ: chữ có lớp `.chu-hieu`, được miễn khỏi quy tắc đổi `.font-serif` thành Be Vietnam Pro của phạm vi thao tác (đúng kế hoạch chữ: `Logo` giữ nguyên mặc định), nên cũng đúng ở đầu trang Đường làng và hai khu làm việc. Ở cổng đăng nhập là dấu chuẩn "vCraft / Làng gốm Bát Tràng".
+
+Trang đăng ký và mật khẩu giữ `h1` thao tác mặc định.
 
 ### Named Rules
 **Quy tắc Biển hiệu.** Phudu chỉ dùng chữ hoa và chỉ cho tiêu đề, số lớn và chữ trên triện; không bao giờ cho đoạn văn.
@@ -413,11 +461,14 @@ Khi in: ẩn đầu trang, chân trang, điều hướng; nền trắng chữ đ
 
 **Đường làng (khu khách hàng).** Không thanh bên. Nội dung trong cột `max-w-7xl` lề 16px/24px. Thứ tự từ trên xuống:
 - **Đầu trang dính** nền ngà 92% làm mờ, cao 68px: dấu vCraft, "Đường làng của [tên]", sáu điểm dừng (từ 1280px; 1024–1279px là dải cuộn ngang bên dưới gồm cả tám mục), lối về trang triển lãm (biểu tượng, hiện chữ từ 1536px), đổi chế độ, chuông, tài khoản. Mép dưới là dải hồi văn lam 30%.
-- **Trang chủ của khu:** bến sông cao 620px (chữ đè lên trời ở bên trái, thẻ "xưởng đang mở cửa" bên phải); trên điện thoại tranh thành khối 300px và chữ nằm dưới. Tiếp theo là mục "Đường làng hôm nay" trên nền lưới mạch vữa (`.grout`): bản đồ 1200×380 trong thẻ sứ, rồi nội dung của điểm dừng đang chọn (thường hai cột 0.8 : 1.2 từ 1024px).
-- **Trang con:** đầu trang là dải trời làng thu nhỏ (`LangHead`: mái ngói, lò bầu tỏa khói, đèn lồng khi tối) với viên biểu tượng lam 64px, tiêu đề, lời dẫn giọng kể và thao tác bên phải, mép dưới hồi văn. Nội dung bên dưới trên nền ngà.
+- **Trang chủ của khu:** bến sông cao 620px; lời chào, câu dẫn và nút cùng một trục trái, sau lớp sương màu trời (`.suong`, từ 768px) để chữ không phải đọc trên mái ngói; thẻ "xưởng đang mở cửa" bên phải. Trên điện thoại tranh cao `clamp(168px, 26svh, 232px)` rồi theo thứ tự lời chào → câu dẫn → hai nút → thẻ xưởng, nên nút chính nằm trong màn đầu ở 360px. Tiếp theo là mục "Đường làng hôm nay" trên nền lưới mạch vữa (`.grout`, đệm 48px): bản đồ 1200×380 trong thẻ sứ, rồi nội dung của điểm dừng đang chọn cách 32px (thường hai cột 0.8 : 1.2 từ 1024px).
+- **Trang con:** đầu trang là dải trời làng thu nhỏ (`LangHead`: mái ngói, lò bầu tỏa khói, đèn lồng khi tối); viên biểu tượng lam 48px nằm trên tiêu đề để tiêu đề, lời dẫn và nội dung cùng một trục trái; thao tác ngay dưới lời dẫn (gần nhóm dữ liệu nó tác động), mép dưới hồi văn. Nội dung bên dưới trên nền ngà, cách đầu trang 32px (48px từ 768px); phiếu yêu cầu báo giá rộng 48rem cùng trục trái. Màn đang tải giữ đúng nhịp này (dải đầu trang giữ chỗ rồi lữ khách trên quãng đường) nên chữ không nhảy khi trang thật hiện ra.
+- **Thang khoảng cách:** 8, 12, 16, 24, 32, 48px; lề 16px trên điện thoại, 24px từ 768px; danh sách khe 12px, nhóm cách nhau 48px.
 - **Chân trang:** dải 12 viên men (6 trên điện thoại) trên mạch vữa, rồi nền đêm với khẩu hiệu và ghi nguồn ảnh.
 
-Dưới 1024px: thanh đáy năm ô (bốn điểm dừng hay dùng và "Khác") nền sứ 95% làm mờ, ô cao 58px, chừa vùng an toàn; "Khác" mở tấm trồi lên từ dưới (0.38s) với các mục còn lại và lối về trang triển lãm. Trên điện thoại con đường thành dải điểm dừng cuộn ngang bắt từng ô; khoang lò xếp ba khoang một hàng.
+Dưới 1024px: thanh đáy năm ô (bốn điểm dừng hay dùng và "Khác") nền sứ 95% làm mờ, ô cao 58px, chừa vùng an toàn; "Khác" mở tấm trồi lên từ dưới (0.28s, hiện ngay khi giảm chuyển động) với các mục còn lại và lối về trang triển lãm, mục đang xem ghi "Đang xem"; tiêu điểm vào nút Đóng, Esc để đóng. Trên điện thoại con đường thành dải điểm dừng cuộn ngang trong khung của nó (mép mờ báo còn điểm phía sau, bắt từng ô); khoang lò xếp ba khoang một hàng, vòm thấp 58px. Dưới 400px ẩn dòng "Đường làng của [tên]" cạnh dấu vCraft.
+
+**Cổng đăng nhập (`AuthShell login`).** Máy tính: bức ghép trái và biểu mẫu phải theo tỷ lệ 44 : 56, khung biểu mẫu 29rem; viên lớn của bức ghép (4 cột × 5 hàng) là cảnh sống của cổng, dưới là viên hoa văn và biển cổng (xem "Ba cổng vào làng"); dấu vCraft, tiêu đề, câu dẫn, biểu mẫu và dòng hỗ trợ cùng một trục trái; chỉ căn giữa theo chiều dọc khi cửa sổ cao từ 860px, thấp hơn thì trang cuộn tự nhiên (kể cả khi khối lỗi hiện ra). Bức ghép dính trừ cả chiều cao thanh demo (`--demo-h`) nên không bị cắt đáy. Điện thoại và máy tính bảng: một cột theo thứ tự lối về và đổi giao diện → dải cảnh của cổng có biển cổng treo ở giữa mép trên (tỉ lệ 12 : 5, rộng tối đa bằng khung biểu mẫu 29rem nên cùng trục với chữ; cao 149px ở 358px, góc 10px; nhờ giữ tỉ lệ, dải cho thấy cùng một khúc cảnh ở mọi bề rộng: bến và thuyền chở hàng, bàn xoay và kệ, trống đình và đĩa) → dấu vCraft → tiêu đề → biểu mẫu → liên kết hỗ trợ → chọn cổng. Chọn cổng: ba ô cao 44px, xuống dòng khi cần, mục đang mở phủ men của cổng, chữ đậm và nổi một lớp; trên ô có dòng "Đăng nhập với vai trò khác".
 
 **Quy tắc Mỗi điểm dừng một vật thể.** Nội dung của một điểm dừng mở bằng vật thể của nó (đồng hồ lò, bàn xoay, kệ, sổ hộ chiếu, thư), rồi mới tới danh sách. Không dựng lưới thẻ giống nhau cho mọi điểm.
 
@@ -501,7 +552,7 @@ Viên gốm men ấn được: chắc tay, có gờ men và lún khi ấn.
 Thành phần nằm trong `src/components/lang/` (`lang-shell`, `village-scene`, `village-road`, `pieces`, `glyphs`, `lang-press`, `words`) và `src/styles/lang.css`; gốc khu là lớp `.lang` (cùng `.ui-operate`), chỉ dùng trong `/account`.
 - **Khung (`LangShell`):** đầu trang dính như mục Layout; mục đang mở có vạch lam 3px trượt theo khi đổi trang (`NavMarker`, dải cuộn ngang tự cuộn mục mới vào giữa); số đếm là ô đất nung 18px chữ `on` 12px, "9+" khi quá chín, nhãn đọc ghi rõ loại việc. Trên điện thoại tên đọc của ô bắt đầu bằng tên mục rồi mới tới số việc.
 - **Bến sông (`VillageScene`):** SVG 1440×640 `xMidYMax slice`; mặt trời là mặt trống đồng quay chậm (đêm: trăng), đàn chim bay ngang, khói lò, sông trôi hai lớp sóng mây, thuyền chở hai món gốm tách nền dập dềnh, thuyền xa trôi qua, tre đung đưa. Lời chào lấy tên gọi của khách; lời kể ghép từ việc thật (bản nháp chưa gửi, chào giá cần so, đơn chờ lệnh sản xuất, đơn chờ xác nhận nhận hàng, xưởng mong lời đánh giá, buổi nặn kế tiếp). Hai thao tác: "Đi dọc đường làng" và một thao tác theo ngữ cảnh ("So bốn chào giá" hoặc "Tạo yêu cầu báo giá").
-- **Đường làng (`VillageRoad`):** sáu nút điểm dừng (`aria-pressed`, `aria-controls="diem-dung"`), mỗi nút có biểu tượng nét 2.2 (`TramIcon`), tên giọng kể, dòng phụ là số liệu thật, ô đếm khi có việc gấp. ← → đi sang điểm bên cạnh, Home/End về đầu/cuối. Người lữ khách đi theo đúng con đường (đo `getPointAtLength`, 0.5–1.5s, nảy bước), quay mặt theo hướng đi, dừng chân lệch 96 đơn vị cạnh biển.
+- **Đường làng (`VillageRoad`):** sáu nút điểm dừng (`aria-pressed`, `aria-controls="diem-dung"`), mỗi nút có biểu tượng nét 2.2 (`TramIcon`), tên 15px 600, dòng phụ là số liệu thật, ô đếm khi có việc gấp. Điểm đang chọn: viền men lam hai lớp, ô biểu tượng phủ men và mũi tam giác lam chỉ xuống chấm trên đường (trên điện thoại là vạch lam 3px ở đáy ô) – nhận ra được cả khi không phân biệt màu. ← → đi sang điểm bên cạnh, Home/End về đầu/cuối. Nút và nội dung đổi ngay; người lữ khách đi theo đúng con đường (đo `getPointAtLength`, 350–900ms, chậm dần) như phản hồi đi kèm, quay mặt theo hướng đi, dừng chân lệch 96 đơn vị cạnh biển; bấm liên tiếp thì đi tiếp từ chỗ đang đứng và dừng ở điểm chọn cuối.
 - **Cổng làng:** số việc lớn Phudu lam + câu kể; danh sách việc (`TaskList`): viên đất nung dấu thoi cho việc gấp, viên ngọc dấu tròn cho lời đánh giá còn nợ.
 - **Lò đơn sỉ:** đồng hồ lò (`KilnDial`) trên sơn then, cung 240° chia sáu chặng, kim lắc về đúng chặng của đơn gấp nhất (cùng mức thì đơn đã đi xa hơn); danh sách đơn (`OrderCard`) với dải sáu viên công đoạn (`StageTrack`: Đất thô, Nhào đất, Vuốt hình, Vẽ men, Vào lò, Ra lò) thẳng hàng với nhãn phía trên.
 - **Bàn xoay:** bình men lam xoay trên bàn (`PotteryWheel`, hoa văn trôi dưới lớp bóng hình trụ); vé buổi nặn (`VisitCard`: cuống ngày lam bên trái, xưởng, trạng thái có dấu hình, giờ, số khách, tiền, "Thêm vào lịch" .ics, "Chỉ đường"); khi chưa có buổi hẹn là các xưởng có lớp (`OpenWorkshopRow`), xưởng đang mở xếp trước.
@@ -509,16 +560,30 @@ Thành phần nằm trong `src/components/lang/` (`lang-shell`, `village-scene`,
 - **Hộ chiếu làng nghề (`Passport`, `Stamp`, `TraceCard`):** sổ mở đôi, trang phải là các triện son (mã lô + tên xưởng) đóng xuống lần lượt, ô trống viền đứt "chỗ cho triện tiếp theo"; trang Hộ chiếu có thêm từng trang sổ (ảnh lô, men, xưởng xác thực, công đoạn, nhiệt độ nung, ngày khóa nhật ký).
 - **Bến thư (`LetterCard`):** thư giấy dó nhóm theo ngày, thư chưa đọc có dấu son "Mới" và tiêu đề đậm; mở thư là đánh dấu đã đọc (`NotificationLink`).
 - **Đầu trang con (`LangHead`), lời mời (`Invite`), ấn xưởng (`Seal`):** ấn là viên men lam vuông mang chữ tắt của xưởng; viên để mộc (nền ngà, viền lam đứt) là xưởng bạn chưa đánh giá. Ấn là dấu nhận diện, không phải triện xác thực.
-- **Thẻ du khách (Hồ sơ):** đầu thẻ men lam ("Thẻ du khách · làng gốm Bát Tràng", tên, tổ chức, ấn giấy chữ lam), dải hồi văn, liên hệ, ba số: buổi nặn đã đi, con triện, mẻ đã ra lò. Danh sách thiết bị đăng nhập hiện năm mục đầu, phần còn lại mở bằng "Xem cả … thiết bị".
-- **Phòng báo giá (`QuoteRoom variant="lang"`):** dải lò bậc thang sơn then với tàn lửa bay lên: đường dẫn vị trí → tiêu đề giọng kể → mã phiếu vàng, nhãn trạng thái nền chỉ vàng, **huy hiệu "Record vN · Optimistic Lock"** (nền `lam`, chữ `on`, mono 12px, biểu tượng khóa) → tóm tắt → **sáu khoang lò = sáu trạng thái** (khoang đã qua đỏ lửa, khoang hiện tại có ngọn lửa lập lòe và `aria-current="step"`, khoang chưa tới nguội; mỗi khoang ghi tên trạng thái và công đoạn; đơn đã giao thì cả sáu đã nung, đơn hủy thì lò tắt) → dòng "Việc tiếp theo của bạn" hoặc lời chờ. Huy hiệu và sáu khoang là yêu cầu của đề bài: luôn nằm trong màn hình đầu, không được ẩn hay gập. Bên dưới: thẻ chào giá (tên xưởng giọng kể, đơn giá ngọc khi trong ngân sách và đất nung khi vượt, nhận làm, số ngày, cảnh báo trễ hạn có biểu tượng và chữ, uy tín, lời chào giá, phiên bản chào giá), nút −/+ theo bước tròn một phần mười số lượng (5.000 → 500), ô gõ số tự chặn ở mức xưởng nhận làm; thẻ đang được chia có viền men ngọc; thanh mười viên gốm (viên lam, chia thừa thì đất nung) với tổng, thành tiền, thiếu/thừa và nút "Chấp nhận & phân bổ đơn hàng" (chỉ mở khi chia đúng số lượng, xuống dòng và trải hết thẻ trên điện thoại nhỏ); mô phỏng xung đột 409; chi tiết yêu cầu và lịch sử trạng thái ở cột phải.
+- **Thẻ du khách (Hồ sơ):** đầu thẻ men lam (tên, tổ chức, ấn giấy chữ lam; tên thẻ là nhãn đọc của khối và dòng chú thích bên dưới, không đặt dòng nhãn nhỏ trên tên), dải hồi văn, liên hệ, ba số: buổi nặn đã đi, con triện, mẻ đã ra lò. Danh sách thiết bị đăng nhập hiện năm mục đầu, phần còn lại mở bằng "Xem cả … thiết bị".
+- **Phòng báo giá (`QuoteRoom variant="lang"`):** dải lò bậc thang sơn then với tàn lửa bay lên: đường dẫn vị trí → tiêu đề tác vụ (24 → 32px) → mã phiếu vàng, nhãn trạng thái nền chỉ vàng 14px, **huy hiệu "Record vN · Optimistic Lock"** (nền `lam`, chữ `on`, mono 12px, biểu tượng khóa) → tóm tắt → dòng "Việc tiếp theo của bạn" hoặc lời chờ (tỷ lệ lô viết bằng số, "0/2 lô") → **sáu khoang lò = sáu trạng thái** (khoang đã qua đỏ lửa, khoang hiện tại có ngọn lửa lập lòe và `aria-current="step"`, khoang chưa tới nguội; mỗi khoang ghi tên trạng thái 14px và công đoạn; đơn đã giao thì cả sáu đã nung, đơn hủy thì lò tắt). Nút Làm mới và Hủy yêu cầu ở góc phải trên máy tính, cuối dải trên điện thoại. Huy hiệu và sáu khoang là yêu cầu của đề bài: luôn nằm trong màn hình đầu, không được ẩn hay gập. Bên dưới: thẻ chào giá (tên xưởng 18px 600, đơn giá ngọc khi trong ngân sách và đất nung khi vượt, nhận làm, số ngày, cảnh báo trễ hạn có biểu tượng và chữ, uy tín, lời chào giá, phiên bản chào giá), nút −/+ theo bước tròn một phần mười số lượng (5.000 → 500), ô gõ số tự chặn ở mức xưởng nhận làm; thẻ đang được chia có viền men ngọc; thanh mười viên gốm (viên lam, chia thừa thì đất nung) với tổng, thành tiền, thiếu/thừa và nút "Chấp nhận & phân bổ đơn hàng" (chỉ mở khi chia đúng số lượng, xuống dòng và trải hết thẻ trên điện thoại nhỏ); mô phỏng xung đột 409; chi tiết yêu cầu và lịch sử trạng thái ở cột phải.
 
 **Chuyển động của Đường làng** (mọi chuyển động tắt khi giảm chuyển động; kim đồng hồ lò đứng sẵn ở chặng):
 - **Chuyển trang:** trang mới hiện từ mờ trong 0.2s (`lang-page`); trong lúc tải, lữ khách đi đi lại lại trên một quãng đường gạch với dòng "Đang đi tới điểm dừng…" (`loading.tsx`, `role="status"`).
 - **Gợn nước khi nhấn** (`LangPress`): hai vòng lam loang ra tại điểm bấm trong 0.52s, không chặn điều hướng.
-- **Nội dung điểm dừng:** khối trồi 14px trong 0.55s (`hien`); hàng việc, đơn, thư, tác phẩm gắn vào lần lượt cách nhau 70–110ms (`gan-vien`); triện đóng xuống cách nhau 220ms (`dong-dau`).
+- **Nội dung điểm dừng:** một nhịp nhẹ 200ms (`hien`, trồi 8px) cho khối vừa đổi; bên trong khối không gắn vào lần lượt nữa (mỗi thao tác một phản hồi chính). Danh sách ở trang con vẫn gắn vào lần lượt 0.6s (`gan-vien`); triện đóng xuống cách nhau 220ms (`dong-dau`).
+- **Tương tác:** nút, liên kết, thẻ đổi màu hoặc viền trong 120–180ms; thẻ và điểm dừng nhấc 1–2px chỉ trên thiết bị có rê chuột (`@media (hover: hover)`), lún 1px khi bấm; vạch điều hướng trượt bằng `translateX` + `scaleX` (không animate độ rộng).
+- **Cổng đăng nhập** (`src/styles/cong.css`): biển cổng trồi 10px trong 240ms và lớp cảnh dịu vào 280ms khi mở hoặc chuyển cổng; tiêu đề, biểu mẫu và nút có sẵn từ khung hình đầu. Cảnh chạy vòng lặp chậm: bến sông có khói lò 7s, sông trôi hai lớp 9s/15s, thuyền bập bềnh 4.2s, tre đu đưa 6.5s, chim bay ngang 40s, thuyền xa 80s; xưởng có lửa lò lập lòe 1.6s, tàn lửa bay 4.5s, bàn xoay 1.8s một vòng; hiên đình có chấm xưởng đang mở loang 2.2s và đường điều phối đơn sỉ chạy 1.6s; đèn lồng lắc 3s và sao nhấp nháy 3.4s khi tối. Giảm chuyển động: hiện ngay, cảnh đứng yên.
 - **Phòng báo giá:** tàn lửa bay 6s, ngọn lửa khoang hiện tại lập lòe 1.4s, viên chia đơn gắn vào khi lấp đầy.
 
 **Ảnh tách nền (nguồn gốc bắt buộc).** Tác phẩm đứng thẳng trên kệ và trên thuyền dùng ảnh WebP đã tách nền trong `public/seed/cutout/`. Mỗi ảnh tách nền bằng mô hình phông nền + GrabCut rồi duyệt tay, và phải có tệp `.webp.json` đi kèm ghi nguồn gốc ảnh gốc (nguồn, tác giả, giấy phép), ảnh dẫn xuất từ đâu và cách xử lý. Chỉ ảnh có tên trong danh mục `src/lib/cutouts.ts` mới được đứng trên kệ; còn lại nằm trong khung ảnh.
+
+### Ba cổng vào làng – đăng nhập (Signature)
+Duyệt 29/11/2026. Mỗi cổng đăng nhập một cảnh sống thay cho ô ảnh lớn của bức ghép: `CanhCong` trong `src/components/auth/canh-cong.tsx`, màu và chuyển động trong `src/styles/cong.css` (nạp ở layout khu xác thực).
+- **Khách hàng, bến sông Đường làng:** thuyền chở hũ và bát men ngọc thật cập bến; sau lưng là nhà ngói, đình và lò bầu tỏa khói. Sáng là bình minh, tối là đêm hội đèn.
+- **Nghệ nhân, trong xưởng:** lò bậc thang năm khoang đỏ lửa, bàn xoay với chiếc bình mộc đang vuốt, kệ gỗ bày bình men lam và chén men lam thật. Sáng là sớm mai, tối là ca đêm canh lò.
+- **Ban quản lý, hiên đình:** nhìn ra cả làng (dòng sông, ngõ, xưởng đang mở sáng chấm ngọc, một xưởng mang triện xác thực, đường điều phối đơn sỉ chạy về đình); phía trước là trống đình, đĩa men lam thật và biển "ĐÌNH LÀNG BÁT TRÀNG" sơn then chỉ vàng. Viên hoa văn cạnh biển cổng là vòng trống đồng (`VanTrong`) nét ngọc trên nền sứ.
+- **Biển cổng (hoành phi gốm):** Bát Tràng vẫn nung hoành phi bằng gốm, nên tên cổng được dựng thành một tấm như thế. Máy tính: chính viên men 3 cột trong bức ghép (`.bien-cong-lon`), khung chỉ kép (viền ngoài 1.5px `chỉ nhạt` 55% lùi 8px, bo 3px, bốn miếng bịt góc 16 × 3px như góc đồng của biển sơn then; viền trong 1px 26% lùi 13px, bo 2px), chữ Phudu đứng giữa. Điện thoại và máy tính bảng: biển nhỏ (`.bien-cong-nho`) treo giữa mép trên dải cảnh, khung chỉ đơn lùi 3px, bóng rủ xuống cảnh. Không dùng hoa văn rời hai bên chữ: ở cỡ nhỏ chúng đọc thành dấu cộng.
+- **Khung cảnh:** SVG 640×860, `role="img"` với `aria-label` kể lại cảnh. Máy tính dùng `xMidYMid slice`; dải điện thoại (prop `day`) dùng `xMidYMax slice` để giữ phần đất và đồ vật. Prop `idp` làm tiền tố cho mọi id (`ghep` cho bức ghép, `dai` cho dải) vì cả hai bản cùng nằm trong trang.
+- **Ngày và đêm:** màu cảnh là biến trên `.canh-khach`, `.canh-nghenhan`, `.canh-bql`, đổi theo `html[data-theme="dark"]`; lớp sao và đèn bật bằng `--sao` và `--den`. Cảnh đi theo nút đổi giao diện, không theo giờ thật.
+- **Đồ vật thật:** chỉ dùng ảnh tách nền có tệp nguồn gốc: `ngoc-jar`, `ngoc-bowl` (bến sông), `chu-dau-jar`, `lam-tea-bowl-2` (xưởng), `lam-big-plate` (hiên đình).
+- **Ô mật khẩu:** nút mắt 44px nằm trong ô (`aria-pressed`, nhãn "Hiện mật khẩu"/"Ẩn mật khẩu"), ô nhập chừa lề phải 56px.
+- Trang đăng ký và quên mật khẩu (`AuthShell` không có `login`) giữ bức ghép ảnh như cũ.
 
 ### Bức ghép mở màn (Signature)
 Viên biển hiệu lam ở giữa giữ tiêu đề Phudu và hai lối vào; quanh nó là ảnh tác phẩm thật làm viên, viên men hoa văn, viên "xưởng đang mở" với vòng sáng nhịp, viên QR mời truy xuất và viên triện xác thực. Các viên gắn vào lưới theo hiệu ứng `tile-set` (0.85s, `cubic-bezier(0.16, 1, 0.3, 1)`), độ trễ tăng 85ms tỏa ra từ viên biển hiệu, mỗi viên có độ lệch và góc xoay riêng.

@@ -87,13 +87,13 @@ export default async function AccountQuotes({ searchParams }: { searchParams: Pr
 
             <div key={active.key} className="hien">
               {list.length === 0 ? (
-                <p className="py-6 font-serif text-[1.25rem] text-tro giong-ke">{active.empty}</p>
+                <p className="max-w-2xl py-6 text-tro">{active.empty}</p>
               ) : (
                 <>
                   <ol className="mb-2 hidden grid-cols-6 gap-1.5 px-[17px] text-[13px] text-tro sm:grid" aria-hidden>
                     {CONG_DOAN.map((c) => <li key={c} className="truncate">{c}</li>)}
                   </ol>
-                  <ul className="grid grid-cols-1 gap-3.5">
+                  <ul className="grid grid-cols-1 gap-3">
                     {list.map((q, i) => (
                       <li key={q.id} className="gan-vien" style={{ animationDelay: `${Math.min(i, 8) * 70}ms` }}><OrderCard q={q} /></li>
                     ))}
