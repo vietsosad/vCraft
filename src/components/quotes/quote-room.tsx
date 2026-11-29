@@ -174,7 +174,7 @@ export function QuoteRoom({ initial, variant, head }: { initial: QuoteView; vari
   const nextStep = quoteNextStep({ status: q.status, bids: q.bids.length, batchesOpen, batches: q.allocatedBatches.length });
 
   const L = variant === "lang";
-  const h2c = L ? "font-serif text-[1.65rem] font-bold leading-tight giong-ke" : undefined;
+  const h2c = L ? "text-xl font-semibold leading-snug md:text-[1.375rem]" : undefined;
   const step = niceStep(q.quantity / 10);
   const setQty = (bidId: string, max: number, n: number) => setSelection((s) => ({ ...s, [bidId]: Math.max(0, Math.min(max, n)) }));
   const doRefresh = () => refresh().then(() => toast({ kind: "info", title: "Đã tải dữ liệu mới nhất" }));
@@ -232,10 +232,21 @@ export function QuoteRoom({ initial, variant, head }: { initial: QuoteView; vari
   const waitLine =
     q.status === "CANCELLED" ? `Lò đã tắt: yêu cầu bị hủy.${q.cancelReason ? ` Lý do: ${q.cancelReason}` : ""}`
       : delivered ? "Mẻ gốm đã ra lò và giao đủ cho bạn."
-        : q.status === "IN_PRODUCTION" ? `Lò đang cháy đều: ${soChu(q.allocatedBatches.length - batchesOpen)}/${soChu(q.allocatedBatches.length)} lô đã khóa nhật ký sản xuất.`
+        : q.status === "IN_PRODUCTION" ? `Lò đang cháy đều: ${q.allocatedBatches.length - batchesOpen}/${q.allocatedBatches.length} lô đã khóa nhật ký sản xuất.`
           : `Đang chờ các xưởng chào giá: đã mời ${soChu(q.invitations.length)} xưởng, trang tự cập nhật mỗi 15 giây.`;
+  const langActions = (
+    <>
+      <Button variant="ghost" onClick={doRefresh} className="!text-[#f3dc9f] hover:!bg-white/10"><RefreshCw className="size-4" /> Làm mới</Button>
+      {canCancel && (
+        <Button variant="outline" onClick={() => setCancelOpen(true)} className="!border-white/25 !bg-transparent !text-[#fffdf8] hover:!border-white/50 hover:!bg-white/10">
+          <Ban className="size-4" /> Hủy yêu cầu
+        </Button>
+      )}
+    </>
+  );
+  /** Đầu phòng theo thứ tự đọc: tiêu đề → mã, trạng thái, khóa lạc quan → tóm tắt → việc tiếp theo → sáu khoang lò. */
   const langTop = (
-    <section className="lo-bac relative overflow-hidden pb-14 pt-6 md:pt-8" aria-labelledby="phong-bao-gia">
+    <section className="lo-bac relative overflow-hidden pb-12 pt-6 md:pt-8" aria-labelledby="phong-bao-gia">
       <div aria-hidden className="pointer-events-none absolute inset-0">
         {cur >= 0 && !delivered && TAN.map(([left, delay, dx]) => (
           <span key={left} className="tan" style={{ left: `${left}%`, animationDelay: `${delay}s`, ["--dx" as string]: `${dx}px` } as CSSProperties} />
@@ -243,29 +254,38 @@ export function QuoteRoom({ initial, variant, head }: { initial: QuoteView; vari
       </div>
       <div className="relative mx-auto max-w-7xl px-4 md:px-6">
         {head}
-        <div className="mt-4 flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+        <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
           <div className="min-w-0 max-w-4xl">
-            <h1 id="phong-bao-gia" className="hien max-w-[28ch] text-balance font-serif text-[clamp(1.9rem,3.4vw,2.6rem)] font-extrabold leading-[1.15] giong-ke">{q.title}</h1>
-            <div className="hien mt-3.5 flex flex-wrap items-center gap-2" style={{ animationDelay: ".08s" }}>
+            <h1 id="phong-bao-gia" className="max-w-[34ch] text-[1.5rem] font-bold leading-[1.3] md:text-[2rem] md:leading-[1.25]">{q.title}</h1>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
               <span className="code text-sm text-[#f3dc9f]">{q.requestCode}</span>
-              <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#f3dc9f] px-2 py-0.5 text-xs font-semibold text-[#1e1511]">
+              <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#f3dc9f] px-2 py-0.5 text-sm font-semibold text-[#1e1511]">
                 <StatusMark mark={QUOTE_MARK[q.status]} /> {QUOTE_STATUS[q.status].label}
               </span>
               {lockBadge}
             </div>
-            <p className="hien mt-3 text-[15px] text-[#e6d9bf]" style={{ animationDelay: ".14s" }}>{summary}</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-[#e6d9bf]">{summary}</p>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Button variant="ghost" onClick={doRefresh} className="!text-[#f3dc9f] hover:!bg-white/10"><RefreshCw className="size-4" /> Làm mới</Button>
-            {canCancel && (
-              <Button variant="outline" onClick={() => setCancelOpen(true)} className="!border-white/25 !bg-transparent !text-[#fffdf8] hover:!border-white/50 hover:!bg-white/10">
-                <Ban className="size-4" /> Hủy yêu cầu
-              </Button>
-            )}
-          </div>
+          <div className="hidden shrink-0 flex-wrap gap-2 lg:flex">{langActions}</div>
         </div>
 
-        <ol className="lo-bac-hang mt-10 flex items-end gap-3" aria-label="Sáu trạng thái của đơn">
+        <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[10px] border border-white/[0.12] bg-white/[0.06] px-4 py-3 text-[15px] md:px-[18px]">
+          {q.viewer.isOwner && nextStep ? (
+            <>
+              <span className="text-[#d9cdb7]">Việc tiếp theo của bạn:</span>
+              <strong className="font-semibold">{nextStep.label}</strong>
+              {q.status === "ARTISANS_BIDDING" && (
+                <a href="#chao-gia" className="inline-flex min-h-11 items-center gap-1 font-semibold text-[#f3dc9f] underline-offset-4 hover:underline">
+                  Tới bảng chào giá <ArrowDown className="size-4" aria-hidden />
+                </a>
+              )}
+            </>
+          ) : (
+            <span className="py-2.5 text-[#e6d9bf]">{waitLine}</span>
+          )}
+        </p>
+
+        <ol className="lo-bac-hang mt-8 flex items-end gap-3" aria-label="Sáu trạng thái của đơn">
           {QUOTE_FLOW.map((s, i) => {
             const state = delivered || i < cur ? "da" : i === cur ? "nay" : "sau";
             return (
@@ -287,21 +307,7 @@ export function QuoteRoom({ initial, variant, head }: { initial: QuoteView; vari
           })}
         </ol>
 
-        <p className="hien mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[10px] border border-white/[0.12] bg-white/[0.06] px-[18px] py-3 text-[15px]" style={{ animationDelay: ".2s" }}>
-          {q.viewer.isOwner && nextStep ? (
-            <>
-              <span className="text-[#d9cdb7]">Việc tiếp theo của bạn:</span>
-              <strong className="font-semibold">{nextStep.label}</strong>
-              {q.status === "ARTISANS_BIDDING" && (
-                <a href="#chao-gia" className="inline-flex min-h-11 items-center gap-1 font-semibold text-[#f3dc9f] underline-offset-4 hover:underline">
-                  Tới bảng chào giá <ArrowDown className="size-4" aria-hidden />
-                </a>
-              )}
-            </>
-          ) : (
-            <span className="py-2.5 text-[#e6d9bf]">{waitLine}</span>
-          )}
-        </p>
+        <div className="mt-8 flex flex-wrap gap-2 lg:hidden">{langActions}</div>
       </div>
     </section>
   );
@@ -402,7 +408,7 @@ export function QuoteRoom({ initial, variant, head }: { initial: QuoteView; vari
   const over = totalSelected > q.quantity;
   const langBids = (
     <>
-      <ul className="grid grid-cols-1 gap-3.5">
+      <ul className="grid grid-cols-1 gap-3">
         {pendingBids.map((b) => {
           const late = b.estimatedDays > q.deadlineDays;
           const within = b.offeredPricePerUnit <= q.targetBudgetPerUnit;
@@ -413,8 +419,8 @@ export function QuoteRoom({ initial, variant, head }: { initial: QuoteView; vari
               <div className="grid grid-cols-1 items-center gap-x-6 gap-y-4 md:grid-cols-[minmax(0,1fr)_auto]">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
-                    <h3 className="font-serif text-[1.35rem] font-bold leading-snug giong-ke">
-                      <Link href={`/artisans/${b.artisan.slug}`} className="hover:underline">{name}</Link>
+                    <h3 className="text-lg font-semibold leading-snug">
+                      <Link href={`/artisans/${b.artisan.slug}`} className="underline-offset-4 hover:underline">{name}</Link>
                     </h3>
                     <span className={cn("tabular text-[1.15rem] font-bold", within ? "text-ngoc" : "text-datnung")}>{formatVnd(b.offeredPricePerUnit)}/sp</span>
                   </div>
@@ -442,7 +448,7 @@ export function QuoteRoom({ initial, variant, head }: { initial: QuoteView; vari
                     />
                     <button type="button" className="nut-buoc" onClick={() => setQty(b.id, b.committedQuantity, qty + step)} disabled={qty >= b.committedQuantity} aria-label={`Thêm ${formatNumber(step)} sản phẩm cho ${name}`}>+</button>
                   </div>
-                  <span className="text-[13px] text-tro">{qty > 0 ? `thành tiền ${formatVnd(qty * b.offeredPricePerUnit)}` : `chưa chia · tối đa ${formatNumber(b.committedQuantity)}`}</span>
+                  <span className="text-sm text-tro" aria-live="polite">{qty > 0 ? `thành tiền ${formatVnd(qty * b.offeredPricePerUnit)}` : `chưa chia · tối đa ${formatNumber(b.committedQuantity)}`}</span>
                 </div>
               </div>
             </li>
@@ -548,7 +554,7 @@ export function QuoteRoom({ initial, variant, head }: { initial: QuoteView; vari
                         <span className="code text-[13px] text-lam">{b.batchCode}</span>
                         <Badge tone={done ? "celadon" : "gold"}>{done ? "Đã ra lò" : "Đang trong lò"}</Badge>
                       </span>
-                      <span className="font-serif text-[1.25rem] font-bold leading-snug giong-ke">{b.artisan.workshopName}</span>
+                      <span className="text-lg font-semibold leading-snug">{b.artisan.workshopName}</span>
                       <span className="text-sm text-tro"><span className="tabular">{formatNumber(b.allocatedQuantity ?? 0)}</span> sản phẩm · {Math.min(n, 6)}/6 công đoạn đã ghi</span>
                       <span className="grid grid-cols-6 gap-1.5" role="img" aria-label={`${Math.min(n, 6)} trên 6 công đoạn đã ghi`}>
                         {Array.from({ length: 6 }, (_, i) => <span key={i} title={CONG_DOAN[i]} className={cn("o", i < n ? "da" : i === n && !done ? "nay" : "")} />)}
@@ -590,7 +596,7 @@ export function QuoteRoom({ initial, variant, head }: { initial: QuoteView; vari
         {/* Cột phải */}
         <aside className="space-y-5">
           <Card className="p-5 text-sm">
-            {L ? <h2 className="mb-2.5 font-serif text-[1.3rem] font-bold giong-ke">Chi tiết yêu cầu</h2> : <p className="label mb-3 !text-lam">Chi tiết yêu cầu</p>}
+            {L ? <h2 className="mb-3 text-lg font-semibold">Chi tiết yêu cầu</h2> : <p className="label mb-3 !text-lam">Chi tiết yêu cầu</p>}
             <p className={cn("whitespace-pre-line leading-relaxed", L && "text-[15px] leading-[1.6]")}>{q.specifications}</p>
             <dl className="mt-4 space-y-2 border-t border-vua pt-4">
               <div className="flex justify-between gap-3"><dt className="text-tro">Ngân sách</dt><dd className="tabular font-medium">{formatVnd(q.targetBudgetPerUnit)}/sp</dd></div>
@@ -603,7 +609,7 @@ export function QuoteRoom({ initial, variant, head }: { initial: QuoteView; vari
 
           <Card className="p-5">
             {L ? (
-              <h2 className="mb-3.5 font-serif text-[1.3rem] font-bold giong-ke">Lịch sử trạng thái</h2>
+              <h2 className="mb-4 text-lg font-semibold">Lịch sử trạng thái</h2>
             ) : (
               <p className="label mb-4 flex items-center gap-1.5 !text-lam"><History className="size-4" /> Lịch sử trạng thái</p>
             )}
