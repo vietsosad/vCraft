@@ -8,10 +8,10 @@ export const metadata: Metadata = { title: "Đăng nhập khách hàng" };
 export default function LoginPage() {
   return (
     <AuthShell
+      login
       portal="customer"
-      image="artisan-paint"
       title="Chào mừng trở lại"
-      subtitle="Theo dõi đơn đặt sỉ, lịch nặn gốm và những tác phẩm bạn đã lưu."
+      subtitle={"Theo dõi đơn đặt sỉ, lịch nặn gốm và những tác phẩm bạn đã lưu."}
       aside={<PortalSwitch current="customer" />}
     >
       <Suspense>
