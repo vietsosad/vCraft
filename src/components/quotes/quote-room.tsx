@@ -8,7 +8,7 @@ import { GLAZES, QUOTE_FLOW, QUOTE_STATUS, categoryLabel } from "@/lib/constants
 import { formatDate, formatNumber, formatVnd, timeAgo } from "@/lib/format";
 import { asStages, asStrings } from "@/lib/types";
 import { quoteNextStep } from "@/lib/order-legs";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { Badge, Card, EmptyState, StatusMark } from "@/components/ui/primitives";
 import { ConfirmDialog, Dialog } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/form";
@@ -541,6 +541,11 @@ export function QuoteRoom({ initial, variant, head }: { initial: QuoteView; vari
             <section>
               <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
                 <h2 className={h2c}>{L ? "Các lô đang trong lò" : "Phân bổ sản xuất"}</h2>
+                {q.viewer.isArtisan && myBid?.status === "ACCEPTED" && ["BUYER_ACCEPTED", "IN_PRODUCTION"].includes(q.status) && (
+                  <ButtonLink href={`/dashboard/artisan/batches/new?quote=${q.requestCode}`} variant="outline" size="sm">
+                    + Mở thêm lô cho đơn này
+                  </ButtonLink>
+                )}
                 {canManage && q.status === "BUYER_ACCEPTED" && <Button variant="primary" onClick={() => setConfirm("start")}><Factory className="size-4" /> Phát lệnh sản xuất</Button>}
                 {canManage && q.status === "IN_PRODUCTION" && <Button variant="celadon" onClick={() => setConfirm("deliver")}><PackageCheck className="size-4" /> Xác nhận đã nhận đủ hàng</Button>}
               </div>
@@ -548,8 +553,10 @@ export function QuoteRoom({ initial, variant, head }: { initial: QuoteView; vari
                 {q.allocatedBatches.map((b) => {
                   const n = asStages(b.productionStages).length;
                   const done = b.status === "COMPLETED";
+                  const isMyBatch = q.viewer.isArtisan && b.artisanId === q.viewer.artisanId;
+                  const batchHref = isMyBatch ? `/dashboard/artisan/batches/${b.batchCode}` : `/trace/${b.batchCode}`;
                   return L ? (
-                    <Link key={b.id} href={`/trace/${b.batchCode}`} className="viec flex-col items-stretch gap-2">
+                    <Link key={b.id} href={batchHref} className="viec flex-col items-stretch gap-2">
                       <span className="flex items-center justify-between gap-2">
                         <span className="code text-[13px] text-lam">{b.batchCode}</span>
                         <Badge tone={done ? "celadon" : "gold"}>{done ? "Đã ra lò" : "Đang trong lò"}</Badge>
@@ -561,14 +568,21 @@ export function QuoteRoom({ initial, variant, head }: { initial: QuoteView; vari
                       </span>
                     </Link>
                   ) : (
-                    <Link key={b.id} href={`/trace/${b.batchCode}`} className="rounded-[var(--radius-tile)] border border-vua bg-su/80 p-4 hover:border-datnung/40">
+                    <Link key={b.id} href={batchHref} className="rounded-[var(--radius-tile)] border border-vua bg-su/80 p-4 transition-colors hover:border-datnung/40">
                       <div className="flex items-center justify-between">
                         <p className="code text-[13px] text-lam">{b.batchCode}</p>
                         <Badge tone={done ? "celadon" : "gold"}>{done ? "Hoàn tất" : "Đang làm"}</Badge>
                       </div>
                       <p className="mt-1 text-lg font-semibold">{b.artisan.workshopName}</p>
-                      <p className="text-sm text-tro">{formatNumber(b.allocatedQuantity ?? 0)} sản phẩm · {n}/6 công đoạn</p>
+                      <p className="text-sm text-tro">
+                        {b.allocatedQuantity ? `${formatNumber(b.allocatedQuantity)} sản phẩm · ` : ""}{n}/6 công đoạn
+                      </p>
                       <div className="mt-2 h-1.5 overflow-hidden rounded bg-nga-sau"><div className="h-full bg-datnung" style={{ width: `${Math.min(100, (n / 6) * 100)}%` }} /></div>
+                      {isMyBatch && (
+                        <p className="mt-2 text-xs font-semibold text-datnung">
+                          {n === 0 ? "Ghi mốc sản xuất đầu tiên →" : done ? "Xem nhật ký & in tem QR →" : "Cập nhật nhật ký lô →"}
+                        </p>
+                      )}
                     </Link>
                   );
                 })}

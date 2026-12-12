@@ -111,7 +111,11 @@ export function BatchManager({ batch }: { batch: BatchView }) {
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-sm text-datnung">{batch.batchCode}</span>
             <Badge tone={locked ? "celadon" : "gold"}>{locked ? <><Lock className="size-3" /> Đã khóa {batch.lockedAt ? formatDate(batch.lockedAt) : ""}</> : "Đang sản xuất"}</Badge>
-            {batch.quote && <Badge tone="cobalt">Đơn {batch.quote.requestCode}</Badge>}
+            {batch.quote && (
+              <Link href={`/dashboard/artisan/quotes/${batch.quote.requestCode}`} className="hover:opacity-85">
+                <Badge tone="cobalt">Đơn {batch.quote.requestCode} ↗</Badge>
+              </Link>
+            )}
           </div>
           <h1 className="mt-2">{batch.batchTitle}</h1>
           <p className="text-sm text-tro">{formatNumber(batch.quantityProduced)} sản phẩm · {formatNumber(batch.scanCount)} lượt quét QR</p>

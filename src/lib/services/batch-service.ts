@@ -20,10 +20,27 @@ async function getOwnBatch(artisanId: string, code: string) {
 
 export async function createBatch(artisanId: string, input: BatchCreateInput) {
   return prisma.$transaction(async (tx) => {
+    const quoteRequestId = input.quoteRequestId || null;
+    if (quoteRequestId) {
+      const bid = await tx.quoteBid.findFirst({
+        where: {
+          artisanId,
+          quoteRequestId,
+          status: "ACCEPTED",
+          quoteRequest: { status: { in: ["BUYER_ACCEPTED", "IN_PRODUCTION"] } },
+        },
+        select: { id: true },
+      });
+      if (!bid) {
+        throw new BadRequestError("Đơn sỉ không hợp lệ hoặc xưởng bạn chưa trúng thầu đơn này.");
+      }
+    }
+
     const batchCode = await nextBatchCode(tx, input.glazeType);
     return tx.productBatch.create({
       data: {
         ...input,
+        quoteRequestId,
         glazeType: input.glazeType as GlazeType,
         batchCode,
         artisanId,

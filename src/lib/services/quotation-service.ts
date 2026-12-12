@@ -494,7 +494,7 @@ export async function getQuoteForUser(user: SessionUser | null, code: string) {
       },
       invitations: { include: { artisan: { select: { id: true, workshopName: true, slug: true } } } },
       allocatedBatches: {
-        select: { id: true, batchCode: true, batchTitle: true, status: true, allocatedQuantity: true, productionStages: true, artisan: { select: { workshopName: true, slug: true } } },
+        select: { id: true, artisanId: true, batchCode: true, batchTitle: true, status: true, allocatedQuantity: true, productionStages: true, artisan: { select: { workshopName: true, slug: true } } },
       },
       history: { include: { actor: { select: { name: true, role: true } } }, orderBy: { createdAt: "asc" } },
     },
@@ -511,7 +511,7 @@ export async function getQuoteForUser(user: SessionUser | null, code: string) {
   return {
     ...quote,
     bids: isOwner || isAdmin ? quote.bids : quote.bids.filter((b) => b.artisanId === user!.artisanId),
-    viewer: { isOwner, isAdmin, isArtisan, invitation: invitation ?? null },
+    viewer: { isOwner, isAdmin, isArtisan, artisanId: isArtisan ? user!.artisanId! : null, invitation: invitation ?? null },
   };
 }
 

@@ -35,7 +35,7 @@ export type QuoteView = {
     artisan: { id: string; slug: string; workshopName: string; ratingAvg: number; maxMonthlyCapacity: number };
   }[];
   invitations: { artisanId: string; matchScore: number; matchReasons: unknown; invitedBy: string; artisan: { workshopName: string; slug: string } }[];
-  allocatedBatches: { id: string; batchCode: string; batchTitle: string; status: BatchStatus; allocatedQuantity: number | null; productionStages: unknown; artisan: { workshopName: string; slug: string } }[];
+  allocatedBatches: { id: string; artisanId: string; batchCode: string; batchTitle: string; status: BatchStatus; allocatedQuantity: number | null; productionStages: unknown; artisan: { workshopName: string; slug: string } }[];
   history: { id: string; fromStatus: QuoteStatus | null; toStatus: QuoteStatus; note: string | null; createdAt: string; actor: { name: string; role: UserRole } | null }[];
-  viewer: { isOwner: boolean; isAdmin: boolean; isArtisan: boolean; invitation: { matchReasons: unknown; invitedBy: string } | null };
+  viewer: { isOwner: boolean; isAdmin: boolean; isArtisan: boolean; artisanId: string | null; invitation: { matchReasons: unknown; invitedBy: string } | null };
 };
