@@ -30,23 +30,16 @@ colors:
   on: "#fffdf8"
   giay: "#fffdf8"
   dem: "#0f1b38"
-  nau: "#5c4321"
-  chu-nau: "#6b4a1e"
-  nghe: "#d9a548"
-  mun: "#1f170d"
-  nau-n8: "#46321a"
-  nau-n7: "#55401f"
-  nau-n6: "#644b26"
-  nau-n5: "#72572d"
-  nau-n4: "#c2a674"
-  nau-n3: "#d1ba8e"
-  nau-n2: "#dfcfab"
-  nau-n1: "#ebe1c9"
-  chu-nau-dam: "#2a1d0c"
-  hat-trang: "#f6f1e6"
-  vai: "#ece4d4"
-  vai-2: "#fdfcf8"
-  soi-trang: "#fbfaf5"
+  then: "#1e1511"
+  then-3: "#4a3428"
+  chi: "#c9a24e"
+  chi-nhat: "#f3dc9f"
+  giay-do: "#fbf4e4"
+  giay-do-vien: "#e4d2ad"
+  son: "#b3261e"
+  troi: "#f6ead4"
+  song: "#cddbf0"
+  duong: "#e4d9c3"
   chart-1: "#1f4e9a"
   chart-2: "#a34a23"
   chart-3: "#00866a"
@@ -98,33 +91,90 @@ typography:
     fontWeight: 400
     letterSpacing: "0.02em"
     fontFeature: "\"tnum\""
-  weave-display:
-    fontFamily: "Chakra Petch, Be Vietnam Pro, system-ui, sans-serif"
-    fontSize: "clamp(2.3rem, 5vw, 3.6rem)"
+  operate-h1:
+    fontFamily: "Be Vietnam Pro, system-ui, sans-serif"
+    fontSize: "1.5rem"
     fontWeight: 700
-    lineHeight: 1.02
-    letterSpacing: "-0.012em"
-  weave-numeral:
-    fontFamily: "Chakra Petch, Be Vietnam Pro, system-ui, sans-serif"
-    fontSize: "clamp(3rem, 7vw, 4.6rem)"
-    fontWeight: 700
-    lineHeight: 0.88
-    letterSpacing: "-0.03em"
-    fontFeature: "\"tnum\", \"lnum\""
-  weave-label:
-    fontFamily: "Chakra Petch, Be Vietnam Pro, system-ui, sans-serif"
-    fontSize: "0.74rem"
+    lineHeight: 1.3
+    letterSpacing: "-0.011em"
+  operate-h2:
+    fontFamily: "Be Vietnam Pro, system-ui, sans-serif"
+    fontSize: "1.125rem"
     fontWeight: 600
+    lineHeight: 1.4
+    letterSpacing: "-0.011em"
+  operate-h3:
+    fontFamily: "Be Vietnam Pro, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 600
+    lineHeight: 1.45
+  operate-stat:
+    fontFamily: "Be Vietnam Pro, system-ui, sans-serif"
+    fontSize: "1.75rem"
+    fontWeight: 700
     lineHeight: 1.2
-    letterSpacing: "0.09em"
+    letterSpacing: "-0.015em"
+    fontFeature: "\"tnum\", \"lnum\""
+  operate-meta:
+    fontFamily: "Be Vietnam Pro, system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  lang-hero:
+    fontFamily: "Phudu, Be Vietnam Pro, system-ui, sans-serif"
+    fontSize: "clamp(2rem, 1.3rem + 2.9vw, 3.625rem)"
+    fontWeight: 800
+    lineHeight: 1.1
+  lang-task-h1:
+    fontFamily: "Be Vietnam Pro, system-ui, sans-serif"
+    fontSize: "1.625rem"
+    fontWeight: 700
+    lineHeight: 1.25
+  lang-task-h2:
+    fontFamily: "Be Vietnam Pro, system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 600
+    lineHeight: 1.375
+  lang-lead:
+    fontFamily: "Alegreya, Georgia, serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.55
+    fontFeature: "\"lnum\""
+  login-title:
+    fontFamily: "Alegreya, Georgia, serif"
+    fontSize: "clamp(2.25rem, 1.6rem + 2.2vw, 3.125rem)"
+    fontWeight: 800
+    lineHeight: 1.1
+    letterSpacing: "-0.012em"
+    fontFeature: "\"lnum\""
+  login-lead:
+    fontFamily: "Alegreya, Georgia, serif"
+    fontSize: "1.25rem"
+    fontWeight: 400
+    lineHeight: 1.55
+    fontFeature: "\"lnum\""
+  login-bien:
+    fontFamily: "Phudu, Be Vietnam Pro, system-ui, sans-serif"
+    fontSize: "clamp(1.25rem, 7cqi, 1.75rem)"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "0.1em"
+  login-bien-nho:
+    fontFamily: "Phudu, Be Vietnam Pro, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "0.12em"
 rounded:
   hairline: "2px"
+  khung: "3px"
   badge: "4px"
   tile: "6px"
   card: "8px"
   mosaic: "10px"
   sheet: "14px"
-  weave: "3px"
+  station: "10px"
 spacing:
   grout: "6px"
   grid-cell: "72px"
@@ -133,7 +183,7 @@ spacing:
   container-site: "1440px"
   container-zone: "72rem"
   sidebar: "272px"
-  band-edge: "15px"
+  road-viewbox: "1200x380"
 components:
   button-primary:
     backgroundColor: "{colors.lam}"
@@ -211,11 +261,11 @@ components:
     backgroundColor: "{colors.su}"
     textColor: "{colors.muc}"
     rounded: "{rounded.card}"
-  stat-tile-lam:
-    backgroundColor: "{colors.lam-nen}"
-    textColor: "{colors.giay}"
-    typography: "{typography.numeral}"
-    rounded: "{rounded.tile}"
+  stat:
+    backgroundColor: "{colors.su}"
+    textColor: "{colors.muc}"
+    typography: "{typography.operate-stat}"
+    rounded: "{rounded.card}"
     padding: "20px"
   dialog:
     backgroundColor: "{colors.nga}"
@@ -226,50 +276,40 @@ components:
     backgroundColor: "{colors.su}"
     textColor: "{colors.tro}"
     height: "56px"
-  weave-band:
-    backgroundColor: "{colors.nau-n8}"
-    textColor: "{colors.soi-trang}"
-    padding: "1.6rem 0"
-  weave-band-heavy:
-    padding: "clamp(2.2rem, 5vw, 3.6rem) 0"
-  weave-band-light:
-    padding: "1.1rem 0"
-  weave-band-pale:
-    backgroundColor: "{colors.nau-n2}"
-    textColor: "{colors.chu-nau-dam}"
-  button-moc:
-    backgroundColor: "{colors.soi-trang}"
-    textColor: "{colors.mun}"
-    rounded: "{rounded.weave}"
-    padding: "0 1.1rem"
-    height: "44px"
-  button-moc-hover:
-    backgroundColor: "{colors.nghe}"
-    textColor: "{colors.mun}"
-  button-soi:
-    textColor: "{colors.soi-trang}"
-    rounded: "{rounded.weave}"
-    padding: "0 1.1rem"
-    height: "44px"
-  patch:
-    backgroundColor: "{colors.vai-2}"
+  lang-station:
+    backgroundColor: "{colors.su}"
     textColor: "{colors.muc}"
-    rounded: "{rounded.weave}"
-  selvage-header:
-    backgroundColor: "{colors.mun}"
-    textColor: "{colors.soi-trang}"
-    height: "64px"
-  selvage-segment:
-    backgroundColor: "{colors.nau-n8}"
-    textColor: "{colors.soi-trang}"
-    typography: "{typography.weave-label}"
-    padding: "0.55rem 0.75rem 0.6rem"
-    height: "3.4rem"
-  selvage-count:
-    backgroundColor: "{colors.soi-trang}"
-    textColor: "{colors.mun}"
-    padding: "0 0.3rem"
-    height: "1.45rem"
+    rounded: "{rounded.station}"
+    padding: "10px 8px"
+    width: "150px"
+  lang-task-row:
+    backgroundColor: "{colors.su}"
+    textColor: "{colors.muc}"
+    rounded: "{rounded.card}"
+    padding: "14px 16px"
+  lang-kiln-band:
+    backgroundColor: "{colors.then}"
+    textColor: "{colors.giay}"
+    padding: "32px 0 56px"
+  lang-shelf:
+    backgroundColor: "{colors.then}"
+    textColor: "{colors.giay}"
+    rounded: "{rounded.sheet}"
+  lang-stamp:
+    backgroundColor: "{colors.son}"
+    textColor: "{colors.giay}"
+    rounded: "{rounded.badge}"
+  lang-letter:
+    backgroundColor: "{colors.giay-do}"
+    textColor: "{colors.muc}"
+    rounded: "{rounded.card}"
+    padding: "14px 16px"
+  lang-step-button:
+    backgroundColor: "{colors.su}"
+    textColor: "{colors.muc}"
+    rounded: "{rounded.tile}"
+    height: "44px"
+    width: "44px"
   optimistic-lock-badge:
     backgroundColor: "{colors.lam}"
     textColor: "{colors.on}"
@@ -288,7 +328,7 @@ vCraft là con đường ghép gốm ven sông Hồng: mỗi xưởng, mỗi tá
 
 Mật độ chia hai giọng. Khu triển lãm công khai (thuyết phục) dùng bức ghép lớn, biển hiệu Phudu chữ hoa và ảnh tác phẩm thật làm viên gốm. Hai khu làm việc nghệ nhân và Ban quản lý gọn và chăm chú hơn: mỗi khu có thanh bên một màu men chiếm trọn chiều cao, vùng làm việc nền ngà, thẻ sứ trắng, và trên điện thoại là thanh tab dưới đáy bấm bằng một tay. Khu khách hàng không dùng khung này mà có thế giới riêng (xem dưới). Chế độ tối "lò đêm" đổi nền thành than ấm của lòng lò đã tắt lửa; men vẫn sáng trên nền lò.
 
-Khu khách hàng (`/account`) có thế giới riêng là **Tấm dệt**: một tấm thổ cẩm dài trên khung cửi, tách hẳn khỏi bức ghép gốm của trang chủ và cổng đăng nhập (không mạch vữa, không Phudu, không viên men). Bảng màu lấy từ gốm men nâu cổ có hoa văn khắc nổi phủ men trắng rạn: nền ngà có vân dệt (tối: nâu đen); mỗi tính năng là một dải vải nhuộm củ nâu chạy hết bề ngang (tám nấc từ đậm tới nhạt, cùng một thùng nhuộm), có hoa văn pixel tông-trên-tông riêng và biên răng cưa điểm hạt trắng như hàng hạt quanh miệng bình, các dải nối nhau từ trên xuống. Nội dung đọc nằm trên miếng trắng sứ có vân rạn rất mờ, khâu đính bằng đường chỉ chạy, nổi lên trên nền nâu. Điều hướng là sọc biên tám nấc nâu, nhạt dần từ trái sang phải. Việc gấp dệt dày, việc đã xong dệt mảnh; tiến độ đơn là đoạn vải đã dệt kín, chặng chưa tới chỉ còn sợi dọc; xưởng hiện bằng huy hiệu chữ pixel dệt. Hoa văn là hình học tự vẽ trên lưới ô vuông, không chép mẫu của một dân tộc cụ thể. Tấm dệt chỉ thuộc khu khách hàng; khu nghệ nhân và Ban quản lý vẫn dùng khung thanh bên chung (`zone-shell`) và sẽ có bản sắc riêng sau, không mượn Tấm dệt.
+Khu khách hàng (`/account`) có thế giới riêng là **Đường làng**: một buổi dạo làng gốm Bát Tràng. Trang chủ của khu là bến sông lúc bình minh vẽ bằng SVG (mặt trời trống đồng, đê, nhà ngói, lò bầu tỏa khói, đình, sông sóng mây, thuyền chở gốm thật, khóm tre), chế độ tối thành đêm hội đèn (sao, trăng, đèn lồng, cửa sổ sáng). Dưới bến là một con đường gạch uốn lượn qua sáu điểm dừng, mỗi điểm là một việc của khách với làng: Cổng làng (việc chờ bạn), Lò đơn sỉ, Bàn xoay (buổi nặn gốm), Kệ trưng bày (đã lưu), Nhà triện (hộ chiếu làng nghề) và Bến thư. Chọn một điểm thì người lữ khách đội nón lá xách đèn lồng đi theo con đường tới đó và nội dung của điểm mở ra. Mỗi điểm có một vật thể riêng: đồng hồ lò, bình xoay trên bàn xoay, kệ sơn then viền chỉ vàng, sổ hộ chiếu đóng triện son, thư giấy dó. Phòng báo giá là lò bậc thang sáu khoang, khoang hiện tại bén lửa. Bảng màu là của chung (men lam chủ đạo, đất nung, men ngọc, ngà, son), thêm vài màu cảnh (trời, sông, sơn then, chỉ vàng, giấy dó) chỉ sống trong `src/styles/lang.css`. Bản thiết kế gốc là canvas "Lối vào làng gốm – giao diện khách hàng" được duyệt ngày 28/11/2026; nó thay Tấm dệt (thổ cẩm men nâu) của các đợt trước. Khu nghệ nhân và Ban quản lý vẫn dùng khung thanh bên chung (`zone-shell`), không mượn Đường làng.
 
 Chuyển động kể đúng một câu chuyện vật liệu: viên gốm được "gắn" vào mạch vữa (hơi lệch, hơi xoay rồi ăn khớp), bóng men lướt theo con trỏ khi rê lên viên, kim đồng hồ lò có quán tính và giảm chấn thật. Mọi chuyển động đều có đường thay thế khi người dùng giảm chuyển động.
 
@@ -299,7 +339,7 @@ Chuyển động kể đúng một câu chuyện vật liệu: viên gốm đư�
 - Bốn giọng chữ có vai rõ ràng: Phudu chữ hoa cho biển hiệu, Alegreya cho tên và lời kể, Be Vietnam Pro cho chữ làm việc, JetBrains Mono cho mã lô.
 - Trạng thái được mang bằng cả hình dấu lẫn màu.
 - Triện son là con dấu duy nhất của sự xác thực.
-- Khu khách hàng là Tấm dệt: dải nâu men cổ hết bề ngang (một thùng nhuộm, tám nấc), biên răng cưa điểm hạt trắng, miếng trắng sứ vân rạn khâu chỉ, sọc biên tám nấc nâu, chữ Chakra Petch; không lan sang khu khác.
+- Khu khách hàng là Đường làng: bến sông vẽ tay đổi ngày/đêm theo chế độ, con đường gạch sáu điểm dừng có người lữ khách đi theo, mỗi điểm một vật thể làng nghề; không lan sang khu khác.
 
 ## Colors
 
@@ -315,7 +355,7 @@ Bảng màu men gốm Bát Tràng trên nền men ngà: ba men màu chính chi�
 - **Men ngọc** (`ngoc`): nút celadon, trạng thái thành công, viên "xưởng đang mở cửa", thanh trạng thái khu Ban quản lý. `ngoc-nen` là mảng ngọc đậm.
 - **Vàng rơm** (`vangrom`): sao đánh giá và nhãn tông vàng; chữ trên nền nhạt dùng `vangrom-dam` để đủ tương phản.
 - **Đỏ son** (`doson`): triện xác thực của Ban quản lý, lỗi, hành động nguy hiểm. Không dùng làm màu trang trí.
-- **Lửa** (`lua`): huy hiệu đếm số trên thanh bên men của khung khu làm việc chung. Khu khách hàng không dùng: số đếm ở đó là ô vải trắng trên sọc biên.
+- **Lửa** (`lua`): huy hiệu đếm số trên thanh bên men của khung khu làm việc chung; trong Đường làng là viên công đoạn đang làm và ngọn lửa của khoang lò hiện tại.
 
 ### Neutral
 - **Men ngà** (`nga`): nền trang và nền hộp thoại. `nga-dam` cho hover của nút ma, nền khối trống vân men rạn, đầu bảng; `nga-sau` cho rãnh thanh đo và khung xương tải.
@@ -330,26 +370,14 @@ Bảng màu men gốm Bát Tràng trên nền men ngà: ba men màu chính chi�
 ### Biểu đồ
 - `chart-1` lam, `chart-2` đất nung, `chart-3` ngọc lục, `chart-4` vàng đồng: bộ bốn màu đã qua kiểm tra độ sáng, mù màu và tương phản trên nền sứ; có bộ riêng cho chế độ tối. Chữ trong biểu đồ luôn dùng màu chữ, không dùng màu dữ liệu.
 
-### Tấm dệt (khu khách hàng)
-Ngả màu men nâu cổ và men trắng tinh khiết, chỉ dùng trong `/account`. Nguồn là một mảnh gốm men nâu có hoa văn hoa lá khắc nổi phủ men trắng rạn và hàng hạt trắng đắp quanh miệng: nền nâu vàng trầm, chỗ khắc sâu nâu đậm, hoa văn trắng ngà nổi lên. Lịch sử: ngày 22/11/2026 bản cầu vồng tám màu (chàm, đỏ, vàng, lá, trời, sen) bị chê rối mắt nên chuyển sang một thùng chàm; cùng ngày người dùng chọn lại bảng men nâu này. Chữ `muc` và `tro` của thế giới chung vẫn dùng trên miếng trắng sứ.
-
-Cả tấm là tám nấc nhuộm củ nâu, đặt tên theo số lần nhúng, từ `n8` đậm nhất tới `n1` nhạt nhất, đi theo thứ tự điều hướng (bảng `ROUTE_HUE` trong `src/components/weave/loom.ts`), nên sọc biên nhạt dần từ trái sang phải. Các mục phân biệt bằng độ đậm và hoa văn, không bằng màu khác:
-- `n8` Việc của tôi (hoa văn trám), `n7` Đơn sỉ và phòng báo giá (răng cưa), `n6` Lịch hẹn (sao tám cánh), `n5` Đã lưu (móc câu): nâu men đậm, chữ ngà `#fbf8f0`.
-- `n4` Truy xuất (ô cờ), `n3` Đánh giá (sóng), `n2` Thư (trám), `n1` Hồ sơ (ô cờ): nâu vàng nhạt, chữ nâu đen `#2a1d0c`.
-- Ở chế độ sáng, thang bỏ qua vùng giữa (nâu vàng trung tính như `#9a7a46` của mảnh gốm), nơi cả chữ ngà lẫn chữ nâu đen đều dưới 4.5:1. Ở chế độ tối, cả tám nấc dồn về vùng nâu tối (`#3a2a16` tới `#705434`), chữ ngà `#f4ede0`, để không có mảng sáng chói giữa đêm.
-- Giá trị tám nấc khai báo trong `src/styles/weave.css` (biến `--n1`…`--n8`), không qua `@theme`. `--band-deep` là màu chỉ khâu, đoạn tiến độ đã dệt và răng cưa việc gấp: bằng chính nấc với dải đậm, `#644b26` với dải nhạt, `#c2a674` ở chế độ tối, để luôn nhìn rõ trên miếng vải.
-- Biên mỗi dải: răng cưa tông trên tông (nâu đen `#2a1d0c` trên dải đậm, nâu men `#644b26` trên dải nhạt) và một hàng hạt trắng `#f6f1e6` (`hat-trang`). Biên vải đầu trang: răng cưa nâu men và hạt trắng trên nền nâu đen. Dấu vCraft trên biên vải dùng tông đất nung.
-
-Màu dùng chung trong khu:
-- **Nâu men** (`nau`, cố định): nút đặc và khối trên miếng vải (lọc đơn đang chọn, cuống ngày của lịch còn hiệu lực, nút tạo đơn đầu tiên). Mọi `lam` của thành phần dùng chung bên trong khu được nhuộm lại thành nâu: sáng `lam` `#5c4321`, `lam-sang` `#6e5129`, `lam-dam` `#3f2d14`, `lam-nhat` `#efe6d4`, `lam-nen` `#4a3519`; tối `lam` `#d6b57a`, `lam-sang` `#e2c48e`, `lam-dam` `#ecd3a6`, `lam-nhat` `#2a2117`. Huy hiệu Record và nút chính của phòng báo giá vì thế mang màu nâu men.
-- **Chữ nâu** (`chu-nau`, tối `#e2c48e`): mã đơn, mã lô, số chào giá, việc cần làm tiếp, liên kết trên miếng vải, dấu "đã xác nhận", vòng focus trên nền sáng. Token này sáng lên ở chế độ tối; không dùng `nau` cố định cho chữ trên miếng vải.
-- **Vàng mật ong** (`nghe`, `#d9a548`): điểm nhấn nhỏ cùng họ màu. Chữ "Tấm dệt", vùng chọn (chữ `mun`), hover nút vải mộc, nhãn "Mới" của thư chưa mở, nút "Viết đánh giá", chấm "đang mở cửa" của xưởng đã lưu. Nhãn vàng luôn dùng chữ nâu đen.
-- **Nâu đen** (`mun`, tối `#0e0a05`): biên vải trên cùng, nền thanh sọc biên dưới đáy điện thoại.
-
-Nền và chữ:
-- **Nền ngà** (`vai`, tối `#120d08`): nền cả khu, mang vân dệt hai lớp sợi 1px (ngang mỗi 3px, dọc mỗi 4px) ở 5% nâu.
-- **Trắng sứ** (`vai-2`, tối `#1e1710`): mặt miếng vải khâu; trong khu, `su` của thành phần dùng chung trỏ về token này. Ở chế độ sáng, miếng vải và thẻ phủ vân men rạn `crackle-faint.svg` (ô 360px) dưới một lớp trắng 50%, như men trắng rạn trên hoa văn khắc nổi. Ở chế độ tối, bỏ vân rạn; miếng vải và thẻ có viền sợi 1px vàng ngà 12% và bóng đậm để tách khỏi dải nâu tối.
-- **Sợi trắng** (`soi-trang`): chữ trên dải nâu đậm, mặt nút vải mộc, ô số đếm trên sọc biên. Là giá trị viết thẳng trong mã, không đổi theo chế độ. Chữ phụ trên dải dùng màu chữ của dải ở 78% (80% trên dải nhạt, 84% ở chế độ tối), đường kẻ trên dải ở 22-24%.
+### Đường làng (khu khách hàng)
+Dùng nguyên bảng màu chung; men lam là men chủ của khu (nút chính, điểm dừng đang chọn, vạch điều hướng, viên biểu tượng đầu trang), đất nung cho "Tạo yêu cầu báo giá" và chặng đã qua, men ngọc cho "đang mở cửa" và chào giá đang được chia, son cho triện. Màu riêng của cảnh khai báo thành biến trên `.lang` trong `src/styles/lang.css` (không qua `@theme`), có bộ thứ hai dưới `:root[data-theme="dark"] .lang`:
+- **Trời và cảnh:** `--sky-top` `#f6ead4` → `--sky-mid` `#f7f2e8` → `--sky-low` `#dbe6f5` (tối: `#050817` → `#0f1b38` → `#1d3463`); đồi `#c3d3c8`/`#9cb8a8`; mái ngói `#7a4632`/`#5a3323`; tường `#ecdfc6`; sông `#cddbf0`/`#9db5de`, sóng mây lam; khói, lửa lò `#ee8a43`, tre `#3b6f5e`. Ở chế độ tối mái và tường chìm xuống, cửa sổ sáng `#ffc96b`, đèn lồng và sao hiện (`--lantern`, `--stars` chuyển 0 → 1).
+- **Chữ trên cảnh:** `--hero-ink` (`#1c1a17`, tối `#fffdf8`) và `--hero-soft` (`#4a443c`, tối `#ddd2bd`), kèm quầng màu trời (`.chu-troi`) để chữ đè lên mái nhà vẫn đọc được.
+- **Sơn then:** `--then` `#1e1511` (tối `#17100c`), `--then-3` `#4a3428`; chỉ vàng `--chi` `#c9a24e`, `--chi-nhat` `#f3dc9f`. Dùng cho kệ trưng bày, đồng hồ lò, dải lò bậc thang của phòng báo giá. Chữ trên sơn then là giấy `#fffdf8`, chữ phụ `#e6d9bf`, chữ nhấn `#f3dc9f`.
+- **Giấy dó:** `--giay-do` `#fbf4e4` (tối `#261e18`), viền `#e4d2ad`, chữ `--muc-do` `#5c5246` (tối `#c9bba6`): mặt thư ở Bến thư và lời khách đã viết.
+- **Sổ hộ chiếu:** trang `#f3e6c8`/`#f6ebd2` (tối `#2b231c`/`#30271f`), chữ `.chu-so` `#4f463c` (tối `#cdbfa9`).
+- **Son:** `--son` `#b3261e` (tối `#c9362c`): triện của lô đã kiểm chứng và dấu "Mới" của thư chưa đọc. Chữ trên son luôn là giấy.
 
 ### Chế độ tối "lò đêm"
 Đặt qua `:root[data-theme="dark"]`, giữ nguyên tên token: `nga` thành than ấm `#120f0d`, `su` thành `#1d1713`, `vua` thành tro nung `#3b3028`, `muc` thành ngà sáng `#f1e7d7`; các men màu chuyển sang tông sáng (`lam` `#94b4ee`, `datnung` `#ec9a72`, `ngoc` `#8fc7b1`) còn `*-nen` giữ đậm để chữ `giay` vẫn đọc được. Chế độ được đặt trước khi vẽ trang bằng script khởi động, đọc `localStorage` rồi tới `prefers-color-scheme`.
@@ -361,11 +389,9 @@ Nền và chữ:
 
 **Quy tắc Chữ trên men.** Trên khối men đổi theo chế độ thì dùng `on`; trên viên `*-nen`, ảnh hoặc nền `dem` thì dùng `giay`. Không đặt `muc` lên men đậm.
 
-**Quy tắc Một thùng nâu.** Trong Tấm dệt, mọi dải là một nấc nâu đặc phủ hết bề ngang, và mỗi mục giữ đúng nấc của nó ở đoạn sọc biên, dải đầu trang và dải trên trang tổng quan. Không đưa thêm màu nhuộm khác (chàm, đỏ, xanh lá, hồng…) vào dải, chữ hay nhãn; muốn phân biệt thì đổi độ đậm hoặc hoa văn.
+**Quy tắc Cảnh là của làng.** Màu cảnh (trời, sông, mái, sơn then, giấy dó) chỉ ở cảnh và vật thể của Đường làng; mọi chữ và thành phần thao tác dùng token chung. Không thêm men màu mới.
 
-**Quy tắc Men trắng nổi.** Nội dung đọc luôn nằm trên miếng trắng sứ (tối: nâu trầm), không đặt khối chữ dài thẳng lên dải trừ phần đầu dải. Màu nhấn duy nhất ngoài nâu là vàng mật ong cùng họ; không thêm màu nhấn thứ hai.
-
-**Quy tắc Chữ nâu đổi theo chế độ.** Chữ màu trên miếng vải dùng `chu-nau`, không dùng nấc dải hay `nau` cố định; mọi chữ trong khu phải đạt 4.5:1 ở cả hai chế độ, kể cả khi đổi chế độ bằng nút trong lúc đang xem.
+**Quy tắc Ngày và đêm cùng đọc được.** Mỗi màu cảnh có cặp sáng/tối khai báo trong `lang.css`; mọi chữ trong khu đạt 4.5:1 ở cả hai chế độ, kể cả khi đổi chế độ bằng nút trong lúc đang xem (kiểm bằng `contrast2.mjs`, 0 chỗ chưa đạt ngày 28/11/2026).
 
 ## Typography
 
@@ -379,29 +405,49 @@ Nền và chữ:
 ### Hierarchy
 - **Display** (800, `clamp(2.6rem, 6.4vw, 5.4rem)`, 0.95, chữ hoa): tiêu đề lớn nhất của khu triển lãm. Viên biển hiệu mở màn dùng cỡ riêng `clamp(2.5rem, 4.6vw, 4.2rem)` để vừa trong viên.
 - **Headline** (800, `clamp(2rem, 4vw, 3.2rem)`, 1, chữ hoa): tiêu đề mục (SectionHeading), tiêu đề trang lỗi. Mọi `h1`, `h2` mặc định là Phudu chữ hoa 800.
-- **Title** (700, `clamp(1.5rem, 2.4vw, 2rem)`, 1.02, chữ hoa): tiêu đề trang trong khu làm việc (PageHeader).
-- **Numeral** (Phudu 800, 2.6rem, 1): số lớn trên ô số liệu, số xưởng đang mở, nhiệt độ lò; dùng số dạng bảng (`tabular-nums lining-nums`).
-- **Narrative** (Alegreya 700, khoảng 1.125-1.5rem, 1.2): `h3`, tên tác phẩm, tên xưởng, tiêu đề hộp thoại, tiêu đề khối trống. Trong văn bản dài, `h2` cũng chuyển sang Alegreya 1.6rem.
+- **Title** (700, `clamp(1.5rem, 2.4vw, 2rem)`, 1.02, chữ hoa): lớp `.title-md` của thế giới chung. Ngoài trang chủ, lớp này nhường cho thang chữ thao tác (xem dưới).
+- **Numeral** (Phudu 800, 2.6rem, 1): số lớn của trang chủ (số xưởng đang mở, nhiệt độ lò); dùng số dạng bảng (`tabular-nums lining-nums`). Ô số liệu trong khu làm việc dùng `operate-stat`.
+- **Narrative** (Alegreya 700, khoảng 1.125-1.5rem, 1.2): trên trang chủ là `h3`, tên tác phẩm, tên xưởng. Ngoài trang chủ chỉ còn ở giọng kể (`.giong-ke`): câu chuyện tác phẩm, khẩu hiệu và lời khách của xưởng, bài bản tin.
 - **Body** (400, 16px, 1.6): chữ làm việc. Văn bản dài giới hạn 68ch; tiêu đề cân dòng (`text-wrap: balance`), đoạn văn `pretty`.
-- **Label** (600, 0.8rem, 0.02em, chữ thường, màu `tro`): nhãn nhóm cho legend, cột chân trang, tiêu đề thẻ. Đầu cột bảng là ngoại lệ duy nhất dùng chữ hoa nhỏ giãn chữ.
+- **Label** (600, 0.8rem, 0.02em, chữ thường, màu `tro`): nhãn nhóm cho legend, cột chân trang, tiêu đề thẻ. Trong phạm vi thao tác là 14px, không giãn; đầu cột bảng cũng viết hoa đầu câu 13px 600.
 - **Code** (JetBrains Mono, 0.8em, 0.02em, số dạng bảng): mã lô, mã yêu cầu báo giá.
 
-### Tấm dệt
-**Display Font:** Chakra Petch 500/600/700 (với Be Vietnam Pro), tải ở `src/app/account/layout.tsx` thành biến `--font-chakra`, bộ con chữ `vietnamese`.
-- **Tiêu đề** (`weave-display`, chữ thường): `h1`, `h2` và `.hieu` trong khu. Góc cắt như sợi dệt, đối lập với chữ hoa Phudu của trang chủ. Lời chào trang tổng quan lớn hơn (`clamp(2.7rem, 6.5vw, 4.6rem)`); tiêu đề dải 1.8rem; tiêu đề nhóm 1.2-1.5rem. `h3` trở lại Be Vietnam Pro 650; `font-serif` của thành phần dùng chung đổi sang Chakra Petch.
-- **Số** (`weave-numeral`, `.so`): số dạng bảng, khít dòng 0.88. Số lớn của dải 3-4.6rem; ngày của lịch hẹn kế tiếp tới 8.5rem; ngày trên cuống miếng lịch 3.1rem.
-- **Nhãn** (`weave-label`, `.nhan`, chữ hoa giãn 0.09em): tên đoạn sọc biên, số đếm cạnh tiêu đề nhóm, nhãn ngày tháng, nhãn "Mới"/"Đã mở", tên trường `dt`.
-- **Chữ làm việc** Be Vietnam Pro; mã đơn, mã lô mono trong màu của mục.
-- **Chữ pixel dệt:** bảng chữ 5×7 ô (A-Z, bỏ dấu tiếng Việt) trong `loom.ts`, chỉ dùng cho huy hiệu xưởng: hai chữ cái đầu, khung viền 13 ô có hàng chấm răng cưa.
+### Phạm vi thao tác (`.ui-operate`)
+Từ đợt tinh gọn 28/11/2026 (`docs/UI_TYPOGRAPHY_PLAN.md`), mọi màn ngoài trang chủ đọc theo một thang chữ riêng, khai báo trong `src/styles/operate.css` và chỉ có hiệu lực dưới lớp `.ui-operate`. Lớp này gắn ở: khung Đường làng (`/account`), khung khu làm việc (`ZoneShell`), `<main>` của khu xác thực, `<main>` của khu công khai trừ trang chủ (`SiteMain` kiểm tra đường dẫn khác `/`), và trang lỗi/không có quyền (`MissingTile`). Trang chủ không mang lớp này nên giữ nguyên Phudu chữ hoa, Alegreya, mọi hoa văn và hiệu ứng; đầu trang và chân trang công khai cũng nằm ngoài phạm vi.
+- **Một họ chữ:** Be Vietnam Pro cho tiêu đề, menu, biểu mẫu, bảng, nút, thông báo; chỉ dùng weight đã nạp (400/500/600/700). JetBrains Mono chỉ cho mã lô, mã yêu cầu, mã CCCD che, tọa độ; giá, số lượng, ngày là số dạng bảng của Be Vietnam Pro.
+- **Thang cố định** (một nấc đổi ở 768px): `h1` 24 → 28px 700/1.3; `h2` 18 → 20px 600/1.4; `h3` 17px 600/1.45; số tổng quan (`.op-stat`) 28 → 32px 700; mô tả phụ 13px; nhãn trường, menu, nút 14-15px; lỗi và gợi ý của trường 14px; ô nhập 16px trên điện thoại (iOS không tự phóng to), 15px từ 768px.
+- **Sàn cỡ chữ 12px:** trong phạm vi, mọi lớp `text-[9px]` tới `text-[11.5px]` (kể cả trong thẻ tác phẩm, chuông, menu tài khoản dùng chung với trang chủ) được nâng lên 12px.
+- **Lớp của thế giới chung đổi nghĩa:** `.font-display`, `.title-xl/lg/md` thành tiêu đề Be Vietnam Pro chữ thường (`title-xl` 32px, `title-lg` theo `h1`, `title-md` theo `h2`); `.font-serif` thành Be Vietnam Pro trừ khi nằm trong `.giong-ke`; `.label` 14px; `.code` tối thiểu 13px.
+- **Lối thoát có chủ đích:** `.dau-hieu` giữ Phudu chữ hoa cho dấu hiệu nhận diện (tên khu trên thanh bên, tên cổng ở trang đăng nhập, mã lỗi trong ô gạch thiếu); `.giong-ke` giữ Alegreya cho giọng kể.
+- **Chuyển động trong phạm vi:** nội dung không ẩn chờ cuộn (`data-reveal` hiện ngay, chữ trồi từng từ và ảnh mở mặt nạ đứng yên), không nghiêng 3D, không trôi parallax, không vệt sáng lướt trên thẻ; chuyển trang 0.2s; chuyển trạng thái 150-200ms. Thẻ `.tile.bg-su` chỉ còn một viền mảnh `vua`.
+
+### Đường làng
+Theo đợt tinh chỉnh 29/11/2026 (`docs/UI_POLISH_PLAN.md`): mỗi họ chữ một vai, tiêu đề tác vụ viết hoa đầu câu.
+- **Biển hiệu** (Phudu 800 chữ hoa, `.font-display.dau-hieu`): chỉ lời chào trên bến sông (`lang-hero`, 32 → 58px, line-height 1.1, tự xuống dòng theo tên và khung nhìn; "làng gốm" và "đợi bạn" nối bằng khoảng trắng không ngắt), "Đường làng hôm nay" (28 → 40px), số lớn của Cổng làng, ngày trên cuống vé buổi nặn, số trong Thẻ du khách.
+- **Tiêu đề tác vụ** (Be Vietnam Pro): `h1` trang con và phòng báo giá 24/26 → 32px 700 (`lang-task-h1`, số việc màu lam đứng trước); `h2` nhóm và tiêu đề từng điểm dừng 20 → 22px 600 (`lang-task-h2`); tên điểm dừng trên bản đồ 15px 600; tên xưởng, tên lô, tiêu đề thư 17–18px 600.
+- **Giọng kể** (Alegreya, `.font-serif.giong-ke`): câu dẫn của bến sông và đầu trang con (`lang-lead`, 18 → 20.8px), lời chào giá của xưởng, lời đánh giá, tên tác phẩm trên kệ, khẩu hiệu chân trang. Số thẳng hàng (`lining-nums`) để "5.000" không đọc thành "5.ooo".
+- **Chữ thao tác** Be Vietnam Pro: nội dung 16px; nhãn 14–16px; từ 14px cho ngày, giá, trạng thái và việc cần làm (trạng thái vé buổi nặn, khoang lò, giờ mở cửa, "tối đa …" của chào giá); siêu dữ liệu 12–14px. Mã đơn, mã lô JetBrains Mono 14px màu lam.
+
+### Cổng đăng nhập
+Theo đợt chỉnh chữ 29/11/2026, ba trang `/login`, `/login/artisan`, `/login/admin` (`AuthShell login`, quy tắc trong `src/styles/cong.css`) dùng mỗi họ chữ một vai và mỗi thông tin một chỗ:
+- **Biển cổng** (Phudu 800 chữ hoa, chữ thếp `chỉ nhạt` #f3dc9f trên men của cổng): tên cổng chỉ nằm ở đây. Biển lớn trong bức ghép `login-bien` 20 → 28px giãn 0.1em, cỡ co theo bề rộng biển (`7cqi`); biển nhỏ treo trên dải cảnh ở điện thoại `login-bien-nho` 15px giãn 0.12em.
+- **Lời chào** (`login-title`, `h1.cong-chao.giong-ke`): Alegreya 800, 36 → 50px, line-height 1.1, giãn -0.012em, viết bằng mực men của cổng (`text-lam`, `text-datnung`, `text-ngoc`, tự đổi sang men sáng ở chế độ tối) như chữ men lam trên đồ gốm. Cả ba câu chào nằm một dòng từ 360px.
+- **Câu dẫn** (`login-lead`, `.cong-dan.giong-ke`): Alegreya 18 → 20px, line-height 1.55, `tro`, cân hai dòng như một cặp câu đối. Từ ghép nối bằng khoảng trắng không ngắt (` `) để chỗ ngắt rơi vào chỗ ngắt nghĩa: "Duyệt hộ nghề, điều phối đơn sỉ / và phát bản tin cho cả làng."
+- **Chữ thao tác** Be Vietnam Pro như phạm vi thao tác: nhãn ô 14px, ô nhập 16px trên điện thoại. Dòng hỗ trợ dưới nút 14px canh trái cùng trục, ngắt kiểu tham lam (`text-wrap`), liên kết đăng ký không bị tách (`whitespace-nowrap`), "tài khoản" và "không tự đăng ký" đi liền.
+- **Dấu vCraft** giữ Alegreya ExtraBold như trang chủ: chữ có lớp `.chu-hieu`, được miễn khỏi quy tắc đổi `.font-serif` thành Be Vietnam Pro của phạm vi thao tác (đúng kế hoạch chữ: `Logo` giữ nguyên mặc định), nên cũng đúng ở đầu trang Đường làng và hai khu làm việc. Ở cổng đăng nhập là dấu chuẩn "vCraft / Làng gốm Bát Tràng".
+
+Trang đăng ký và mật khẩu giữ `h1` thao tác mặc định.
 
 ### Named Rules
 **Quy tắc Biển hiệu.** Phudu chỉ dùng chữ hoa và chỉ cho tiêu đề, số lớn và chữ trên triện; không bao giờ cho đoạn văn.
 
 **Quy tắc Không dòng mồi.** Tiêu đề đứng một mình. Nhãn nhóm không được đặt làm dòng chữ nhỏ phía trên tiêu đề.
 
-**Quy tắc Số dệt vào tên.** Trong Tấm dệt, con số là một phần của tiêu đề ("3 việc chờ bạn", "2 Đơn sỉ"): số Chakra Petch lớn đứng ngay trước chữ, cùng dòng chân. Số bằng không thì không hiện, thao tác chính thay chỗ. Không dựng hàng ô số liệu.
+**Quy tắc Số nằm trong câu.** Trong Đường làng, con số là một phần của câu kể hoặc tiêu đề ("Bốn việc chờ bạn…", "3 mẻ đang chạy trong lò"): đến mười thì viết bằng chữ trong câu kể (`soChu`), trên tiêu đề trang con thì số đứng trước tên. Số bằng không thì không hiện, lời mời thay chỗ. Không dựng hàng ô số liệu.
 
-**Quy tắc Chakra chữ thường.** Chakra Petch viết chữ thường cho tiêu đề và số; chữ hoa giãn chỉ dành cho nhãn `.nhan` ngắn, đứng cạnh hoặc dưới tiêu đề.
+**Quy tắc Một dấu hiệu.** Ngoài trang chủ, chữ của thế giới (Phudu) chỉ xuất hiện ở dấu hiệu nhận diện có chủ đích, gắn `.dau-hieu`; mỗi vùng thao tác chỉ có một họ chữ nội dung, mono là ngoại lệ cho mã. Không phối nhiều họ chữ để tạo cấp bậc.
+
+**Quy tắc Trang chủ đứng yên.** Mọi thay đổi ở thành phần dùng chung với trang chủ đi qua phạm vi `.ui-operate` (hoặc biến thể riêng), không sửa mặc định. Trước khi kết thúc một đợt sửa, so dấu vân kiểu dáng của trang chủ (computed style và kích thước của mọi phần tử, 4 cỡ màn hình, sáng/tối) với mốc trước khi sửa: phải bằng 0 khác biệt.
 
 ## Layout
 
@@ -413,17 +459,20 @@ Khung chứa: khu công khai rộng tối đa 1440px, lề 16px (điện thoại
 
 Khi in: ẩn đầu trang, chân trang, điều hướng; nền trắng chữ đen; mọi phần tử chờ hiệu ứng hiện ngay.
 
-**Tấm dệt (khu khách hàng).** Không có thanh bên, không lưới thẻ. Trang là các dải xếp chồng chạy hết bề ngang màn hình; nội dung trong mỗi dải nằm trong cột `max-w-6xl` với lề 16px/32px. Thứ tự từ trên xuống:
-- **Biên vải trên** nâu đen dính đầu trang (cao 64px + dải răng cưa 15px nâu men, hạt trắng): dấu vCraft trong ô vải trắng, "Tấm dệt" và "của [tên]", lối về trang triển lãm, giao diện, chuông, tài khoản.
-- **Sọc biên** (từ 1024px): lưới 8 cột bằng nhau, mỗi đoạn một nấc nâu của mục, biểu tượng trên, nhãn dưới.
-- **Các dải.** Trang tổng quan xếp bảy dải nhạt dần từ trên xuống: `n8` (lời chào, việc chờ bạn) → `n7` (đơn sỉ) → `n6` (lịch hẹn) → `n5` (đã lưu) → `n4` (truy xuất) → `n3` (xưởng đã làm cùng) → `n2` (thư), kết thúc bằng tua vải. Trang con mở bằng dải đầu trang dày của mục rồi tới nội dung trên nền sợi bông. Dải chỉ có biên răng cưa ở mép dưới khi xếp chồng, nên giữa hai dải luôn là một đường biên vải.
-- **Miếng vải** đặt trên dải hoặc trên nền sợi bông, xếp danh sách một cột khe 10-12px; lưới 2-3 cột chỉ cho miếng truy xuất gọn và tác phẩm bày (3 cột, 6 từ 768px).
+**Đường làng (khu khách hàng).** Không thanh bên. Nội dung trong cột `max-w-7xl` lề 16px/24px. Thứ tự từ trên xuống:
+- **Đầu trang dính** nền ngà 92% làm mờ, cao 68px: dấu vCraft, "Đường làng của [tên]", sáu điểm dừng (từ 1280px; 1024–1279px là dải cuộn ngang bên dưới gồm cả tám mục), lối về trang triển lãm (biểu tượng, hiện chữ từ 1536px), đổi chế độ, chuông, tài khoản. Mép dưới là dải hồi văn lam 30%.
+- **Trang chủ của khu:** bến sông cao 620px; lời chào, câu dẫn và nút cùng một trục trái, sau lớp sương màu trời (`.suong`, từ 768px) để chữ không phải đọc trên mái ngói; thẻ "xưởng đang mở cửa" bên phải. Trên điện thoại tranh cao `clamp(168px, 26svh, 232px)` rồi theo thứ tự lời chào → câu dẫn → hai nút → thẻ xưởng, nên nút chính nằm trong màn đầu ở 360px. Tiếp theo là mục "Đường làng hôm nay" trên nền lưới mạch vữa (`.grout`, đệm 48px): bản đồ 1200×380 trong thẻ sứ, rồi nội dung của điểm dừng đang chọn cách 32px (thường hai cột 0.8 : 1.2 từ 1024px).
+- **Trang con:** đầu trang là dải trời làng thu nhỏ (`LangHead`: mái ngói, lò bầu tỏa khói, đèn lồng khi tối); viên biểu tượng lam 48px nằm trên tiêu đề để tiêu đề, lời dẫn và nội dung cùng một trục trái; thao tác ngay dưới lời dẫn (gần nhóm dữ liệu nó tác động), mép dưới hồi văn. Nội dung bên dưới trên nền ngà, cách đầu trang 32px (48px từ 768px); phiếu yêu cầu báo giá rộng 48rem cùng trục trái. Màn đang tải giữ đúng nhịp này (dải đầu trang giữ chỗ rồi lữ khách trên quãng đường) nên chữ không nhảy khi trang thật hiện ra.
+- **Thang khoảng cách:** 8, 12, 16, 24, 32, 48px; lề 16px trên điện thoại, 24px từ 768px; danh sách khe 12px, nhóm cách nhau 48px.
+- **Chân trang:** dải 12 viên men (6 trên điện thoại) trên mạch vữa, rồi nền đêm với khẩu hiệu và ghi nguồn ảnh.
 
-Dưới 1024px: sọc biên xuống đáy màn hình thành thanh 5 ô trên nền nâu đen (bốn mục chính và "Khác", ô Khác nấc `n4`), ô cao 3.6rem, ô đang mở dệt dài lên 4.1rem; chừa vùng an toàn và 96px phía dưới nội dung. "Khác" mở tấm nâu đen trồi từ dưới lên, mép trên là dải răng cưa, mỗi mục còn lại (và lối về trang triển lãm) là một dải nấc nâu của mục cao 56px. Trên trang tổng quan, cuộn bắt từng dải (`scroll-snap` gần), dải dày cao gần trọn màn hình trừ đầu trang và thanh dưới.
+Dưới 1024px: thanh đáy năm ô (bốn điểm dừng hay dùng và "Khác") nền sứ 95% làm mờ, ô cao 58px, chừa vùng an toàn; "Khác" mở tấm trồi lên từ dưới (0.28s, hiện ngay khi giảm chuyển động) với các mục còn lại và lối về trang triển lãm, mục đang xem ghi "Đang xem"; tiêu điểm vào nút Đóng, Esc để đóng. Trên điện thoại con đường thành dải điểm dừng cuộn ngang trong khung của nó (mép mờ báo còn điểm phía sau, bắt từng ô); khoang lò xếp ba khoang một hàng, vòm thấp 58px. Dưới 400px ẩn dòng "Đường làng của [tên]" cạnh dấu vCraft.
 
-**Quy tắc Hai mép dày, giữa lặng.** Hoa văn của dải đậm đủ ở hai mép và lặng xuống 28% sau cột nội dung (mặt nạ chuyển từ `50% ± 41rem` vào `50% ± 34rem`), để chữ trên dải luôn đọc được mà tấm vải vẫn đầy hoa văn ở lề.
+**Cổng đăng nhập (`AuthShell login`).** Máy tính: bức ghép trái và biểu mẫu phải theo tỷ lệ 44 : 56, khung biểu mẫu 29rem; viên lớn của bức ghép (4 cột × 5 hàng) là cảnh sống của cổng, dưới là viên hoa văn và biển cổng (xem "Ba cổng vào làng"); dấu vCraft, tiêu đề, câu dẫn, biểu mẫu và dòng hỗ trợ cùng một trục trái; chỉ căn giữa theo chiều dọc khi cửa sổ cao từ 860px, thấp hơn thì trang cuộn tự nhiên (kể cả khi khối lỗi hiện ra). Bức ghép dính trừ cả chiều cao thanh demo (`--demo-h`) nên không bị cắt đáy. Điện thoại và máy tính bảng: một cột theo thứ tự lối về và đổi giao diện → dải cảnh của cổng có biển cổng treo ở giữa mép trên (tỉ lệ 12 : 5, rộng tối đa bằng khung biểu mẫu 29rem nên cùng trục với chữ; cao 149px ở 358px, góc 10px; nhờ giữ tỉ lệ, dải cho thấy cùng một khúc cảnh ở mọi bề rộng: bến và thuyền chở hàng, bàn xoay và kệ, trống đình và đĩa) → dấu vCraft → tiêu đề → biểu mẫu → liên kết hỗ trợ → chọn cổng. Chọn cổng: ba ô cao 44px, xuống dòng khi cần, mục đang mở phủ men của cổng, chữ đậm và nổi một lớp; trên ô có dòng "Đăng nhập với vai trò khác".
 
-**Quy tắc Một đường biên vải.** Vùng được chia bằng biên răng cưa của dải và đường chỉ khâu của miếng vải, không bằng khung thẻ, đường kẻ xám hay thanh bên.
+**Quy tắc Mỗi điểm dừng một vật thể.** Nội dung của một điểm dừng mở bằng vật thể của nó (đồng hồ lò, bàn xoay, kệ, sổ hộ chiếu, thư), rồi mới tới danh sách. Không dựng lưới thẻ giống nhau cho mọi điểm.
+
+**Quy tắc Danh sách co theo cột.** Lưới danh sách luôn khai báo cột (`grid-cols-1` = `minmax(0, 1fr)`); lưới không khai báo cột sẽ nở theo chữ một dòng bị cắt (`truncate`) và tràn ngang trên điện thoại.
 
 ## Elevation & Depth
 
@@ -440,15 +489,13 @@ Hệ thống lai: độ sâu chủ yếu đến từ vật liệu của viên g�
 
 **Quy tắc Bóng men.** Viên tương tác được thì phản hồi hover bằng vệt sáng lướt theo con trỏ (hòa trộn `soft-light`) và nhấc 2px; khi giảm chuyển động thì không nhấc.
 
-### Tấm dệt
-Độ sâu của Tấm dệt là độ dày của vải: dải nằm phẳng, miếng vải khâu nổi lên một lớp vải, bóng mềm màu nâu đen `rgb(42 29 12)` có độ lan âm như thế giới chung. Không gờ men, không vệt sáng men.
-- **Miếng vải** (`0 1px 0 rgb(42 29 12/0.1), 0 12px 22px -18px rgb(42 29 12/0.5)`); khi là liên kết thì rê chuột nhấc 2px và đổi sang `0 1px 0 rgb(42 29 12/0.1), 0 20px 30px -20px rgb(42 29 12/0.55)`.
-- **Miếng vải dệt mảnh** chỉ còn `0 1px 0 rgb(42 29 12/0.08)`.
-- **Nút vải mộc** (`inset 0 -3px 0 rgb(42 29 12/0.14), 0 6px 14px -10px rgb(0 0 0/0.6)`), lún 1px khi ấn.
-- **Thanh sọc biên dưới đáy** (`0 -10px 24px -14px rgb(0 0 0/0.6)`).
-- **Tác phẩm bày trên vải:** ảnh tách nền `drop-shadow(0 10px 8px rgb(0 0 0/0.25))` cùng vệt tiếp đất bầu dục đen 40% ngay dưới đáy.
-
-**Quy tắc Gấp dệt dày, xong dệt mảnh.** Độ nặng thị giác đi theo độ gấp của việc. Dải có việc chờ khách dệt dày (đệm `clamp(2.2rem, 5vw, 3.6rem)`), dải bình thường 1.6rem, dải không còn việc dệt mảnh (1.1rem). Miếng vải của việc gấp có dải răng cưa màu dải ở mép trên và đường chỉ đôi 3px; việc đã xong hay đã hủy dệt mảnh: chỉ khâu 35%, gần như không bóng.
+### Đường làng
+Độ sâu đến từ cảnh: các lớp tranh (trời, đồi, nhà, sông, thuyền) xê dịch theo con trỏ với độ xa gần khác nhau; trong thao tác vẫn là bóng mềm và bóng nhấc của thế giới chung.
+- **Điểm dừng** có gờ men (`inset 0 1px 0 rgb(255 255 255/.28), inset 0 -2px 0 rgb(0 0 0/.08)`) + bóng mềm; rê chuột nhấc 4px và bóng nhấc; đang chọn có vòng lam 24% rộng 3px.
+- **Hàng việc** (`.viec`) nhấc 2px khi rê, viền ngả lam 35%; ô được trỏ tới bằng liên kết (`:target`, ví dụ `#review-…`) sáng vòng lam.
+- **Sổ hộ chiếu** mở đôi trong phối cảnh 1600px: hai trang nghiêng ±4° quanh gáy, bóng trong ở gáy sách.
+- **Tác phẩm trên kệ:** ảnh tách nền `drop-shadow(0 10px 8px rgb(0 0 0/.35))` cùng vệt tiếp đất bầu dục đen 50%; khung ảnh giấy dó bóng `0 10px 18px -10px rgb(0 0 0/.8)`.
+- **Người lữ khách** nằm trên một lớp SVG phủ trên các tấm biển, nên luôn đứng trước biển, không khuất sau.
 
 ## Shapes
 
@@ -456,9 +503,9 @@ Ngôn ngữ hình khối là viên gốm vuông vức với góc bo nhẹ. Viên
 
 Hình lặp lại: lưới mạch vữa; viên hoa văn mây sóng lam (ô 64px), viên sen (96px), viên men rạn (vết rạn mực trên nền `#e6d9bf`, ô 240px), viên đất nung có chấm hạt 7px, viên ngọc và viên lam có vệt sáng hướng tâm ở góc trên trái; vạch phân cách sóng nước lam cao 14px; khối trống phủ vân men rạn rất mờ (360px). Triện son là hình vuông bo 2.5px, viền trong, nghiêng -3° tới -6°. Dấu trạng thái là bốn hình 7-8px: tròn, thoi, vuông, vòng.
 
-Tấm dệt dùng góc vải 3px (`weave`) cho miếng vải, nút, liên kết dạng nút, khung ảnh; 2px cho đường chỉ khâu và ảnh trong miếng vải; dải và đoạn sọc biên vuông góc. Thẻ bo 8px có viền mảnh của thế giới chung, khi nằm trong khu, bị nhuộm lại thành miếng vải 3px. Hình lặp lại: biên răng cưa (lưới 10×5 ô ở 3px, lát 30×15px, hai màu so le, lật dọc ở mép dưới); hoa văn tông-trên-tông (ô 4px, 10% ngà trên dải chữ sáng, 9% nâu đen trên dải chữ tối); đường chỉ chạy đứt 1.5px cách mép 5px; dải răng cưa 9px của việc gấp; sợi dọc 1px mỗi 4px của chặng chưa dệt; tua vải bốn sợi (nâu `n8`, `n5`, ngà, `n3`) mờ dần ở cuối tấm; con thoi gỗ 56×14px.
+Đường làng: điểm dừng bo 10px, hàng việc và thư 8px, vé buổi nặn và chào giá 10px, kệ 14px, đồng hồ lò và thẻ du khách 12px, triện 4px nghiêng -6° với viền trong giấy 2px. Hình lặp lại: hồi văn chữ triện (`HoiVan`, ô 24×12) dưới đầu trang và đầu trang con; sóng mây lam trên sông và dưới bản đồ; con đường gạch ba lớp (nền `--road` 30px, gạch đất nung đứt 12/5 22%, đường chỉ vữa đứt 3/7); mười viên chia đơn (`.vien`); sáu viên công đoạn (`.o`).
 
-**Quy tắc Hoa văn tự dệt.** Mọi hoa văn (trám, sao tám cánh, răng cưa, móc câu, ô cờ đôi, sóng), biên và chữ huy hiệu đều sinh từ lưới ô vuông trong `src/components/weave/loom.ts` và xuất thành SVG nét sắc (`crispEdges`). Đây là hình học tự vẽ, không chép mẫu của một dân tộc cụ thể, không dùng ảnh vải thật làm nền.
+**Quy tắc Tranh tự vẽ.** Cảnh làng, lò, bàn xoay, kệ, sổ và biểu tượng điểm dừng đều là SVG tự vẽ trong `src/components/lang/`; ảnh thật chỉ là ảnh tác phẩm (tách nền có nguồn gốc) và ảnh xưởng.
 
 ## Components
 
@@ -482,51 +529,61 @@ Viên gốm men ấn được: chắc tay, có gờ men và lún khi ấn.
 - **Shadow Strategy:** bóng mềm (xem Elevation & Depth).
 - **Border:** 1px `vua`.
 - **Internal Padding:** 20px cho ô số liệu; thẻ tự đặt theo nội dung.
-- **Ô số liệu (Stat):** một viên gốm (`.tile`) tông sứ, lam, đất nung hoặc ngọc; nhãn 14px, số Phudu 2.6rem, gợi ý 12px.
-- **Khối trống (EmptyState):** viền đứt `vua` trên nền sứ 60%, một bức ghép nhỏ ba viên (hoa văn, men rạn, lam mang biểu tượng), tiêu đề Alegreya 2xl.
+- **Ô số liệu (Stat):** nền nhẹ (sứ, hoặc nền nhạt của men vai trò khi là việc cần xử lý: `lam-nhat`, `datnung-nhat`, `ngoc-nhat`), viền 1px `vua`, góc 8px, vạch 3px màu vai trò ở mép trên; nhãn 14px `tro` → số `operate-stat` (con số mang màu vai trò khi có tone) → gợi ý 13px. Các ô xếp lưới khe 12px, không lồng trong bức ghép.
+- **Khối trống (EmptyState):** viền đứt `vua` trên nền sứ 60%, một bức ghép nhỏ ba viên (hoa văn, men rạn, lam mang biểu tượng), tiêu đề 18px 600, lời dẫn 15px.
 
 ### Inputs / Fields
-- **Style:** nền sứ 80%, viền 1px `vua`, góc 6px, đệm 10px/14px, chữ 15px; nhãn 14px 500 phía trên, dấu bắt buộc màu đất nung.
+- **Style:** nền sứ 80%, viền 1px `vua`, góc 6px, đệm 10px/14px, chữ 16px trên điện thoại và 15px từ 768px; nhãn 14px 500 phía trên, dấu bắt buộc màu đất nung. Ô số tiền dùng số dạng bảng của Be Vietnam Pro, không mono.
 - **Focus:** viền chuyển `datnung`, nền sứ đặc, vầng sáng đất nung 15% rộng 2px.
-- **Error / Disabled:** viền và vầng sáng `doson`, thông báo lỗi 13px màu son có `role="alert"`; vô hiệu thì mờ 60%. Ô chọn dùng mũi tên vẽ bằng SVG; hộp kiểm dùng `accent-color` đất nung.
+- **Error / Disabled:** viền và vầng sáng `doson`, thông báo lỗi 14px màu son có `role="alert"`, luôn bằng tiếng Việt và nói cách sửa (kể cả ô chọn danh mục: "Chọn một phân loại.", "Chọn một dòng men."); gợi ý 14px `tro`; vô hiệu thì mờ 60%. Ô chọn dùng mũi tên vẽ bằng SVG; hộp kiểm dùng `accent-color` đất nung.
+- **Biểu mẫu dài:** rộng khoảng 640-720px, chia nhóm có tiêu đề `h2` và một dòng dẫn (phiếu yêu cầu báo giá: mỗi bước một tiêu đề và lời dẫn), nút lưu ở cuối bên phải.
 
 ### Navigation
 - **Khu công khai:** mục 15px 500, mực 65% khi chờ và mực đặc khi đang xem; một viên đất nung nhỏ 5px trượt theo mục đang xem ở mép dưới đầu trang (lò xo, có chuyển động liên tục giữa các trang). Nút "Đăng ký" là nút lam; khi đã đăng nhập, lối vào khu làm việc là một viên mang men của khu.
-- **Khu làm việc (nghệ nhân, Ban quản lý):** thanh bên phủ men của vai trò (nghệ nhân `tile-dat`, Ban quản lý nền `dem`; khu khách hàng dùng sọc biên của Tấm dệt), mục 14.5px cao tối thiểu 44px; mục đang chọn là một viên trượt bằng lò xo (giấy trên lam/đất nung, ngọc đậm trên đêm).
-- **Điện thoại:** thanh tab dưới đáy nền sứ 95% làm mờ, vạch 3px màu men của khu trượt trên tab đang chọn, ngăn kéo "Thêm" trồi lên trong 380ms.
+- **Khu làm việc (nghệ nhân, Ban quản lý):** thanh bên phủ men của vai trò (nghệ nhân `tile-dat`, Ban quản lý nền `dem`; khu khách hàng dùng đầu trang và thanh đáy của Đường làng), tên khu Phudu là dấu hiệu (`.dau-hieu`), dòng phụ 13px giấy 70-85%, mục 14.5px cao tối thiểu 44px, số đếm 12px; mục đang chọn là một viên trượt bằng lò xo (giấy trên lam/đất nung, ngọc đậm trên đêm). Mỗi trang có đúng một `h1`.
+- **Điện thoại:** tối đa năm ô kể cả "Khác" (bốn mục hay dùng nhất trong `zones.ts` `tabs`), nền sứ 95% làm mờ, nhãn 12px, số đếm 12px; vạch 3px màu men của khu trượt trên tab đang chọn, nhãn đang chọn đậm. Ô "Khác" cộng dồn số việc của các mục không có ô riêng; ngăn kéo "Khác" trồi lên trong 380ms, mỗi ô mang số đếm của mục.
+- **Bảng trên điện thoại:** bảng nhiều cột chuyển thành thẻ (danh sách lô của nghệ nhân: mã → tên → men, số lượng → tiến độ, trạng thái); bảng còn lại cuộn ngang trong khung riêng.
 
 ### Dialog và thông báo nổi
-- **Hộp thoại:** phần tử `<dialog>` gốc, nền ngà, góc 10px, viền `vua`, bóng nhấc, rộng `min(92vw, 520px)`; lớp phủ `dem` 45% làm mờ 2px; trồi lên 14px trong 320ms. Tiêu đề Alegreya 2xl, chân hộp thoại có đường kẻ `vua`.
+- **Hộp thoại:** phần tử `<dialog>` gốc, nền ngà, góc 10px, viền `vua`, bóng nhấc, rộng `min(92vw, 520px)`; lớp phủ `dem` 45% làm mờ 2px; trồi lên 14px trong 320ms. Tiêu đề Be Vietnam Pro 20px 600, nội dung 15px, chân hộp thoại có đường kẻ `vua`.
 - **Thông báo nổi:** thẻ sứ góc 8px, viền theo loại (ngọc, son, lam), vạch thời gian 3px co dần ở mép dưới (4,5 giây, lỗi 7 giây).
 
-### Tấm dệt – khu khách hàng (Signature)
-Tấm thổ cẩm chứa mọi việc khách có với làng. Thành phần nằm trong `src/components/weave/` và `src/styles/weave.css`, gốc khu là lớp `.det`; chỉ dùng trong `/account`.
-- **Biên vải trên:** nền nâu đen, chữ sợi trắng; dấu vCraft trong ô vải trắng 3px nghiêng -3° khi rê; nút trên biên là chữ trắng 75-85% với nền trắng 10% khi rê. Mép dưới là dải răng cưa nâu men điểm hạt trắng.
-- **Sọc biên (điều hướng):** mỗi đoạn là màu đặc của mục. Nghỉ: màu trơn. Rê chuột: hoa văn của mục hiện lên (0.3s). Đang mở (`aria-current="page"`): hoa văn hiện và, trên máy tính, đoạn dệt dài xuống thêm `1.1rem + 15px` kết bằng biên răng cưa, phủ lên mép dải bên dưới; trên thanh đáy điện thoại, đoạn cao lên từ 3.6rem tới 4.1rem. Số đếm là ô vải trắng 1.45rem ở góc trên phải, chữ Chakra 700, viền 2px màu đoạn, "9+" khi quá chín, có nhãn đọc đầy đủ.
-- **Dải (`Band`):** thẻ `section`/`header`/`div` có `data-hue`, độ dày `heavy`/`normal`/`light`, biên trên/dưới/cả hai/không. Liên kết trên dải gạch chân màu đường kẻ của dải, đậm dần khi rê.
-- **Dải đầu trang (`BandHead`):** dải dày, tiêu đề lớn với số việc dệt liền phía trước (ẩn khi bằng không), lời dẫn chữ phụ của dải, hàng thao tác.
-- **Nút vải mộc / nút viền sợi:** chỉ dùng trên dải. Vải mộc: nền sợi trắng chữ nâu đen 650, cao tối thiểu 44px, góc 3px; rê chuyển nền vàng mật ong. Viền sợi: trong suốt, viền trong 1.5px màu chữ của dải, rê nền trắng 10%. Cả hai lún 1px khi ấn.
-- **Miếng vải khâu (`.patch`):** mặt vải mộc góc 3px, đường chỉ chạy màu `--band-deep` 70%. Biến thể dày (`.dense`) cho việc gấp, mảnh (`.thin`) cho việc xong; `.lift` hoặc thẻ liên kết thì nhấc khi rê. Thành phần dùng chung có `data-card` (Card, bảng chào giá của phòng báo giá, khung bước của phiếu yêu cầu) tự thành miếng vải; `data-badge` trên dải được đặt nền sợi trắng; phần đầu đặt trong `.on-band` thì chữ và nút viền đổi theo màu dải.
-- **Miếng đơn sỉ (`OrderPatch`):** tên đơn, mã mono `chu-nau`, số lượng, men, ngân sách, tiến độ dệt; cột phải ngăn bằng đường đứt ghi số chào giá (số Chakra 2.4rem `chu-nau`), xưởng nhận làm, giá trị đã chốt và việc cần làm tiếp (`chu-nau` nếu có việc, tro nếu đang chờ xưởng; việc gấp nhận ra bằng miếng vải dệt dày, không bằng màu). Bản gọn một dòng cho trang tổng quan.
-- **Tiến độ dệt (`WeaveTrack`):** năm chặng thành năm ô cao 0.8rem: đã qua dệt kín màu `--band-deep` với hoa văn răng cưa 22%, chặng đang làm dệt nửa trên, chặng chưa tới chỉ còn sợi dọc; nhãn chặng 0.72rem, chặng hiện tại đậm. Đơn hủy là dòng chữ gạch ngang. Hình mang nghĩa, không chỉ màu.
-- **Miếng lịch hẹn (`VisitPatch`):** cuống ngày bên trái (nền `nau` chữ sợi trắng khi còn hiệu lực, mực 8% chữ tro khi đã qua), xưởng, trạng thái có dấu hình (`chu-nau` khi đã xác nhận), giờ, số khách, địa chỉ, lời nhắn của xưởng; lịch còn hiệu lực có "Thêm vào lịch" (.ics) và "Chỉ đường".
-- **Miếng truy xuất (`TracePatch`):** ảnh lô, tên, mã mono `chu-nau`, men, xưởng (kèm "Hộ nghề xác thực"), công đoạn, nhiệt độ nung, trạng thái khóa nhật ký; ảnh phóng 1.05 khi rê.
-- **Thư (`LetterList`):** mỗi thông báo là một miếng vải, nhóm theo ngày; thư chưa mở mang nhãn dệt "Mới" nền vàng mật ong chữ nâu đen và chữ đậm, thư đã mở mờ 80% với nhãn "Đã mở".
-- **Huy hiệu dệt (`WovenBadge`):** hai chữ cái pixel của xưởng giữa khung răng cưa (khung 55%), theo màu chữ của dải hoặc màu mực; mờ 45% là xưởng còn chờ khách đánh giá. Huy hiệu là dấu nhận diện, không phải con dấu xác thực.
-- **Tác phẩm bày trên vải (`LaidPiece`):** tác phẩm có ảnh tách nền đứng thẳng trên dải lá với bóng tiếp đất; tác phẩm chưa có thì là miếng ảnh khâu đính (miếng vải đệm 7px). Rê chuột nhấc 6px.
-- **Phòng báo giá (`QuoteRoom variant="weave"`):** đầu phòng dệt trong một dải nâu `n7` dày: tiêu đề, mã phiếu, nhãn trạng thái, **huy hiệu "Record vN · Optimistic Lock"** (nền `lam`, chữ `on`, mono 11px, biểu tượng khóa, góc 4px) và **thanh 6 trạng thái** đặt trên miếng vải ngay trong dải. Huy hiệu và thanh 6 trạng thái là yêu cầu của đề bài: bắt buộc giữ, luôn nhìn thấy trong màn hình đầu, không được ẩn, gập hay chuyển xuống dưới. Phần còn lại (bảng chào giá, xung đột 409, lịch sử) nằm dưới dải trên nền sợi bông.
-- **Tua vải và con thoi:** tua vải 46px kết thúc trang tổng quan; con thoi gỗ chạy qua mép dưới mỗi dải một lần khi dải dệt xong.
+### Đường làng – khu khách hàng (Signature)
+Thành phần nằm trong `src/components/lang/` (`lang-shell`, `village-scene`, `village-road`, `pieces`, `glyphs`, `lang-press`, `words`) và `src/styles/lang.css`; gốc khu là lớp `.lang` (cùng `.ui-operate`), chỉ dùng trong `/account`.
+- **Khung (`LangShell`):** đầu trang dính như mục Layout; mục đang mở có vạch lam 3px trượt theo khi đổi trang (`NavMarker`, dải cuộn ngang tự cuộn mục mới vào giữa); số đếm là ô đất nung 18px chữ `on` 12px, "9+" khi quá chín, nhãn đọc ghi rõ loại việc. Trên điện thoại tên đọc của ô bắt đầu bằng tên mục rồi mới tới số việc.
+- **Bến sông (`VillageScene`):** SVG 1440×640 `xMidYMax slice`; mặt trời là mặt trống đồng quay chậm (đêm: trăng), đàn chim bay ngang, khói lò, sông trôi hai lớp sóng mây, thuyền chở hai món gốm tách nền dập dềnh, thuyền xa trôi qua, tre đung đưa. Lời chào lấy tên gọi của khách; lời kể ghép từ việc thật (bản nháp chưa gửi, chào giá cần so, đơn chờ lệnh sản xuất, đơn chờ xác nhận nhận hàng, xưởng mong lời đánh giá, buổi nặn kế tiếp). Hai thao tác: "Đi dọc đường làng" và một thao tác theo ngữ cảnh ("So bốn chào giá" hoặc "Tạo yêu cầu báo giá").
+- **Đường làng (`VillageRoad`):** sáu nút điểm dừng (`aria-pressed`, `aria-controls="diem-dung"`), mỗi nút có biểu tượng nét 2.2 (`TramIcon`), tên 15px 600, dòng phụ là số liệu thật, ô đếm khi có việc gấp. Điểm đang chọn: viền men lam hai lớp, ô biểu tượng phủ men và mũi tam giác lam chỉ xuống chấm trên đường (trên điện thoại là vạch lam 3px ở đáy ô) – nhận ra được cả khi không phân biệt màu. ← → đi sang điểm bên cạnh, Home/End về đầu/cuối. Nút và nội dung đổi ngay; người lữ khách đi theo đúng con đường (đo `getPointAtLength`, 350–900ms, chậm dần) như phản hồi đi kèm, quay mặt theo hướng đi, dừng chân lệch 96 đơn vị cạnh biển; bấm liên tiếp thì đi tiếp từ chỗ đang đứng và dừng ở điểm chọn cuối.
+- **Cổng làng:** số việc lớn Phudu lam + câu kể; danh sách việc (`TaskList`): viên đất nung dấu thoi cho việc gấp, viên ngọc dấu tròn cho lời đánh giá còn nợ.
+- **Lò đơn sỉ:** đồng hồ lò (`KilnDial`) trên sơn then, cung 240° chia sáu chặng, kim lắc về đúng chặng của đơn gấp nhất (cùng mức thì đơn đã đi xa hơn); danh sách đơn (`OrderCard`) với dải sáu viên công đoạn (`StageTrack`: Đất thô, Nhào đất, Vuốt hình, Vẽ men, Vào lò, Ra lò) thẳng hàng với nhãn phía trên.
+- **Bàn xoay:** bình men lam xoay trên bàn (`PotteryWheel`, hoa văn trôi dưới lớp bóng hình trụ); vé buổi nặn (`VisitCard`: cuống ngày lam bên trái, xưởng, trạng thái có dấu hình, giờ, số khách, tiền, "Thêm vào lịch" .ics, "Chỉ đường"); khi chưa có buổi hẹn là các xưởng có lớp (`OpenWorkshopRow`), xưởng đang mở xếp trước.
+- **Kệ trưng bày (`Shelf`):** kệ sơn then, mỗi hàng một tấm ván chỉ vàng ngay dưới chân tác phẩm (ván vẽ bằng nền lặp của `.ke-hang`, nên kệ nhiều tầng trên điện thoại vẫn đúng món nào tên nấy); tác phẩm có ảnh tách nền đứng thẳng, còn lại là khung ảnh giấy dó; trái tim bỏ lưu ở góc.
+- **Hộ chiếu làng nghề (`Passport`, `Stamp`, `TraceCard`):** sổ mở đôi, trang phải là các triện son (mã lô + tên xưởng) đóng xuống lần lượt, ô trống viền đứt "chỗ cho triện tiếp theo"; trang Hộ chiếu có thêm từng trang sổ (ảnh lô, men, xưởng xác thực, công đoạn, nhiệt độ nung, ngày khóa nhật ký).
+- **Bến thư (`LetterCard`):** thư giấy dó nhóm theo ngày, thư chưa đọc có dấu son "Mới" và tiêu đề đậm; mở thư là đánh dấu đã đọc (`NotificationLink`).
+- **Đầu trang con (`LangHead`), lời mời (`Invite`), ấn xưởng (`Seal`):** ấn là viên men lam vuông mang chữ tắt của xưởng; viên để mộc (nền ngà, viền lam đứt) là xưởng bạn chưa đánh giá. Ấn là dấu nhận diện, không phải triện xác thực.
+- **Thẻ du khách (Hồ sơ):** đầu thẻ men lam (tên, tổ chức, ấn giấy chữ lam; tên thẻ là nhãn đọc của khối và dòng chú thích bên dưới, không đặt dòng nhãn nhỏ trên tên), dải hồi văn, liên hệ, ba số: buổi nặn đã đi, con triện, mẻ đã ra lò. Danh sách thiết bị đăng nhập hiện năm mục đầu, phần còn lại mở bằng "Xem cả … thiết bị".
+- **Phòng báo giá (`QuoteRoom variant="lang"`):** dải lò bậc thang sơn then với tàn lửa bay lên: đường dẫn vị trí → tiêu đề tác vụ (24 → 32px) → mã phiếu vàng, nhãn trạng thái nền chỉ vàng 14px, **huy hiệu "Record vN · Optimistic Lock"** (nền `lam`, chữ `on`, mono 12px, biểu tượng khóa) → tóm tắt → dòng "Việc tiếp theo của bạn" hoặc lời chờ (tỷ lệ lô viết bằng số, "0/2 lô") → **sáu khoang lò = sáu trạng thái** (khoang đã qua đỏ lửa, khoang hiện tại có ngọn lửa lập lòe và `aria-current="step"`, khoang chưa tới nguội; mỗi khoang ghi tên trạng thái 14px và công đoạn; đơn đã giao thì cả sáu đã nung, đơn hủy thì lò tắt). Nút Làm mới và Hủy yêu cầu ở góc phải trên máy tính, cuối dải trên điện thoại. Huy hiệu và sáu khoang là yêu cầu của đề bài: luôn nằm trong màn hình đầu, không được ẩn hay gập. Bên dưới: thẻ chào giá (tên xưởng 18px 600, đơn giá ngọc khi trong ngân sách và đất nung khi vượt, nhận làm, số ngày, cảnh báo trễ hạn có biểu tượng và chữ, uy tín, lời chào giá, phiên bản chào giá), nút −/+ theo bước tròn một phần mười số lượng (5.000 → 500), ô gõ số tự chặn ở mức xưởng nhận làm; thẻ đang được chia có viền men ngọc; thanh mười viên gốm (viên lam, chia thừa thì đất nung) với tổng, thành tiền, thiếu/thừa và nút "Chấp nhận & phân bổ đơn hàng" (chỉ mở khi chia đúng số lượng, xuống dòng và trải hết thẻ trên điện thoại nhỏ); mô phỏng xung đột 409; chi tiết yêu cầu và lịch sử trạng thái ở cột phải.
 
-**Chuyển động của Tấm dệt:**
-- **Dệt vào:** mỗi dải (`data-reveal="weave"`) khi cuộn tới thì lớp hoa văn hiện từ trên xuống theo 9 bậc trong 0.9s như từng hàng sợi được dệt; con thoi chạy ngang mép dưới trong 1.05s (`ease-out-expo`, trễ 0.55s) rồi biến mất.
-- **Chuyển trang:** mỗi lần đổi mục, tấm vải hiện từ mờ và trượt lên 10px trong 0.5s (`ease-out-expo`).
-- **Sọc biên:** hoa văn hiện trong 0.3s khi rê hoặc khi đang mở.
-- **Miếng vải và nút:** miếng vải nhấc 2px trong 0.45s; nút vải mộc đổi nền và lún trong 0.2s; mũi tên của việc trượt 4px trong 0.5s; tác phẩm bày nhấc 6px trong 0.5s.
-- **Tấm "Khác":** trồi lên trong 0.42s (`cubic-bezier(0.16, 1, 0.3, 1)`), nền mờ đen 55%; mỗi dải con trượt vào từ trái 16px, cách nhau 40ms.
-- **Giảm chuyển động:** hoa văn hiện ngay không dệt, không con thoi, không trượt trang, sọc biên không chuyển; các chuyển tiếp còn lại theo luật chung.
-- **Khi in:** bỏ màu dải, sọc biên và biên vải; ẩn hoa văn, biên răng cưa, tua vải; chữ đen.
+**Chuyển động của Đường làng** (mọi chuyển động tắt khi giảm chuyển động; kim đồng hồ lò đứng sẵn ở chặng):
+- **Chuyển trang:** trang mới hiện từ mờ trong 0.2s (`lang-page`); trong lúc tải, lữ khách đi đi lại lại trên một quãng đường gạch với dòng "Đang đi tới điểm dừng…" (`loading.tsx`, `role="status"`).
+- **Gợn nước khi nhấn** (`LangPress`): hai vòng lam loang ra tại điểm bấm trong 0.52s, không chặn điều hướng.
+- **Nội dung điểm dừng:** một nhịp nhẹ 200ms (`hien`, trồi 8px) cho khối vừa đổi; bên trong khối không gắn vào lần lượt nữa (mỗi thao tác một phản hồi chính). Danh sách ở trang con vẫn gắn vào lần lượt 0.6s (`gan-vien`); triện đóng xuống cách nhau 220ms (`dong-dau`).
+- **Tương tác:** nút, liên kết, thẻ đổi màu hoặc viền trong 120–180ms; thẻ và điểm dừng nhấc 1–2px chỉ trên thiết bị có rê chuột (`@media (hover: hover)`), lún 1px khi bấm; vạch điều hướng trượt bằng `translateX` + `scaleX` (không animate độ rộng).
+- **Cổng đăng nhập** (`src/styles/cong.css`): biển cổng trồi 10px trong 240ms và lớp cảnh dịu vào 280ms khi mở hoặc chuyển cổng; tiêu đề, biểu mẫu và nút có sẵn từ khung hình đầu. Cảnh chạy vòng lặp chậm: bến sông có khói lò 7s, sông trôi hai lớp 9s/15s, thuyền bập bềnh 4.2s, tre đu đưa 6.5s, chim bay ngang 40s, thuyền xa 80s; xưởng có lửa lò lập lòe 1.6s, tàn lửa bay 4.5s, bàn xoay 1.8s một vòng; hiên đình có chấm xưởng đang mở loang 2.2s và đường điều phối đơn sỉ chạy 1.6s; đèn lồng lắc 3s và sao nhấp nháy 3.4s khi tối. Giảm chuyển động: hiện ngay, cảnh đứng yên.
+- **Phòng báo giá:** tàn lửa bay 6s, ngọn lửa khoang hiện tại lập lòe 1.4s, viên chia đơn gắn vào khi lấp đầy.
 
-**Ảnh tách nền (nguồn gốc bắt buộc).** Tác phẩm đứng thẳng trên vải dùng ảnh WebP đã tách nền trong `public/seed/cutout/`. Mỗi ảnh tách nền bằng mô hình phông nền + GrabCut rồi duyệt tay, và phải có tệp `.webp.json` đi kèm ghi nguồn gốc ảnh gốc (nguồn, tác giả, giấy phép), ảnh dẫn xuất từ đâu và cách xử lý. Chỉ ảnh có tên trong danh mục `src/lib/cutouts.ts` mới được đứng trên vải; ảnh chụp trên nền rối giữ nguyên trong miếng ảnh khâu.
+**Ảnh tách nền (nguồn gốc bắt buộc).** Tác phẩm đứng thẳng trên kệ và trên thuyền dùng ảnh WebP đã tách nền trong `public/seed/cutout/`. Mỗi ảnh tách nền bằng mô hình phông nền + GrabCut rồi duyệt tay, và phải có tệp `.webp.json` đi kèm ghi nguồn gốc ảnh gốc (nguồn, tác giả, giấy phép), ảnh dẫn xuất từ đâu và cách xử lý. Chỉ ảnh có tên trong danh mục `src/lib/cutouts.ts` mới được đứng trên kệ; còn lại nằm trong khung ảnh.
+
+### Ba cổng vào làng – đăng nhập (Signature)
+Duyệt 29/11/2026. Mỗi cổng đăng nhập một cảnh sống thay cho ô ảnh lớn của bức ghép: `CanhCong` trong `src/components/auth/canh-cong.tsx`, màu và chuyển động trong `src/styles/cong.css` (nạp ở layout khu xác thực).
+- **Khách hàng, bến sông Đường làng:** thuyền chở hũ và bát men ngọc thật cập bến; sau lưng là nhà ngói, đình và lò bầu tỏa khói. Sáng là bình minh, tối là đêm hội đèn.
+- **Nghệ nhân, trong xưởng:** lò bậc thang năm khoang đỏ lửa, bàn xoay với chiếc bình mộc đang vuốt, kệ gỗ bày bình men lam và chén men lam thật. Sáng là sớm mai, tối là ca đêm canh lò.
+- **Ban quản lý, hiên đình:** nhìn ra cả làng (dòng sông, ngõ, xưởng đang mở sáng chấm ngọc, một xưởng mang triện xác thực, đường điều phối đơn sỉ chạy về đình); phía trước là trống đình, đĩa men lam thật và biển "ĐÌNH LÀNG BÁT TRÀNG" sơn then chỉ vàng. Viên hoa văn cạnh biển cổng là vòng trống đồng (`VanTrong`) nét ngọc trên nền sứ.
+- **Biển cổng (hoành phi gốm):** Bát Tràng vẫn nung hoành phi bằng gốm, nên tên cổng được dựng thành một tấm như thế. Máy tính: chính viên men 3 cột trong bức ghép (`.bien-cong-lon`), khung chỉ kép (viền ngoài 1.5px `chỉ nhạt` 55% lùi 8px, bo 3px, bốn miếng bịt góc 16 × 3px như góc đồng của biển sơn then; viền trong 1px 26% lùi 13px, bo 2px), chữ Phudu đứng giữa. Điện thoại và máy tính bảng: biển nhỏ (`.bien-cong-nho`) treo giữa mép trên dải cảnh, khung chỉ đơn lùi 3px, bóng rủ xuống cảnh. Không dùng hoa văn rời hai bên chữ: ở cỡ nhỏ chúng đọc thành dấu cộng.
+- **Khung cảnh:** SVG 640×860, `role="img"` với `aria-label` kể lại cảnh. Máy tính dùng `xMidYMid slice`; dải điện thoại (prop `day`) dùng `xMidYMax slice` để giữ phần đất và đồ vật. Prop `idp` làm tiền tố cho mọi id (`ghep` cho bức ghép, `dai` cho dải) vì cả hai bản cùng nằm trong trang.
+- **Ngày và đêm:** màu cảnh là biến trên `.canh-khach`, `.canh-nghenhan`, `.canh-bql`, đổi theo `html[data-theme="dark"]`; lớp sao và đèn bật bằng `--sao` và `--den`. Cảnh đi theo nút đổi giao diện, không theo giờ thật.
+- **Đồ vật thật:** chỉ dùng ảnh tách nền có tệp nguồn gốc: `ngoc-jar`, `ngoc-bowl` (bến sông), `chu-dau-jar`, `lam-tea-bowl-2` (xưởng), `lam-big-plate` (hiên đình).
+- **Ô mật khẩu:** nút mắt 44px nằm trong ô (`aria-pressed`, nhãn "Hiện mật khẩu"/"Ẩn mật khẩu"), ô nhập chừa lề phải 56px.
+- Trang đăng ký và quên mật khẩu (`AuthShell` không có `login`) giữ bức ghép ảnh như cũ.
 
 ### Bức ghép mở màn (Signature)
 Viên biển hiệu lam ở giữa giữ tiêu đề Phudu và hai lối vào; quanh nó là ảnh tác phẩm thật làm viên, viên men hoa văn, viên "xưởng đang mở" với vòng sáng nhịp, viên QR mời truy xuất và viên triện xác thực. Các viên gắn vào lưới theo hiệu ứng `tile-set` (0.85s, `cubic-bezier(0.16, 1, 0.3, 1)`), độ trễ tăng 85ms tỏa ra từ viên biển hiệu, mỗi viên có độ lệch và góc xoay riêng.
@@ -570,18 +627,20 @@ Mặt số sứ cung 240°, vạch mực, cung `chart-2` chỉ phủ vùng trên
 - **Do** dùng góc 6px cho viên, nút, ô nhập; 8px cho thẻ; 10px cho bức ghép và hộp thoại.
 - **Do** mang trạng thái bằng cả hình dấu (tròn, thoi, vuông, vòng) lẫn màu.
 - **Do** dùng triện son `doson` cho mọi dấu hiệu "đã được Ban quản lý xác thực".
-- **Do** giữ mỗi khu làm việc trong thế giới của nó: khách hàng là Tấm dệt, nghệ nhân đất nung, Ban quản lý đêm với điểm ngọc.
+- **Do** giữ mỗi khu làm việc trong thế giới của nó: khách hàng là Đường làng, nghệ nhân đất nung, Ban quản lý đêm với điểm ngọc.
 - **Do** dùng `on` cho chữ trên men đổi theo chế độ và `giay` cho chữ trên viên `*-nen`, ảnh, nền đêm.
 - **Do** cho mọi chuyển động một đường thay thế khi `prefers-reduced-motion: reduce`.
 - **Do** dùng `--chart-1..4` cho mọi chuỗi dữ liệu, cột rộng tối đa 24px, đầu cột bo 4px, kèm bảng số liệu.
 - **Do** giữ mục tiêu bấm từ 44px trở lên, 56px cho tab điện thoại.
-- **Do** giữ Tấm dệt trong khu khách hàng; khu nghệ nhân và Ban quản lý dùng khung chung cho tới khi có bản sắc riêng.
-- **Do** cho mỗi mục của Tấm dệt đúng một màu nhuộm theo `ROUTE_HUE` và dùng nó cho sọc biên, dải, chỉ khâu, mã và số của mục.
-- **Do** đặt nội dung đọc trên miếng vải mộc khâu chỉ góc 3px; để dải dệt dày khi có việc chờ khách và dệt mảnh khi không còn việc.
-- **Do** dệt con số vào tiêu đề bằng Chakra Petch và ẩn số khi bằng không.
-- **Do** sinh mọi hoa văn, biên và chữ huy hiệu từ lưới ô vuông trong `loom.ts`.
-- **Do** giữ huy hiệu "Record vN · Optimistic Lock" và thanh 6 trạng thái trong dải đầu của phòng báo giá, luôn nhìn thấy.
-- **Do** chỉ cho tác phẩm đứng thẳng trên vải khi ảnh tách nền đã được duyệt tay, có tên trong `cutouts.ts` và có tệp `.webp.json` ghi nguồn gốc; còn lại dùng miếng ảnh khâu.
+- **Do** giữ Đường làng trong khu khách hàng; khu nghệ nhân và Ban quản lý dùng khung chung cho tới khi có bản sắc riêng.
+- **Do** mở mỗi điểm dừng bằng vật thể của nó và kể số liệu thật bằng câu ("Bốn việc chờ bạn…"), ẩn số khi bằng không và thay bằng lời mời.
+- **Do** khai báo màu cảnh mới thành cặp sáng/tối trên `.lang` trong `lang.css`, và chạy lại kiểm tra tương phản ở cả hai chế độ.
+- **Do** khai báo cột cho mọi lưới danh sách (`grid-cols-1`) để chữ cắt một dòng không làm tràn ngang.
+- **Do** gắn `.ui-operate` cho mọi khung màn hình mới ngoài trang chủ, dùng `h1`/`h2`/`h3` trần hoặc `.op-h1/.op-h2/.op-stat` thay cho cỡ chữ đặt tay.
+- **Do** gắn `.dau-hieu` cho dấu hiệu nhận diện cần giữ chữ của thế giới, `.giong-ke` cho khối giọng kể cần giữ Alegreya.
+- **Do** so dấu vân kiểu dáng của trang chủ với mốc trước mỗi đợt sửa thành phần dùng chung.
+- **Do** giữ huy hiệu "Record vN · Optimistic Lock" và sáu khoang lò (sáu trạng thái) trong dải đầu của phòng báo giá, luôn nhìn thấy.
+- **Do** chỉ cho tác phẩm đứng thẳng trên kệ khi ảnh tách nền đã được duyệt tay, có tên trong `cutouts.ts` và có tệp `.webp.json` ghi nguồn gốc; còn lại dùng khung ảnh.
 
 ### Don't:
 - **Don't** dựng giao diện kiểu chợ thủ công nền kem, chữ có chân và một điểm nhấn đất nung; men màu phải phủ mảng.
@@ -591,8 +650,10 @@ Mặt số sứ cung 240°, vạch mực, cung `chart-2` chỉ phủ vùng trên
 - **Don't** bo góc lớn kiểu viên thuốc cho nút hay thẻ.
 - **Don't** dùng `doson` để trang trí.
 - **Don't** viết màu dữ liệu lên chữ trong biểu đồ.
-- **Don't** đưa ảnh tách nền tự động chưa duyệt, hoặc thiếu tệp nguồn gốc, lên vải.
-- **Don't** đem bức ghép, mạch vữa, viên men hay Phudu vào Tấm dệt, hay đem dải dệt và sọc biên sang khu nghệ nhân, Ban quản lý.
-- **Don't** dựng ô số liệu xếp hàng hay thẻ bo tròn viền mảnh trong Tấm dệt; số dệt vào tiêu đề, nội dung nằm trên miếng vải.
-- **Don't** chép hoa văn của một dân tộc cụ thể hay dùng ảnh vải thổ cẩm thật làm nền.
-- **Don't** để hoa văn đậm sau cột chữ; giữa dải luôn lặng.
+- **Don't** đưa ảnh tách nền tự động chưa duyệt, hoặc thiếu tệp nguồn gốc, lên kệ.
+- **Don't** đem cảnh làng, con đường hay vật thể của Đường làng sang khu nghệ nhân, Ban quản lý.
+- **Don't** để người lữ khách hay vật trang trí che chữ thao tác; chữ đè lên tranh phải có quầng màu trời (`.chu-troi`).
+- **Don't** đặt chữ nhỏ hơn 12px, chữ hoa giãn hay chữ nghiêng cho nhãn, menu và thông tin cần để quyết định ngoài trang chủ; đừng dùng mono cho giá, số lượng, ngày.
+- **Don't** để nội dung quan trọng ẩn chờ cuộn, nghiêng 3D hay trôi parallax ở màn thao tác.
+- **Don't** chép tranh, hoa văn hay ảnh của người khác làm cảnh làng; cảnh và biểu tượng là SVG tự vẽ.
+- **Don't** dùng `align-items: center` của `.viec` cho thẻ lưới có cột ảnh; cột ảnh phải kéo hết chiều cao (`items-stretch`).

@@ -4,7 +4,7 @@ import { prisma } from "@/lib/db";
 import { asImage, asImages, type MediaImage } from "@/lib/types";
 
 /**
- * Dữ liệu cho "Tấm dệt" – khu riêng của khách hàng. Mỗi hàm trả về đúng một dải:
+ * Dữ liệu cho "Đường làng" – khu riêng của khách hàng. Mỗi hàm trả về đúng một điểm dừng:
  * đơn sỉ, sổ truy xuất, các xưởng đã làm việc cùng.
  */
 
@@ -115,7 +115,7 @@ export async function tracedBatches(userId: string, take = 60) {
 export type TracedBatch = Awaited<ReturnType<typeof tracedBatches>>[number];
 
 /**
- * Các xưởng khách đã thật sự làm việc cùng (mỗi xưởng một huy hiệu dệt) –
+ * Các xưởng khách đã thật sự làm việc cùng (mỗi xưởng một ấn men lam) –
  * đã ghé (buổi trải nghiệm hoàn tất), đã đặt (chào giá được chốt) hoặc đã đánh giá.
  */
 export async function workedWorkshops(userId: string) {
@@ -156,8 +156,4 @@ export type WorkedWorkshop = Awaited<ReturnType<typeof workedWorkshops>>[number]
 /** Lịch sắp tới (chờ xác nhận / đã xác nhận) từ hôm nay theo giờ Việt Nam. */
 export function todayStartVn() {
   return new Date(new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date()) + "T00:00:00Z");
-}
-
-export function daysUntil(date: Date) {
-  return Math.round((date.getTime() - todayStartVn().getTime()) / 86_400_000);
 }

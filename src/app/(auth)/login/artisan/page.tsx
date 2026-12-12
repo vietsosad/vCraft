@@ -8,10 +8,10 @@ export const metadata: Metadata = { title: "Cổng nghệ nhân" };
 export default function ArtisanLoginPage() {
   return (
     <AuthShell
+      login
       portal="artisan"
-      image="hands-wheel"
       title="Vào xưởng"
-      subtitle="Ghi nhật ký mẻ gốm, nhận lời mời chào giá và lịch khách ghé nặn gốm."
+      subtitle={"Ghi nhật ký mẻ gốm, nhận lời mời chào giá và lịch khách ghé nặn gốm."}
       aside={<PortalSwitch current="artisan" />}
     >
       <Suspense>

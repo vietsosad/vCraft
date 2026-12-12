@@ -87,7 +87,7 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
                 <li key={b.id}>
                   <Link href={`/dashboard/artisan/batches/${b.batchCode}`} className="tile glaze block bg-su p-4">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="code text-datnung">{b.batchCode}</span>
+                      <span className="code text-[13px] text-datnung">{b.batchCode}</span>
                       <Badge tone={b.status === "COMPLETED" ? "celadon" : "gold"}>
                         {b.status === "COMPLETED" ? <><Lock className="size-3" /> Đã khóa</> : "Đang làm"}
                       </Badge>
@@ -102,10 +102,10 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
                         <div className="h-2 flex-1 overflow-hidden rounded-full bg-nga-sau">
                           <div className="h-full bg-datnung" style={{ width: `${Math.min(100, (n / 6) * 100)}%` }} />
                         </div>
-                        <span className="font-mono text-xs text-tro">{n}/6</span>
+                        <span className="text-xs tabular text-tro">{n}/6</span>
                       </div>
-                      <span className="inline-flex items-center gap-1 font-mono text-xs text-tro">
-                        <ScanLine className="size-3.5" aria-hidden /> {formatNumber(b.scanCount)}
+                      <span className="inline-flex items-center gap-1 text-xs tabular text-tro">
+                        <ScanLine className="size-3.5" aria-label="Lượt quét" /> {formatNumber(b.scanCount)}
                       </span>
                     </div>
                   </Link>
@@ -116,8 +116,8 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
 
           {/* Bảng cho máy tính */}
           <div className="relative hidden overflow-x-auto rounded-[var(--radius-tile)] border border-vua bg-su/80 md:block">
-            <table className="w-full text-sm">
-              <thead className="bg-nga-dam/70 text-left text-xs uppercase tracking-wider text-tro">
+            <table className="w-full min-w-[760px] text-sm">
+              <thead className="bg-nga-dam/70 text-left text-[13px] font-semibold text-tro">
                 <tr>
                   <th className="px-4 py-3">Mã lô</th>
                   <th className="px-4 py-3">Tên lô</th>
@@ -132,8 +132,8 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
                   const n = asStages(b.productionStages).filter((s) => !s.isAddendum).length;
                   return (
                     <tr key={b.id} className="hover:bg-nga-dam/40">
-                      <td className="px-4 py-3 font-mono text-xs">
-                        <Link href={`/dashboard/artisan/batches/${b.batchCode}`} className="font-semibold text-datnung hover:underline">
+                      <td className="px-4 py-3">
+                        <Link href={`/dashboard/artisan/batches/${b.batchCode}`} className="code text-[13px] text-datnung hover:underline">
                           {b.batchCode}
                         </Link>
                       </td>
@@ -150,14 +150,14 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
                         <div className="h-1.5 w-28 overflow-hidden rounded bg-nga-sau">
                           <div className="h-full bg-datnung" style={{ width: `${Math.min(100, (n / 6) * 100)}%` }} />
                         </div>
-                        <p className="mt-1 font-mono text-[11px] text-tro">{n}/6 công đoạn</p>
+                        <p className="mt-1 text-xs tabular text-tro">{n}/6 công đoạn</p>
                       </td>
                       <td className="px-4 py-3">
                         <Badge tone={b.status === "COMPLETED" ? "celadon" : "gold"}>
                           {b.status === "COMPLETED" ? "Đã khóa" : "Đang làm"}
                         </Badge>
                       </td>
-                      <td className="px-4 py-3 text-right font-mono">{formatNumber(b.scanCount)}</td>
+                      <td className="px-4 py-3 text-right tabular">{formatNumber(b.scanCount)}</td>
                       <td className="px-4 py-3 text-xs text-tro">{formatDate(b.createdAt)}</td>
                     </tr>
                   );

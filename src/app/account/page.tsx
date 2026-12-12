@@ -1,25 +1,35 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, FilePlus2, MapPin, QrCode } from "lucide-react";
+import { FilePlus2, QrCode } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { pageRequireRole } from "@/lib/auth/guards";
 import { pendingReviews } from "@/lib/services/engagement-service";
-import { buyerQuotes, daysUntil, todayStartVn, tracedBatches, workedWorkshops } from "@/lib/services/buyer-zone";
-import { formatVnd, timeAgo } from "@/lib/format";
+import { listWorkshops } from "@/lib/services/catalog-service";
+import { buyerQuotes, todayStartVn, tracedBatches } from "@/lib/services/buyer-zone";
+import { formatVnd } from "@/lib/format";
 import { asImages } from "@/lib/types";
-import { Band, Fringe } from "@/components/weave/band";
-import { LaidPiece, OrderPatch, TracePatch, VisitLinks, dowOf, slotRange, visitWhen } from "@/components/weave/goods";
-import { WovenBadge } from "@/components/weave/woven";
-import { cn } from "@/lib/cn";
+import { VillageScene } from "@/components/lang/village-scene";
+import { VillageRoad, type Station } from "@/components/lang/village-road";
+import {
+  CONG_DOAN, KilnDial, LetterCard, OpenWorkshopRow, OrderCard, Passport, PotteryWheel, Shelf, TaskList, VisitCard,
+  hoaDau, soChu, stageOf, visitWhen, type Task,
+} from "@/components/lang/pieces";
+import { ArrowGo } from "@/components/lang/glyphs";
 
-export const metadata: Metadata = { title: "Việc của tôi" };
+export const metadata: Metadata = { title: "Việc chờ bạn" };
 export const dynamic = "force-dynamic";
 
-/** Tấm dệt: mỗi tính năng là một dải màu nhuộm, xếp từ việc gấp (dệt dày) xuống việc nhẹ (dệt mảnh). */
-export default async function WeaveHome() {
+const nutChinh = "inline-flex min-h-[52px] items-center gap-2.5 rounded-[6px] bg-lam px-7 text-base font-semibold text-on shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_-2px_0_rgb(0_0_0/0.12),var(--shadow-soft)] transition hover:bg-lam-sang active:translate-y-px";
+const nutPhu = "inline-flex min-h-[52px] items-center gap-2.5 rounded-[6px] border border-muc/20 bg-su/75 px-7 text-base font-semibold text-muc backdrop-blur-sm transition hover:border-muc/45 hover:bg-su active:translate-y-px";
+/** Tiêu đề nhóm của từng điểm dừng: chữ thao tác 20 → 22px, viết hoa đầu câu. */
+const tieuDe = "text-xl font-semibold leading-snug md:text-[1.375rem]";
+const lienKet = "inline-flex min-h-11 items-center gap-1.5 font-semibold text-lam hover:underline underline-offset-4";
+
+/** Đường làng: một buổi dạo làng gốm, sáu điểm dừng là sáu việc của khách với làng. */
+export default async function VillageHome() {
   const user = await pageRequireRole("/account", "BUYER");
   const today = todayStartVn();
-  const [quotes, upcoming, favorites, favCount, favWorkshops, toReview, letters, unread, worked, traced, tracedTotal] = await Promise.all([
+  const [quotes, visits, lastVisit, favorites, favCount, favWorkshops, toReview, letters, unread, traced, tracedTotal, workshops] = await Promise.all([
     buyerQuotes(user.id),
     prisma.experienceBooking.findMany({
       where: { userId: user.id, status: { in: ["PENDING", "CONFIRMED"] }, visitDate: { gte: today } },
@@ -27,270 +37,279 @@ export default async function WeaveHome() {
       take: 2,
       include: { artisan: { select: { workshopName: true, slug: true, address: true, latitude: true, longitude: true, phone: true } } },
     }),
+    prisma.experienceBooking.findFirst({
+      where: { userId: user.id, status: "COMPLETED" },
+      orderBy: [{ visitDate: "desc" }],
+      include: { artisan: { select: { workshopName: true } } },
+    }),
     prisma.favorite.findMany({
       where: { userId: user.id, product: { isPublished: true } },
       orderBy: { createdAt: "desc" },
-      take: 6,
-      include: { product: { select: { slug: true, name: true, images: true } } },
+      take: 4,
+      include: { product: { select: { slug: true, name: true, images: true, priceVnd: true } } },
     }),
     prisma.favorite.count({ where: { userId: user.id, product: { isPublished: true } } }),
     prisma.favorite.findMany({
       where: { userId: user.id, artisanId: { not: null } },
       orderBy: { createdAt: "desc" },
-      take: 4,
-      include: { artisan: { select: { slug: true, workshopName: true, coverImage: true } } },
+      take: 3,
+      include: { artisan: { select: { slug: true, workshopName: true } } },
     }),
     pendingReviews(user.id),
-    prisma.notification.findMany({ where: { userId: user.id }, orderBy: { createdAt: "desc" }, take: 3 }),
+    prisma.notification.findMany({ where: { userId: user.id }, orderBy: [{ readAt: { sort: "asc", nulls: "first" } }, { createdAt: "desc" }], take: 3 }),
     prisma.notification.count({ where: { userId: user.id, readAt: null } }),
-    workedWorkshops(user.id),
-    tracedBatches(user.id, 3),
+    tracedBatches(user.id, 6),
     prisma.scanEvent.groupBy({ by: ["batchId"], where: { userId: user.id } }).then((r) => r.length),
+    listWorkshops(),
   ]);
 
-  const firstName = user.name.split(" ").slice(-1)[0];
-  const running = quotes.filter((q) => !["DELIVERED", "CANCELLED"].includes(q.status));
-  const urgent = running.filter((q) => q.next?.urgent);
-  const shown = [...running].sort((a, b) => Number(!!b.next?.urgent) - Number(!!a.next?.urgent)).slice(0, 3);
-  const next = upcoming[0];
-  const daysToNext = next ? daysUntil(next.visitDate) : null;
+  const firstName = user.name.trim().split(/\s+/).at(-1) ?? user.name;
+  const running = quotes.filter((q) => q.status !== "DELIVERED" && q.status !== "CANCELLED");
+  const delivered = quotes.filter((q) => q.status === "DELIVERED");
+  // gấp trước, rồi tới đơn có việc cho bạn; cùng mức thì mẻ đã đi xa hơn (nhiều công sức hơn) đứng trước
+  const byUrgency = [...running].sort((a, b) =>
+    Number(Boolean(b.next?.urgent)) - Number(Boolean(a.next?.urgent)) || Number(Boolean(b.next)) - Number(Boolean(a.next)) || stageOf(b.status) - stageOf(a.status));
+  const featured = byUrgency[0];
+  const shownRunning = byUrgency.slice(0, 3);
+  const shownOrders = [...shownRunning, ...delivered.slice(0, 4 - shownRunning.length)];
+  const nextVisit = visits[0];
+  const openNow = workshops.filter((w) => w.openState.isOpenNow);
+  const classes = workshops.filter((w) => w.experienceOffered).sort((a, b) => Number(b.openState.isOpenNow) - Number(a.openState.isOpenNow));
+  const classesOpen = classes.filter((w) => w.openState.isOpenNow).length;
 
-  // Việc chờ bạn: mọi việc khách cần tự làm; con số trên tiêu đề đếm đúng danh sách này
-  const tasks: { href: string; text: string; sub: string; dense: boolean }[] = [
-    ...urgent.map((q) => ({ href: `/account/quotes/${q.code}`, text: q.next!.label, sub: q.title, dense: true })),
-    ...(next && daysToNext !== null && daysToNext <= 7 ? [{ href: "/account/bookings", text: `Nặn gốm tại ${next.artisan.workshopName}`, sub: visitWhen(next.visitDate, next.slot), dense: daysToNext <= 1 }] : []),
-    ...toReview.map((r) => ({ href: "/account/reviews", text: `Đánh giá ${r.artisan.workshopName}`, sub: r.title, dense: false })),
+  // Việc chờ bạn: mỗi đơn có việc cần bạn làm, mỗi xưởng đang chờ lời đánh giá
+  const tasks: Task[] = [
+    ...byUrgency.flatMap((q) => (q.next ? [{ key: q.id, href: `/account/quotes/${q.code}`, title: q.next.label, detail: q.title, urgent: q.next.urgent, code: q.code }] : [])),
+    ...toReview.map((r) => ({
+      key: `${r.kind}-${r.ref}-${r.artisan.id}`,
+      href: `/account/reviews#review-${r.ref}-${r.artisan.id}`,
+      title: `Đánh giá ${r.artisan.workshopName}`,
+      detail: r.title,
+      urgent: false,
+    })),
+  ];
+  const urgentCount = tasks.filter((t) => t.urgent).length;
+
+  // Lời kể của bến làng, ghép từ việc thật
+  const drafts = running.filter((q) => q.status === "DRAFT_REQUEST").length;
+  const bidsToCompare = running.filter((q) => q.status === "ARTISANS_BIDDING" && q.next).reduce((s, q) => s + q.bids, 0);
+  const toStart = running.filter((q) => q.status === "BUYER_ACCEPTED").length;
+  const toConfirm = running.filter((q) => q.status === "IN_PRODUCTION" && q.next).length;
+  const parts = [
+    drafts && `${soChu(drafts)} bản nháp chưa gửi`,
+    bidsToCompare && `${soChu(bidsToCompare)} chào giá cần so`,
+    toStart && `${soChu(toStart)} đơn chờ lệnh sản xuất`,
+    toConfirm && `${soChu(toConfirm)} đơn chờ bạn xác nhận nhận hàng`,
+    toReview.length && `${soChu(toReview.length)} xưởng mong lời đánh giá`,
+  ].filter(Boolean) as string[];
+  const lead = tasks.length
+    ? `${hoaDau(soChu(tasks.length))} việc chờ bạn trên đường làng hôm nay: ${parts.join(", ")}.${nextVisit ? ` Buổi nặn gốm kế tiếp: ${visitWhen(nextVisit.visitDate, nextVisit.slot)}.` : ""}`
+    : nextVisit
+      ? `Hôm nay không có việc nào chờ bạn. Buổi nặn gốm kế tiếp: ${visitWhen(nextVisit.visitDate, nextVisit.slot)} tại ${nextVisit.artisan.workshopName}.`
+      : "Hôm nay không có việc nào chờ bạn. Cứ thong thả dạo làng: ghé xưởng đang mở lớp, hay lật đáy một món gốm để quét tem.";
+  const compareQuote = running.find((q) => q.status === "ARTISANS_BIDDING" && q.bids > 0);
+
+  const stations: Station[] = [
+    { label: "Cổng làng", icon: "cong", sub: tasks.length ? `${tasks.length} việc chờ bạn` : "Không có việc chờ", count: urgentCount },
+    { label: "Lò đơn sỉ", icon: "lo", sub: running.length ? `${running.length} đơn đang chạy` : "Chưa có đơn đang chạy", count: running.filter((q) => q.next).length },
+    { label: "Bàn xoay", icon: "banxoay", sub: nextVisit ? `Hẹn ${nextVisit.visitDate.getUTCDate()}/${nextVisit.visitDate.getUTCMonth() + 1}` : classesOpen ? `${classesOpen} xưởng mở lớp` : "Hẹn buổi nặn gốm" },
+    { label: "Kệ trưng bày", icon: "ke", sub: favCount ? `${favCount} tác phẩm đã lưu` : "Chưa bày món nào" },
+    { label: "Nhà triện", icon: "trien", sub: tracedTotal ? `${tracedTotal} lô đã kiểm chứng` : "Chưa có triện nào" },
+    { label: "Bến thư", icon: "thu", sub: unread ? `${unread} thư chưa đọc` : "Đã đọc hết thư", count: unread },
   ];
 
-  const pieces = favorites.flatMap((f) => (f.product ? [{ key: f.id, href: `/products/${f.product.slug}`, name: f.product.name, image: asImages(f.product.images)[0] ?? null }] : []));
+  const panels = [
+    /* ---------- 1. Cổng làng: việc chờ bạn ---------- */
+    <div key="cong" className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+      <div>
+        <h2 className="flex items-baseline gap-3">
+          <span className="font-display text-[3.5rem] leading-none text-lam dau-hieu md:text-[4rem]">{tasks.length}</span>
+          <span className={tieuDe}>{tasks.length ? "việc chờ bạn ở cổng làng" : "việc nào chờ bạn hôm nay"}</span>
+        </h2>
+        <p className="mt-3 max-w-md text-tro">
+          {urgentCount > 0
+            ? `Việc có dấu thoi đang giữ chân các xưởng, nên làm trước.${toReview.length ? " Việc dấu tròn là lời cảm ơn bạn còn nợ những người thợ." : ""}`
+            : tasks.length
+              ? "Không việc nào gấp. Những việc dấu tròn là lời cảm ơn bạn còn nợ những người thợ."
+              : "Các xưởng đang làm phần của họ. Khi có chào giá mới hay việc cần bạn quyết, nó sẽ đứng ở cổng làng này."}
+        </p>
+        <Link href="/account/quotes" className={`mt-3 ${lienKet}`}>Mở lò đơn sỉ <ArrowGo className="size-4" /></Link>
+      </div>
+      {tasks.length ? (
+        <div>
+          <TaskList tasks={tasks.slice(0, 6)} />
+          {tasks.length > 6 && <Link href="/account/quotes?ngan=can-ban" className={`mt-2 ${lienKet}`}>Còn {tasks.length - 6} việc nữa <ArrowGo className="size-4" /></Link>}
+        </div>
+      ) : (
+        <div className="viec flex-col items-start gap-2 p-6">
+          <p className="text-lg font-semibold">Cổng làng thong thả</p>
+          <p className="text-tro">Muốn đặt gốm số lượng lớn cho sự kiện? Gửi một yêu cầu, các xưởng có sở trường sẽ chào giá kín để bạn so.</p>
+          <Link href="/account/quotes/new" className={`mt-1 ${lienKet}`}>Tạo yêu cầu báo giá <ArrowGo className="size-4" /></Link>
+        </div>
+      )}
+    </div>,
 
-  return (
-    <div className="det-home">
-      {/* Nâu tám nước: lời chào và việc chờ bạn */}
-      <Band hue="n8" weight="heavy" edges="bottom" label="Việc chờ bạn">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-          <div className="min-w-0">
-            <h1 className="text-[clamp(2.7rem,6.5vw,4.6rem)]">Chào {firstName}</h1>
-            <p className="soft mt-2">{user.organization ?? "Khách của làng gốm Bát Tràng"}</p>
-            <p className="soft mt-6 max-w-sm leading-relaxed">
-              {next ? <>Buổi nặn gốm kế tiếp: <strong className="font-semibold text-[var(--band-ink)]">{visitWhen(next.visitDate, next.slot)}</strong>.</> : "Chưa có buổi nặn gốm nào sắp tới."}{" "}
-              {unread ? <>Bạn còn <strong className="font-semibold text-[var(--band-ink)]">{unread} thư</strong> chưa mở.</> : "Hộp thư đã mở hết."}
+    /* ---------- 2. Lò đơn sỉ ---------- */
+    <div key="lo" className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
+      {featured ? <KilnDial q={featured} /> : (
+        <div className="ke-then flex flex-col items-center gap-3 rounded-[12px] p-8 text-center shadow-lift">
+          <p className="text-xl font-semibold text-[#fffdf8]">Lò đang nghỉ lửa</p>
+          <p className="max-w-xs text-sm text-[#e6d9bf]">Chưa có đơn nào đang chạy. Một yêu cầu mới sẽ nhóm lửa lò này.</p>
+          <Link href="/account/quotes/new" className="mt-1 inline-flex min-h-11 items-center gap-2 rounded-[6px] bg-[#f3dc9f] px-5 font-semibold text-[#1e1511] hover:bg-[#f7e6b8]">Tạo yêu cầu báo giá</Link>
+        </div>
+      )}
+      <div>
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 className={tieuDe}>
+            {running.length ? `${hoaDau(soChu(running.length))} mẻ đang chạy` : "Chưa có mẻ nào đang chạy"}
+            {delivered.length ? `, ${soChu(delivered.length)} mẻ đã ra lò` : ""}
+          </h2>
+          <Link href="/account/quotes/new" className="inline-flex min-h-11 items-center gap-2 rounded-[6px] bg-datnung px-5 text-[15px] font-semibold text-on shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_-2px_0_rgb(0_0_0/0.12)] hover:bg-datnung-dam">
+            <FilePlus2 className="size-4" aria-hidden /> Tạo yêu cầu báo giá
+          </Link>
+        </div>
+        {shownOrders.length > 0 && (
+          <>
+            <ol className="mt-4 grid grid-cols-6 gap-1.5 px-[17px] text-[12px] text-tro sm:text-[13px]" aria-hidden>
+              {CONG_DOAN.map((c) => <li key={c} className="truncate">{c}</li>)}
+            </ol>
+            <ul className="mt-2 grid grid-cols-1 gap-3">
+              {shownOrders.map((q, i) => <li key={q.id} className="gan-vien" style={{ animationDelay: `${i * 85}ms` }}><OrderCard q={q} compact /></li>)}
+            </ul>
+          </>
+        )}
+        {quotes.length > 0 && <Link href="/account/quotes?ngan=tat-ca" className={`mt-3 ${lienKet}`}>Xem cả {quotes.length} yêu cầu <ArrowGo className="size-4" /></Link>}
+      </div>
+    </div>,
+
+    /* ---------- 3. Bàn xoay ---------- */
+    <div key="banxoay" className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+      <div className="grid place-items-center rounded-[12px] bg-nga-dam p-3">
+        <PotteryWheel id="lang-ban-xoay" className="w-full max-w-[300px]" />
+      </div>
+      <div>
+        {nextVisit ? (
+          <>
+            <h2 className={tieuDe}>Bàn xoay hẹn bạn {visitWhen(nextVisit.visitDate, nextVisit.slot)}</h2>
+            <div className="mt-4"><VisitCard b={nextVisit} /></div>
+            {visits[1] && <p className="mt-3 text-sm text-tro">Sau đó: <span className="font-semibold text-muc">{visits[1].artisan.workshopName}</span>, {visitWhen(visits[1].visitDate, visits[1].slot)}.</p>}
+          </>
+        ) : (
+          <>
+            <h2 className={tieuDe}>Bàn xoay đang chờ đôi tay bạn</h2>
+            <p className="mt-2 text-tro">
+              Chưa có buổi nặn gốm nào sắp tới.
+              {classesOpen
+                ? ` Lúc này ${soChu(classesOpen)} xưởng còn mở lớp, mỗi buổi hai tiếng, nghệ nhân cầm tay chỉ việc.`
+                : " Các xưởng mở lớp theo giờ của làng; đặt trước để giữ chỗ."}
             </p>
-            <div className="mt-7 flex flex-wrap gap-2">
-              <Link href="/account/quotes/new" className="btn-moc"><FilePlus2 className="size-4" aria-hidden /> Tạo yêu cầu báo giá</Link>
-              <Link href="/scan" className="btn-soi"><QrCode className="size-4" aria-hidden /> Quét tem QR</Link>
-            </div>
-          </div>
-          <div className="min-w-0">
-            <h2 className="flex items-baseline gap-4 text-[clamp(1.7rem,3vw,2.2rem)]">
-              {tasks.length > 0 && <span className="so text-[2.4em]">{tasks.length}</span>}
-              <span>{tasks.length > 0 ? "việc chờ bạn" : "Không có việc nào chờ bạn"}</span>
-            </h2>
-            {tasks.length === 0 ? (
-              <p className="soft mt-3 max-w-md text-lg">Bạn cứ thong thả xem làng.</p>
-            ) : (
-              <ul className="mt-5 space-y-2.5">
-                {tasks.map((t) => (
-                  <li key={t.href + t.text}>
-                    <Link href={t.href} className={cn("patch group flex items-center gap-4 px-5 py-4", t.dense && "dense")} data-hue="n8">
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-[1.06rem] font-semibold leading-snug">{t.text}</span>
-                        <span className="mt-0.5 block truncate text-sm text-tro">{t.sub}</span>
-                      </span>
-                      <ArrowRight className="size-5 shrink-0 text-muc/55 transition-transform duration-500 group-hover:translate-x-1" aria-hidden />
-                    </Link>
-                  </li>
+            {classes.length > 0 && (
+              <ul className="mt-4 grid grid-cols-1 gap-3">
+                {classes.slice(0, 2).map((w, i) => (
+                  <OpenWorkshopRow key={w.slug} delay={i * 100} w={{ slug: w.slug, workshopName: w.workshopName, artisanName: w.artisanName, artisanTitle: w.artisanTitle, openLabel: w.openState.label, isOpenNow: w.openState.isOpenNow }} />
                 ))}
               </ul>
             )}
-          </div>
-        </div>
-      </Band>
-
-      {/* Nâu bảy nước: đơn sỉ đang dệt */}
-      <Band hue="n7" weight={urgent.length ? "heavy" : "normal"} edges="bottom" label="Đơn sỉ">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div className="min-w-0">
-            <h2 className="flex flex-wrap items-end gap-x-4 text-[1.8rem]">
-              <span className="so text-[clamp(3rem,7vw,4.6rem)]">{running.length}</span>
-              <span className="pb-1">Đơn sỉ đang dệt</span>
-            </h2>
-            <div className="mt-1">
-              <p className="soft text-sm">{quotes.length} yêu cầu tất cả · {urgent.length} đang chờ bạn</p>
-            </div>
-          </div>
-          <Link href="/account/quotes" className="band-link">Xem tất cả đơn sỉ <ArrowRight className="size-4" aria-hidden /></Link>
-        </div>
-        {shown.length === 0 ? (
-          <div className="patch max-w-xl p-6" data-hue="n7">
-            <p className="text-lg font-semibold">Chưa có đơn sỉ nào đang chạy.</p>
-            <p className="mt-1 text-sm text-tro">Gửi một yêu cầu, các xưởng có sở trường sẽ chào giá kín cho bạn so sánh.</p>
-            <Link href="/account/quotes/new" className="mt-4 inline-flex min-h-10 items-center gap-1.5 font-semibold text-chu-nau">Tạo yêu cầu đầu tiên <ArrowRight className="size-4" aria-hidden /></Link>
-          </div>
-        ) : (
-          <ul className="grid grid-cols-1 gap-3">
-            {shown.map((q) => <li key={q.id}><OrderPatch q={q} compact /></li>)}
-          </ul>
+          </>
         )}
-      </Band>
+        {lastVisit && <p className="mt-3 text-sm text-tro">Buổi gần nhất của bạn: {visitWhen(lastVisit.visitDate, lastVisit.slot)} tại {lastVisit.artisan.workshopName}, {lastVisit.guests} khách.</p>}
+        <Link href="/account/bookings" className={`mt-2 ${lienKet}`}>Mở lịch nặn gốm <ArrowGo className="size-4" /></Link>
+      </div>
+    </div>,
 
-      {/* Nâu sáu nước: buổi nặn gốm kế tiếp */}
-      <Band hue="n6" weight={daysToNext !== null && daysToNext <= 7 ? "heavy" : "normal"} edges="bottom" label="Lịch hẹn">
-        {next ? (
-          <div className="grid grid-cols-1 items-end gap-8 md:grid-cols-[auto_minmax(0,1fr)_auto]">
-            <div className="flex items-end gap-4">
-              <p className="so text-[clamp(5rem,13vw,8.5rem)]">{next.visitDate.getUTCDate()}</p>
-              <div className="pb-3">
-                <p className="nhan">{dowOf(next.visitDate)}</p>
-                <p className="nhan mt-1">tháng {next.visitDate.getUTCMonth() + 1}</p>
-                <p className="mt-3 text-sm font-semibold">{daysToNext === 0 ? "Hôm nay" : `Còn ${daysToNext} ngày`}</p>
-              </div>
-            </div>
-            <div className="min-w-0 md:pb-2">
-              <h2 className="text-[clamp(1.7rem,3.4vw,2.4rem)]">Nặn gốm tại {next.artisan.workshopName}</h2>
-              <p className="soft mt-1.5 tabular">{slotRange(next.slot)} · {next.guests} khách · tạm tính {formatVnd(next.totalVnd)}</p>
-              <p className="soft mt-0.5 text-sm">{next.artisan.address}</p>
-              <VisitLinks b={next} className="-ml-2.5 mt-3" />
-            </div>
-            <div className="md:pb-2 md:text-right">
-              {upcoming[1] && (
-                <p className="soft max-w-56 text-sm">
-                  Sau đó: <span className="font-semibold text-[var(--band-ink)]">{upcoming[1].artisan.workshopName}</span>, {visitWhen(upcoming[1].visitDate, upcoming[1].slot)}
-                </p>
-              )}
-              <Link href="/account/bookings" className="band-link mt-2">Xem lịch hẹn <ArrowRight className="size-4" aria-hidden /></Link>
-            </div>
-          </div>
-        ) : (
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <h2 className="text-[1.8rem]">Chưa có buổi nặn gốm nào sắp tới</h2>
-            <Link href="/map" className="band-link"><MapPin className="size-4" aria-hidden /> Tìm xưởng đang mở lớp</Link>
-          </div>
-        )}
-      </Band>
-
-      {/* Nâu năm nước: tác phẩm bày trên vải */}
-      <Band hue="n5" edges="bottom" label="Đã lưu">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div className="min-w-0">
-            <h2 className="flex flex-wrap items-end gap-x-4 text-[1.8rem]">
-              <span className="so text-[clamp(3rem,7vw,4.6rem)]">{favCount}</span>
-              <span className="pb-1">Tác phẩm đã lưu</span>
-            </h2>
-            <div className="mt-1">
-              <p className="soft text-sm">và {favWorkshops.length} xưởng bạn muốn quay lại</p>
-            </div>
-          </div>
-          <Link href="/account/favorites" className="band-link">Xem tất cả <ArrowRight className="size-4" aria-hidden /></Link>
+    /* ---------- 4. Kệ trưng bày ---------- */
+    <div key="ke">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 className={tieuDe}>{favCount ? `${hoaDau(soChu(favCount))} món bạn đã bày lên kệ` : "Kệ của bạn còn trống"}</h2>
+        <Link href={favCount ? "/account/favorites" : "/products"} className={lienKet}>{favCount ? "Mở kệ trưng bày" : "Vào phòng triển lãm"} <ArrowGo className="size-4" /></Link>
+      </div>
+      {favorites.length > 0 ? (
+        <div className="mt-4">
+          <Shelf items={favorites.flatMap(({ id, product }) => (product ? [{ key: id, href: `/products/${product.slug}`, name: product.name, image: asImages(product.images)[0], note: formatVnd(product.priceVnd) }] : []))} />
         </div>
-        {pieces.length === 0 ? (
-          <p className="text-lg">Chưa lưu tác phẩm nào. Bấm trái tim trên tác phẩm trong phòng triển lãm để bày lên đây.</p>
-        ) : (
-          <ul className="grid grid-cols-3 items-end gap-4 sm:gap-6 md:grid-cols-6">
-            {pieces.map((p) => (
-              <li key={p.key}><LaidPiece href={p.href} name={p.name} image={p.image} sizes="(max-width: 768px) 30vw, 150px" /></li>
-            ))}
-          </ul>
-        )}
-        {favWorkshops.length > 0 && (
-          <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-5">
-            {favWorkshops.map((f) => f.artisan && (
-              <li key={f.id}>
-                <Link href={`/artisans/${f.artisan.slug}`} className="group inline-flex items-center gap-3">
-                  <WovenBadge name={f.artisan.workshopName} size={44} />
-                  <span className="font-semibold underline decoration-white/25 underline-offset-4 group-hover:decoration-white">{f.artisan.workshopName}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Band>
+      ) : (
+        <p className="mt-2 max-w-xl text-tro">Trong phòng triển lãm, bấm trái tim trên tác phẩm bạn thương: món đó sẽ đứng trên kệ sơn then này.</p>
+      )}
+      {favWorkshops.length > 0 && (
+        <p className="mt-4 text-sm text-tro">
+          Xưởng bạn muốn quay lại:{" "}
+          {favWorkshops.flatMap(({ id, artisan }, i) => (artisan ? [<span key={id}>{i > 0 && ", "}<Link href={`/artisans/${artisan.slug}`} className="font-semibold text-lam hover:underline">{artisan.workshopName}</Link></span>] : []))}.
+        </p>
+      )}
+    </div>,
 
-      {/* Nâu bốn nước: sổ truy xuất */}
-      <Band hue="n4" edges="bottom" label="Sổ truy xuất">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div className="min-w-0">
-            <h2 className="flex flex-wrap items-end gap-x-4 text-[1.8rem]">
-              <span className="so text-[clamp(3rem,7vw,4.6rem)]">{tracedTotal}</span>
-              <span className="pb-1">Lô đã kiểm chứng</span>
-            </h2>
-            <div className="mt-1">
-              <p className="soft text-sm">những món bạn đã quét tem QR khi đăng nhập</p>
-            </div>
+    /* ---------- 5. Nhà triện: hộ chiếu làng nghề ---------- */
+    <Passport
+      key="trien"
+      stamps={traced}
+      empty={Math.max(0, (traced.length < 3 ? 3 : Math.ceil(traced.length / 3) * 3) - traced.length)}
+      left={
+        <>
+          <h2 className="text-[1.375rem] font-semibold leading-snug">
+            {tracedTotal ? `Hộ chiếu làng nghề: ${firstName} đã kiểm chứng ${tracedTotal} lô gốm` : `Hộ chiếu làng nghề của ${firstName} còn trắng trang`}
+          </h2>
+          <p className="chu-so mt-3 max-w-md">Mỗi lần lật đáy món gốm và quét tem QR khi đã đăng nhập, Ban quản lý làng đóng một con triện vào sổ này: lô nào, của xưởng nào, ra lò ngày nào. Bấm vào triện để xem hành trình của lô.</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/scan" className="inline-flex min-h-11 items-center gap-2 rounded-[6px] bg-doson px-5 font-semibold text-on hover:bg-doson-dam"><QrCode className="size-4" aria-hidden /> Quét tem mới</Link>
+            {tracedTotal > 0 && <Link href="/account/traces" className="inline-flex min-h-11 items-center rounded-[6px] px-5 font-semibold shadow-[inset_0_0_0_1px_rgb(28_26_23/0.3)]">Mở sổ truy xuất</Link>}
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Link href="/scan" className="btn-moc"><QrCode className="size-4" aria-hidden /> Quét tem mới</Link>
-            <Link href="/account/traces" className="btn-soi">Mở sổ</Link>
-          </div>
-        </div>
-        {traced.length === 0 ? (
-          <p className="max-w-xl">Lật đáy món gốm, quét tem QR khi đã đăng nhập: nhật ký ra đời của món đó sẽ được giữ lại ở đây.</p>
-        ) : (
-          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {traced.map((t) => <li key={t.code}><TracePatch t={t} compact /></li>)}
-          </ul>
-        )}
-      </Band>
+        </>
+      }
+    />,
 
-      {/* Nâu ba nước: các xưởng đã làm việc cùng, việc đánh giá */}
-      <Band hue="n3" weight={toReview.length ? "normal" : "light"} edges="bottom" label="Xưởng đã làm việc cùng">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="min-w-0">
-            <h2 className="flex flex-wrap items-end gap-x-4 text-[1.8rem]">
-              <span className="so text-[clamp(3rem,7vw,4.6rem)]">{worked.length}</span>
-              <span className="pb-1">Xưởng đã làm việc cùng</span>
-            </h2>
-            <div className="mt-1">
-              <p className="soft text-sm">{toReview.length ? `${toReview.length} xưởng đang chờ bạn đánh giá` : "đã đánh giá đủ"}</p>
-            </div>
-          </div>
-          <ul className="flex flex-wrap gap-x-6 gap-y-4">
-            {worked.slice(0, 4).map((w) => (
-              <li key={w.id}>
-                <Link href={`/artisans/${w.slug}`} className="group flex items-center gap-3">
-                  <WovenBadge name={w.workshopName} size={48} faded={w.rating === null} />
-                  <span className="leading-tight">
-                    <span className="block font-semibold underline decoration-white/25 underline-offset-4 group-hover:decoration-white">{w.workshopName}</span>
-                    <span className="soft block text-xs">{[w.visited && "đã ghé", w.ordered && "đã đặt", w.rating !== null ? `bạn chấm ${w.rating}/5` : "chưa đánh giá"].filter(Boolean).join(" · ")}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          {toReview.length > 0 && <Link href="/account/reviews" className="btn-moc self-start lg:self-center">Viết đánh giá</Link>}
-        </div>
-      </Band>
+    /* ---------- 6. Bến thư ---------- */
+    <div key="thu">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 className={tieuDe}>{unread ? `${hoaDau(soChu(unread))} lá thư từ làng chưa đọc` : "Thư từ làng"}</h2>
+        <Link href="/account/notifications" className={lienKet}>Mở bến thư <ArrowGo className="size-4" /></Link>
+      </div>
+      {letters.length ? (
+        <ul className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {letters.map((n, i) => <li key={n.id} className="gan-vien" style={{ animationDelay: `${i * 90}ms` }}><LetterCard n={n} /></li>)}
+        </ul>
+      ) : (
+        <p className="mt-2 text-tro">Chưa có thư nào. Lời mời chào giá, lịch hẹn được xác nhận và tin từ Ban quản lý sẽ cập bến ở đây.</p>
+      )}
+    </div>,
+  ];
 
-      {/* Nâu hai nước: thư */}
-      <Band hue="n2" weight="light" edges="none" label="Thư">
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[16rem_minmax(0,1fr)] lg:items-start">
-          <div className="min-w-0">
-            <h2 className="flex flex-wrap items-end gap-x-4 text-[1.8rem]">
-              <span className="so text-[clamp(3rem,7vw,4.6rem)]">{unread}</span>
-              <span className="pb-1">Thư mới</span>
-            </h2>
-            <div className="mt-1">
-              <Link href="/account/notifications" className="band-link text-sm">Mở hộp thư <ArrowRight className="size-4" aria-hidden /></Link>
-            </div>
+  return (
+    <>
+      <VillageScene
+        heading={<h1 className="chu-troi max-w-[18ch] font-display text-[clamp(2rem,1.3rem+2.9vw,3.625rem)] leading-[1.1] text-[var(--hero-ink)] dau-hieu">Chào {firstName}, làng{"\u00a0"}gốm đang đợi{"\u00a0"}bạn</h1>}
+        lead={<p className="chu-troi font-serif giong-ke">{lead}</p>}
+        actions={
+          <>
+            <a href="#duong-lang" className={nutChinh}>Đi dọc đường làng</a>
+            {compareQuote ? (
+              <Link href={`/account/quotes/${compareQuote.code}`} className={nutPhu}>So {soChu(compareQuote.bids)} chào giá</Link>
+            ) : (
+              <Link href="/account/quotes/new" className={nutPhu}><FilePlus2 className="size-4" aria-hidden /> Tạo yêu cầu báo giá</Link>
+            )}
+          </>
+        }
+        aside={
+          <Link href="/map" className="flex items-center gap-3 rounded-[10px] border border-vua bg-su/90 py-3 pl-3 pr-4 text-muc shadow-soft backdrop-blur-sm transition hover:shadow-lift">
+            <span className="tile tile-ngoc grid size-11 place-items-center text-giay">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M3 21h18M5 21V11l7-6 7 6v10" /><path d="M10 21v-5h4v5" /></svg>
+            </span>
+            <span className="flex flex-col leading-snug">
+              <strong className="text-[15px]">{openNow.length ? `${openNow.length} xưởng đang mở cửa đón khách` : "Các xưởng đã đóng cửa nghỉ"}</strong>
+              <span className="text-[13px] text-tro">{workshops.length} xưởng trong làng · xem bản đồ</span>
+            </span>
+          </Link>
+        }
+      />
+
+      <section id="duong-lang" className="grout scroll-mt-24 py-12" aria-labelledby="duong-lang-tieu-de">
+        <div className="mx-auto max-w-7xl px-4 md:px-6">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-x-12 gap-y-3">
+            <h2 id="duong-lang-tieu-de" className="font-display text-[clamp(1.75rem,1.3rem+1.8vw,2.5rem)] leading-[1.1] dau-hieu">Đường làng hôm nay</h2>
+            <p className="max-w-xl font-serif text-[1.125rem] leading-[1.55] text-tro giong-ke">Mỗi điểm dừng là một việc của bạn với làng. Chọn một điểm, người lữ khách đội nón lá sẽ theo con đường gạch đi tới đó.</p>
           </div>
-          {letters.length === 0 ? (
-            <p className="soft">Chưa có thư nào.</p>
-          ) : (
-            <ul className="divide-y divide-white/10">
-              {letters.map((n) => (
-                <li key={n.id}>
-                  <Link href={n.link ?? "/account/notifications"} className="group flex items-start gap-4 py-3">
-                    <span className={cn("nhan mt-0.5 w-11 shrink-0 px-1 py-0.5 text-center", n.readAt ? "soft" : "bg-nghe text-[#2a1d0c]")}>{n.readAt ? "Đã mở" : "Mới"}</span>
-                    <span className={cn("min-w-0 flex-1 leading-snug group-hover:underline", !n.readAt && "font-semibold")}>{n.title}</span>
-                    <span className="soft shrink-0 text-xs">{timeAgo(n.createdAt)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
+          <VillageRoad stations={stations} panels={panels} />
         </div>
-      </Band>
-      <Fringe />
-    </div>
+      </section>
+    </>
   );
 }

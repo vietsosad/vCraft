@@ -1,0 +1,173 @@
+/*
+ * Ba cổng đăng nhập (AuthShell login) – thiết kế "Ba cổng vào làng" duyệt 29/11/2026.
+ * Mỗi cổng một cảnh sống trong bức ghép: bến sông (khách hàng), xưởng với lò bậc thang (nghệ nhân),
+ * hiên đình nhìn ra làng (Ban quản lý). Màu cảnh là biến trên .canh-*, đổi theo html[data-theme].
+ * Biển cổng và lớp cảnh vào trong khoảng 240ms; tiêu đề, biểu mẫu và nút sẵn sàng từ khung hình đầu.
+ * Giảm chuyển động: mọi chuyển động dừng, cảnh đứng yên.
+ */
+
+/* ================= Vào cổng ================= */
+@keyframes cong-men { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes cong-anh { from { opacity: .4; transform: scale(1.035); } to { opacity: 1; transform: none; } }
+.cong .cong-men { animation: cong-men .24s cubic-bezier(.2, 0, 0, 1) both; }
+.cong .cong-anh .canh { animation: cong-anh .28s cubic-bezier(.2, 0, 0, 1) both; }
+
+/* ================= Chữ của cổng ================= */
+/*
+ * Mỗi họ chữ một vai, mỗi thông tin một chỗ:
+ * - Biển cổng: hoành phi gốm (Bát Tràng vẫn làm hoành phi bằng gốm) – men của cổng, khung chỉ kép có bịt góc,
+ *   chữ Phudu 800 chữ hoa thếp chỉ vàng. Tên cổng chỉ nằm ở đây (và ở mục đang chọn của bộ chọn cổng).
+ * - Lời chào (h1): Alegreya 800 viết bằng mực men của cổng – lam, đất nung, ngọc – như chữ men lam trên đồ gốm.
+ * - Câu dẫn: giọng kể Alegreya 18 → 20px màu tro, cân hai dòng (cùng vai với câu dẫn của Đường làng).
+ * - Biểu mẫu, liên kết, chọn cổng: Be Vietnam Pro của phạm vi thao tác.
+ */
+.cong { --chi: #c9a24e; --chi-nhat: #f3dc9f; }
+
+.ui-operate .cong h1.cong-chao {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: clamp(2.25rem, 1.6rem + 2.2vw, 3.125rem);
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
+}
+.ui-operate .cong .cong-dan {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--color-tro);
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
+}
+@media (min-width: 768px) {
+  .ui-operate .cong .cong-dan { font-size: 1.25rem; }
+}
+
+/* Biển cổng */
+.cong .bien-cong { display: flex; align-items: center; justify-content: center; color: var(--chi-nhat); }
+.cong .bien-cong::before,
+.cong .bien-cong::after { content: ""; position: absolute; pointer-events: none; border-style: solid; }
+.ui-operate .cong .bien-cong-chu {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.22);
+}
+
+/* Biển lớn: viên men 3 cột trong bức ghép; chữ co theo bề rộng biển (đơn vị cqi) nên không tràn ở 1024px.
+   Khung ngoài có bốn miếng bịt góc chỉ vàng như góc đồng của biển sơn then. */
+.cong .bien-cong-lon { container-type: inline-size; padding: 18px 22px; }
+.cong .bien-cong-lon::before {
+  --bit: linear-gradient(rgb(243 220 159 / 0.9) 0 0);
+  inset: 8px;
+  border-width: 1.5px;
+  border-color: rgb(243 220 159 / 0.55);
+  border-radius: 3px;
+  background:
+    var(--bit) top left / 16px 3px no-repeat, var(--bit) top left / 3px 16px no-repeat,
+    var(--bit) top right / 16px 3px no-repeat, var(--bit) top right / 3px 16px no-repeat,
+    var(--bit) bottom left / 16px 3px no-repeat, var(--bit) bottom left / 3px 16px no-repeat,
+    var(--bit) bottom right / 16px 3px no-repeat, var(--bit) bottom right / 3px 16px no-repeat;
+}
+.cong .bien-cong-lon::after { inset: 13px; border-width: 1px; border-color: rgb(243 220 159 / 0.26); border-radius: 2px; }
+.ui-operate .cong .bien-cong-lon .bien-cong-chu {
+  font-size: clamp(1.25rem, 7cqi, 1.75rem);
+  letter-spacing: 0.1em;
+  margin-inline-end: -0.1em; /* bù khoảng giãn sau chữ cuối để chữ đứng giữa biển */
+}
+
+/* Biển nhỏ treo trên dải cảnh ở điện thoại */
+.cong .bien-cong-nho {
+  padding: 8px 15px 7px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 6px 14px -8px rgb(28 26 23 / 0.6);
+}
+.cong .bien-cong-nho::before { inset: 3px; border-width: 1px; border-color: rgb(243 220 159 / 0.5); border-radius: 3px; }
+.cong .bien-cong-nho::after { content: none; }
+.ui-operate .cong .bien-cong-nho .bien-cong-chu { font-size: 0.9375rem; letter-spacing: 0.12em; margin-inline-end: -0.12em; }
+
+/* ================= Cảnh: khung ================= */
+.canh { position: absolute; inset: 0; overflow: hidden; }
+.canh > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+/* Bến sông (khách hàng): bình minh / đêm hội đèn */
+.canh-khach {
+  --t1: #f6ead4; --t2: #f7f2e8; --t3: #dbe6f5; --mt: #d9a548; --vanh: #f0cf86; --quang: #f3dc9f;
+  --doi1: #c3d3c8; --doi2: #9cb8a8; --mai: #7a4632; --mai2: #5a3323; --tuong: #ecdfc6; --cua: #5a3323;
+  --s1: #cddbf0; --s2: #9db5de; --van: #1f4e9a; --khoi: #f4ede0; --lua: #ee8a43; --tre: #3b6f5e; --ben: #d8c29a; --ben2: #b89a6a;
+  --den: 0; --sao: 0;
+  background: var(--t2);
+}
+:root[data-theme="dark"] .canh-khach {
+  --t1: #050817; --t2: #0f1b38; --t3: #1d3463; --mt: #efe6cc; --vanh: #d8cdb0; --quang: #3b4f86;
+  --doi1: #18263d; --doi2: #1b322f; --mai: #2e2019; --mai2: #1c140f; --tuong: #3a2e25; --cua: #ffc96b;
+  --s1: #13244a; --s2: #0b1632; --van: #94b4ee; --khoi: #4a5266; --lua: #ffb56b; --tre: #24493d; --ben: #3a2e25; --ben2: #2a2019;
+  --den: 1; --sao: 1;
+}
+/* Xưởng (nghệ nhân): sớm mai / ca đêm canh lò */
+.canh-nghenhan {
+  --w1: #f3e6d0; --w2: #e3cba6; --gach: #d2b68c; --lo: #8f3f1d; --lo2: #6e2f15; --lovien: #b2582c; --mieng: #2a140b;
+  --l1: #ffd28a; --l2: #ee8a43; --l3: #a34a23; --khoi: #e9dccb; --go: #7a4a2a; --go2: #5a3520; --moc: #d8c4a5; --mocb: #b9a07c;
+  --nen: #c9ad84; --nen2: #b8996c; --sang: #fff4dc; --banx: #5a3323; --banx2: #7a4632;
+  background: var(--w2);
+}
+:root[data-theme="dark"] .canh-nghenhan {
+  --w1: #1c130f; --w2: #2a1b14; --gach: #3a271d; --lo: #5a2611; --lo2: #401a0b; --lovien: #7a3519; --mieng: #120804;
+  --khoi: #3a3a40; --go: #3a2416; --go2: #2a190f; --moc: #8f7a5d; --mocb: #6b5940; --nen: #2a1d15; --nen2: #1f150f; --sang: #2b2440;
+  --banx: #2a190f; --banx2: #3a2416;
+}
+/* Hiên đình (Ban quản lý): chiều / đêm */
+.canh-bql {
+  --t1: #e6eee6; --t2: #f6f1e6; --mai: #3a4a44; --mai2: #2a3631; --dao: #2f5c4d; --cot: #7a4632; --cot2: #5a3323;
+  --dat: #ece3cf; --dat2: #e0d3b6; --duong: #cdb98f; --s1: #b9cbe6; --van: #1f4e9a; --nha: #8f5a3a; --tuong: #f3ead6;
+  --mo: #3b6f5e; --mosang: #8fc7b1; --trong: #a34a23; --trongmat: #e7d4ae; --doi: #c8d6c9; --chi: #c9a24e; --then: #241a15;
+  --den: 0; --sao: 0;
+  background: var(--t2);
+}
+:root[data-theme="dark"] .canh-bql {
+  --t1: #070d1a; --t2: #13221d; --mai: #1a2420; --mai2: #111815; --dao: #3d7a66; --cot: #3a2418; --cot2: #2a190f;
+  --dat: #1a1f1c; --dat2: #151916; --duong: #33392f; --s1: #1d3463; --van: #94b4ee; --nha: #4a3020; --tuong: #2e2a22;
+  --mo: #8fc7b1; --mosang: #c8f0de; --trong: #7a3519; --trongmat: #a8926c; --doi: #18263d; --chi: #d6b263; --then: #17100c;
+  --den: 1; --sao: 1;
+}
+.canh .lop-sao { opacity: var(--sao); transition: opacity .4s; }
+.canh .lop-den { opacity: var(--den); transition: opacity .4s; }
+
+/* ================= Cảnh: chuyển động ================= */
+@keyframes c-khoi { 0% { transform: translate(0, 0) scale(.5); opacity: 0; } 12% { opacity: .85; } 100% { transform: translate(22px, -120px) scale(2.3); opacity: 0; } }
+@keyframes c-troi { to { transform: translateX(-60px); } }
+@keyframes c-bap-benh { 0%, 100% { transform: translateY(0) rotate(-1.4deg); } 50% { transform: translateY(-5px) rotate(1.2deg); } }
+@keyframes c-quay { to { transform: rotate(360deg); } }
+@keyframes c-bay { from { transform: translate(-140px, 30px); } to { transform: translate(760px, -40px); } }
+@keyframes c-du-dua { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.8deg); } }
+@keyframes c-lua { 0%, 100% { opacity: .78; } 40% { opacity: 1; } 70% { opacity: .62; } }
+@keyframes c-nhap-nhay { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+@keyframes c-tan { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 100% { transform: translate(var(--dx, 14px), -150px); opacity: 0; } }
+@keyframes c-den-lac { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes c-nhip { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes c-chay { to { stroke-dashoffset: -40; } }
+@keyframes c-vuot { to { transform: translateX(-24px); } }
+@keyframes c-thuyen-xa { from { transform: translateX(-120px); } to { transform: translateX(760px); } }
+
+.canh .c-khoi { transform-box: fill-box; transform-origin: center; animation: c-khoi 7s ease-out infinite; }
+.canh .c-song { animation: c-troi 9s linear infinite; }
+.canh .c-song-2 { animation: c-troi 15s linear infinite reverse; }
+.canh .c-thuyen { transform-box: fill-box; transform-origin: 50% 90%; animation: c-bap-benh 4.2s ease-in-out infinite; }
+.canh .c-thuyen-xa { animation: c-thuyen-xa 80s linear infinite; }
+.canh .c-trong { transform-box: fill-box; transform-origin: center; animation: c-quay 90s linear infinite; }
+.canh .c-chim { animation: c-bay 40s linear infinite; }
+.canh .c-tre { transform-box: fill-box; transform-origin: 50% 100%; animation: c-du-dua 6.5s ease-in-out infinite; }
+.canh .c-lua { animation: c-lua 1.6s ease-in-out infinite; }
+.canh .c-sao { animation: c-nhap-nhay 3.4s ease-in-out infinite; }
+.canh .c-tan { transform-box: fill-box; animation: c-tan 4.5s ease-out infinite; }
+.canh .c-den { transform-box: fill-box; transform-origin: 50% 0; animation: c-den-lac 3s ease-in-out infinite; }
+.canh .c-nhip { transform-box: fill-box; transform-origin: center; animation: c-nhip 2.2s ease-out infinite; }
+.canh .c-chay { animation: c-chay 1.6s linear infinite; }
+.canh .c-quay-nhanh { animation: c-quay 1.8s linear infinite; }
+.canh .c-vuot { animation: c-vuot 1.8s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cong .cong-men, .cong .cong-anh .canh, .canh * { animation: none !important; }
+}

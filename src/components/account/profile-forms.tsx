@@ -41,7 +41,7 @@ export function ProfileForm({ initial, showOrganization }: { initial: { name: st
 
   return (
     <Card className="p-6">
-      <h2 className="font-serif text-2xl font-bold normal-case">Thông tin cá nhân</h2>
+      <h2>Thông tin cá nhân</h2>
       <form onSubmit={onSubmit} noValidate className="mt-5 grid gap-4 sm:grid-cols-2">
         <Field label="Họ và tên" htmlFor="pf-name" error={errors.name} required>
           <Input id="pf-name" autoComplete="name" value={form.name} invalid={!!errors.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
@@ -97,7 +97,7 @@ export function PasswordForm() {
 
   return (
     <Card className="p-6">
-      <h2 className="font-serif text-2xl font-bold normal-case">Đổi mật khẩu</h2>
+      <h2>Đổi mật khẩu</h2>
       <p className="mt-1 text-sm text-tro">Sau khi đổi, mọi thiết bị khác sẽ bị đăng xuất.</p>
       <form onSubmit={onSubmit} noValidate className="mt-5 space-y-4">
         <Field label="Mật khẩu hiện tại" htmlFor="pw-current" error={errors.currentPassword} required>
@@ -127,17 +127,28 @@ function deviceName(ua: string | null) {
   return `${br} trên ${os}`;
 }
 
+/** Số thiết bị hiện sẵn; phần còn lại mở bằng nút "Xem cả …" để thẻ không dài vô tận. */
+const SESSIONS_SHOWN = 5;
+
 export function SessionsCard() {
   const [rows, setRows] = useState<SessionRow[] | null>(null);
+  const [all, setAll] = useState(false);
   useEffect(() => {
-    api<SessionRow[]>("/api/account/sessions").then(setRows).catch(() => setRows([]));
+    api<SessionRow[]>("/api/account/sessions")
+      .then((r) => setRows([...r].sort((a, b) => Number(b.current) - Number(a.current))))
+      .catch(() => setRows([]));
   }, []);
+  const shown = rows && !all ? rows.slice(0, SESSIONS_SHOWN) : rows;
+  const hidden = rows ? rows.length - (shown?.length ?? 0) : 0;
   return (
     <Card className="p-6">
-      <h2 className="flex items-center gap-2 font-serif text-2xl font-bold normal-case"><ShieldCheck className="size-5 text-ngoc" /> Thiết bị đang đăng nhập</h2>
-      <ul className="mt-4 divide-y divide-vua">
+      <h2 className="flex items-center gap-2">
+        <ShieldCheck className="size-5 text-ngoc" /> Thiết bị đang đăng nhập
+        {rows && rows.length > 0 && <span className="text-sm font-normal text-tro">{rows.length}</span>}
+      </h2>
+      <ul id="session-list" className="mt-4 divide-y divide-vua">
         {rows === null && <li className="py-3 text-sm text-tro">Đang tải…</li>}
-        {rows?.map((s) => {
+        {shown?.map((s) => {
           const mobile = /Android|iPhone|iPad/.test(s.userAgent ?? "");
           const Icon = mobile ? Smartphone : Laptop;
           return (
@@ -152,6 +163,17 @@ export function SessionsCard() {
           );
         })}
       </ul>
+      {rows && rows.length > SESSIONS_SHOWN && (
+        <button
+          type="button"
+          onClick={() => setAll((v) => !v)}
+          aria-expanded={all}
+          aria-controls="session-list"
+          className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-lam underline-offset-4 hover:underline"
+        >
+          {all ? "Thu gọn danh sách" : `Xem cả ${rows.length} thiết bị (thêm ${hidden})`}
+        </button>
+      )}
     </Card>
   );
 }

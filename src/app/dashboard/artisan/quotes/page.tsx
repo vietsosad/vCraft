@@ -108,7 +108,7 @@ export default async function ArtisanQuotesPage({ searchParams }: { searchParams
                   className="tile glaze block bg-su p-5 transition-colors hover:border-datnung/50"
                 >
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="code text-lam">{q.requestCode}</span>
+                    <span className="code text-[13px] text-lam">{q.requestCode}</span>
                     <QuoteStatusBadge status={q.status} />
                     {bid ? (
                       <Badge tone={BID_LABEL[bid.status][1]}>{BID_LABEL[bid.status][0]}</Badge>
@@ -117,7 +117,6 @@ export default async function ArtisanQuotesPage({ searchParams }: { searchParams
                     )}
                     {i.invitedBy === "ADMIN" && <Badge tone="cobalt">BQL mời</Badge>}
                   </div>
-
                   <p className="mt-2 font-serif text-xl font-semibold">{q.title}</p>
 
                   {bid?.status === "ACCEPTED" && allocated ? (

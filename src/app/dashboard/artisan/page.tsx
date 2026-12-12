@@ -70,7 +70,7 @@ export default async function ArtisanDashboard() {
       {urgent.map((n) => (
         <Link key={n.id} href={`/news/${n.slug}`} className="tile glaze tile-dat flex items-center gap-3 px-4 py-3 text-sm text-giay">
           <Megaphone className="size-4 shrink-0" aria-hidden />
-          <span className="rounded-[3px] bg-giay/15 px-1.5 py-0.5 text-[11px] font-semibold">Khẩn · {NEWS_CATEGORIES[n.category]}</span>
+          <span className="rounded-[3px] bg-giay/15 px-1.5 py-0.5 text-xs font-semibold">Khẩn · {NEWS_CATEGORIES[n.category]}</span>
           <span className="truncate">{n.title}</span>
           <ArrowRight className="ml-auto size-4 shrink-0" aria-hidden />
         </Link>
@@ -165,10 +165,10 @@ export default async function ArtisanDashboard() {
       {bookings.length > 0 && (
         <section>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="title-md">Khách sắp ghé xưởng</h2>
+            <h2>Khách sắp ghé xưởng</h2>
             <Link href="/dashboard/artisan/bookings" className="text-sm font-semibold text-datnung">Tất cả lịch →</Link>
           </div>
-          <ul className="mosaic grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {bookings.map((b) => (
               <li key={b.id} className="tile bg-su p-4">
                 <p className="flex items-center gap-2 text-sm text-tro">
@@ -255,8 +255,8 @@ export default async function ArtisanDashboard() {
                         <Badge tone={b.status === "COMPLETED" ? "celadon" : "gold"}>
                           {b.status === "COMPLETED" ? "Đã khóa" : "Đang làm"}
                         </Badge>
-                        <p className="mt-1 flex items-center justify-end gap-1 font-mono text-xs text-tro">
-                          <ScanLine className="size-3" />
+                        <p className="mt-1 flex items-center justify-end gap-1 text-xs tabular text-tro">
+                          <ScanLine className="size-3.5" aria-label="Lượt quét" />
                           {b.scanCount}
                         </p>
                       </div>
