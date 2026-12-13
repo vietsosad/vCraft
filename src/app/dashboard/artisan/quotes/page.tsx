@@ -43,6 +43,7 @@ export default async function ArtisanQuotesPage({ searchParams }: { searchParams
   };
 
   const items = activeTab === "all" ? classified : classified.filter((x) => x.bucket === activeTab);
+  const now = new Date();
 
   const tabs = [
     { key: "all", label: `Tất cả (${counts.all})`, href: "/dashboard/artisan/quotes" },
@@ -101,6 +102,8 @@ export default async function ArtisanQuotesPage({ searchParams }: { searchParams
           {items.map(({ inv: i, bid, bucket }) => {
             const q = i.quoteRequest;
             const allocated = bid?.allocatedQuantity ?? bid?.committedQuantity;
+            const openForBid = ["SENT_TO_ARTISANS", "ARTISANS_BIDDING"].includes(q.status);
+            const hoursLeft = q.biddingClosesAt ? (q.biddingClosesAt.getTime() - now.getTime()) / 3600000 : null;
             return (
               <li key={i.id}>
                 <Link
@@ -113,7 +116,14 @@ export default async function ArtisanQuotesPage({ searchParams }: { searchParams
                     {bid ? (
                       <Badge tone={BID_LABEL[bid.status][1]}>{BID_LABEL[bid.status][0]}</Badge>
                     ) : (
-                      ["SENT_TO_ARTISANS", "ARTISANS_BIDDING"].includes(q.status) && <Badge tone="terracotta">Chưa chào giá</Badge>
+                      openForBid && <Badge tone="terracotta">Chưa chào giá</Badge>
+                    )}
+                    {openForBid && !bid && hoursLeft !== null && hoursLeft <= 0 && <Badge tone="terracotta">Đã quá hạn chào giá</Badge>}
+                    {openForBid && !bid && hoursLeft !== null && hoursLeft > 0 && hoursLeft <= 48 && (
+                      <Badge tone="gold">Sắp hết hạn ({Math.max(1, Math.ceil(hoursLeft))} giờ nữa)</Badge>
+                    )}
+                    {bid?.status === "ACCEPTED" && q.status === "BUYER_ACCEPTED" && (
+                      <Badge tone="terracotta">Cần ghi mốc sản xuất đầu tiên</Badge>
                     )}
                     {i.invitedBy === "ADMIN" && <Badge tone="cobalt">BQL mời</Badge>}
                   </div>
@@ -138,7 +148,9 @@ export default async function ArtisanQuotesPage({ searchParams }: { searchParams
                       {bucket === "pending"
                         ? "Chào giá ngay →"
                         : bucket === "active"
-                          ? "Cập nhật sản xuất & giao hàng →"
+                          ? q.status === "BUYER_ACCEPTED"
+                            ? "Mở nhật ký lô để bắt đầu sản xuất →"
+                            : "Cập nhật sản xuất & giao hàng →"
                           : "Xem chi tiết →"}
                     </span>
                   </div>
