@@ -111,7 +111,7 @@ export function BidForm({ quote, bid, onSaved }: { quote: QuoteView; bid?: Quote
           <Badge tone={bid.status === "ACCEPTED" ? "celadon" : bid.status === "PENDING" ? "gold" : "ash"}>{STATUS_LABEL[bid.status]}</Badge>
           <span className="font-mono text-xs text-tro">bid v{bid.version}</span>
         </div>
-        <dl className="mt-4 grid grid-cols-3 gap-3 text-sm">
+        <dl className="mt-4 grid grid-cols-1 gap-3 text-sm sm:grid-cols-3">
           <div><dt className="text-tro">Đơn giá</dt><dd className="font-mono">{formatVnd(bid.offeredPricePerUnit)}</dd></div>
           <div><dt className="text-tro">{bid.status === "ACCEPTED" ? "Được phân bổ" : "Nhận làm"}</dt><dd className="font-mono">{formatNumber(bid.allocatedQuantity ?? bid.committedQuantity)}</dd></div>
           <div><dt className="text-tro">Số ngày</dt><dd className="font-mono">{bid.estimatedDays}</dd></div>

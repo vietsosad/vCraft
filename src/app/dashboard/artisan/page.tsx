@@ -81,7 +81,7 @@ export default async function ArtisanDashboard() {
         <Card className="p-5">
           <OpenToggle initial={profile.isOpenForVisit} label={open.label} />
         </Card>
-        <Card className="grid grid-cols-2 items-center gap-3 p-5">
+        <Card className="grid grid-cols-1 items-center gap-3 p-5 sm:grid-cols-2">
           <ButtonLink href="/dashboard/artisan/products/new" variant="earth" size="md" className="kiln-touch justify-center">
             <Plus className="size-4" aria-hidden /> Thêm sản phẩm
           </ButtonLink>
