@@ -22,11 +22,11 @@ export type ProductFormValue = {
 };
 
 /** Biểu mẫu thêm / sửa sản phẩm: định dạng tiền, slug xem trước, gắn lô truy xuất, nhiều ảnh. */
-export function ProductForm({ id, initial, batches, verified }: { id?: string; initial?: ProductFormValue; batches: { id: string; batchCode: string; batchTitle: string }[]; verified: boolean }) {
+export function ProductForm({ id, initial, batches, verified, defaultBatchId }: { id?: string; initial?: ProductFormValue; batches: { id: string; batchCode: string; batchTitle: string }[]; verified: boolean; defaultBatchId?: string | null }) {
   const router = useRouter();
   const toast = useToast();
   const [form, setForm] = useState<ProductFormValue>(
-    initial ?? { name: "", category: "", glazeType: "", priceVnd: "", dimensions: "", firingTempC: 1300, glazeThickness: "0.3mm", story: "", images: [], isUniquePiece: false, stock: 10, isPublished: verified, currentBatchId: null },
+    initial ?? { name: "", category: "", glazeType: "", priceVnd: "", dimensions: "", firingTempC: 1300, glazeThickness: "0.3mm", story: "", images: [], isUniquePiece: false, stock: 10, isPublished: verified, currentBatchId: defaultBatchId ?? null },
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);

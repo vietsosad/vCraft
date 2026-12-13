@@ -20,8 +20,11 @@ import { VImage } from "@/components/ui/vimage";
 import { useToast } from "@/components/ui/toast";
 
 type BatchView = {
+  id: string;
   batchCode: string; batchTitle: string; status: "IN_PROGRESS" | "COMPLETED"; lockedAt: string | null; quantityProduced: number;
-  scanCount: number; qrCodeDataUrl: string; workshopName: string; quote: { requestCode: string; organizationName: string } | null; stages: ProductionStage[];
+  scanCount: number; qrCodeDataUrl: string; workshopName: string; quote: { requestCode: string; organizationName: string } | null;
+  products: { id: string; name: string; isPublished: boolean }[];
+  stages: ProductionStage[];
 };
 
 /** Giờ địa phương dạng yyyy-MM-ddTHH:mm cho ô datetime-local. */
@@ -72,7 +75,10 @@ export function BatchManager({ batch }: { batch: BatchView }) {
       setForm({ key: "", title: "", description: "", occurredAt: localNow(), temperatureC: "", images: [] });
       router.refresh();
     } catch (err) {
-      if (err instanceof ApiError) toast({ kind: "error", title: err.message });
+      if (err instanceof ApiError) {
+        toast({ kind: "error", title: err.status === 409 ? "Xung đột dữ liệu (409)" : "Không lưu được", description: err.message });
+        if (err.status === 409) router.refresh();
+      }
     } finally {
       setSaving(false);
     }
@@ -84,7 +90,12 @@ export function BatchManager({ batch }: { batch: BatchView }) {
       toast({ kind: "success", title: "Đã xóa mốc" });
       router.refresh();
     } catch (err) {
-      toast({ kind: "error", title: err instanceof ApiError ? `${err.status} · ${err.message}` : "Có lỗi" });
+      if (err instanceof ApiError) {
+        toast({ kind: "error", title: err.status === 409 ? "Nhật ký đã khóa (409)" : "Không xóa được", description: err.message });
+        if (err.status === 409) router.refresh();
+      } else {
+        toast({ kind: "error", title: "Có lỗi" });
+      }
     }
   }
 
@@ -182,7 +193,10 @@ export function BatchManager({ batch }: { batch: BatchView }) {
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
                         <p className="text-[13px] tabular text-tro">{formatDate(s.occurredAt, true)}{s.temperatureC ? ` · ${formatNumber(s.temperatureC)}°C` : ""}</p>
-                        <p className="text-lg font-semibold">{s.title}</p>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className="text-lg font-semibold">{s.title}</p>
+                          {s.isAddendum && <Badge tone="gold">Ghi chú bổ sung</Badge>}
+                        </div>
                       </div>
                       {!locked && (
                         <button onClick={() => removeStage(s.id)} className="text-tro hover:text-datnung" aria-label={`Xóa mốc ${s.title}`}><Trash2 className="size-4" /></button>
@@ -258,6 +272,28 @@ export function BatchManager({ batch }: { batch: BatchView }) {
             <Button className="mt-3 w-full" variant="celadon" disabled={missing.length > 0} onClick={() => setConfirmComplete(true)}><Lock className="size-4" /> Hoàn tất & khóa nhật ký</Button>
           </Card>
         )}
+        <Card className="p-5">
+          <div className="flex items-center justify-between gap-2">
+            <p className="font-medium">Sản phẩm dùng chung QR</p>
+            <Badge tone="ash">{batch.products.length}</Badge>
+          </div>
+          <p className="mt-1 text-xs text-tro">Các sản phẩm gắn vào lô đều dùng chung mã QR <span className="font-mono">{batch.batchCode}</span>.</p>
+          {batch.products.length > 0 && (
+            <ul className="mt-3 space-y-2 border-t border-vua pt-3 text-sm">
+              {batch.products.map((p) => (
+                <li key={p.id}>
+                  <Link href={`/dashboard/artisan/products/${p.id}`} className="flex items-center justify-between gap-2 hover:text-datnung">
+                    <span className="truncate font-medium">{p.name}</span>
+                    <Badge tone={p.isPublished ? "celadon" : "ash"}>{p.isPublished ? "Công khai" : "Nháp"}</Badge>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+          <ButtonLink href={`/dashboard/artisan/products/new?batch=${batch.id}`} variant="outline" size="sm" className="mt-3 w-full">
+            <Plus className="size-4" /> Thêm sản phẩm gắn lô này
+          </ButtonLink>
+        </Card>
       </aside>
 
       <ConfirmDialog open={confirmComplete} onClose={() => setConfirmComplete(false)} onConfirm={complete} loading={completing} title="Khóa nhật ký lô?" confirmLabel="Hoàn tất & khóa">
