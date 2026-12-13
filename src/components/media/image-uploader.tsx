@@ -141,9 +141,9 @@ export function ImageUploader({
                 </p>
               )}
               <div className="absolute right-1 top-1 flex gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100">
-                <button type="button" aria-label="Dời sang trái" onClick={() => move(i, -1)} className="grid size-6 place-items-center rounded bg-nga/90"><ArrowLeft className="size-3.5" /></button>
-                <button type="button" aria-label="Dời sang phải" onClick={() => move(i, 1)} className="grid size-6 place-items-center rounded bg-nga/90"><ArrowRight className="size-3.5" /></button>
-                <button type="button" aria-label="Xóa ảnh" onClick={() => onChange(value.filter((_, j) => j !== i))} className="grid size-6 place-items-center rounded bg-nga/90 text-datnung"><X className="size-3.5" /></button>
+                <button type="button" disabled={i === 0} title="Dời sang trái" aria-label="Dời sang trái" onClick={() => move(i, -1)} className="grid size-6 place-items-center rounded bg-nga/90 disabled:opacity-40"><ArrowLeft className="size-3.5" /></button>
+                <button type="button" disabled={i === value.length - 1} title="Dời sang phải" aria-label="Dời sang phải" onClick={() => move(i, 1)} className="grid size-6 place-items-center rounded bg-nga/90 disabled:opacity-40"><ArrowRight className="size-3.5" /></button>
+                <button type="button" title="Xóa ảnh" aria-label="Xóa ảnh" onClick={() => onChange(value.filter((_, j) => j !== i))} className="grid size-6 place-items-center rounded bg-nga/90 text-datnung"><X className="size-3.5" /></button>
               </div>
             </li>
           ))}
@@ -168,6 +168,13 @@ export function ImageUploader({
             </li>
           ))}
         </ul>
+      )}
+      {value.some((x) => x.stats) && (
+        <p className="mt-2 text-xs text-ngoc">
+          Đã tối ưu WebP:{" "}
+          {kb(value.reduce((s, x) => s + (x.stats?.originalBytes ?? 0), 0))} →{" "}
+          {kb(value.reduce((s, x) => s + (x.stats?.bytes ?? 0), 0))}
+        </p>
       )}
     </div>
   );

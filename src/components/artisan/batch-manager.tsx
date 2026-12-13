@@ -4,12 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { Download, ExternalLink, Lock, Printer, Trash2, Plus, Flame } from "lucide-react";
+import { Download, ExternalLink, Lock, Printer, Trash2, Plus, Flame, Check } from "lucide-react";
 import { api, ApiError, zodFieldErrors } from "@/lib/api-client";
 import { stageInputSchema } from "@/lib/validators/batch";
 import { STAGE_TEMPLATES, REQUIRED_STAGE_KEYS } from "@/lib/constants";
 import { formatDate, formatNumber } from "@/lib/format";
 import type { MediaImage, ProductionStage } from "@/lib/types";
+import { cn } from "@/lib/cn";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Badge, Card } from "@/components/ui/primitives";
 import { Field, Input, Select, Textarea } from "@/components/ui/form";
@@ -19,8 +20,11 @@ import { VImage } from "@/components/ui/vimage";
 import { useToast } from "@/components/ui/toast";
 
 type BatchView = {
+  id: string;
   batchCode: string; batchTitle: string; status: "IN_PROGRESS" | "COMPLETED"; lockedAt: string | null; quantityProduced: number;
-  scanCount: number; qrCodeDataUrl: string; workshopName: string; quote: { requestCode: string; organizationName: string } | null; stages: ProductionStage[];
+  scanCount: number; qrCodeDataUrl: string; workshopName: string; quote: { requestCode: string; organizationName: string } | null;
+  products: { id: string; name: string; isPublished: boolean }[];
+  stages: ProductionStage[];
 };
 
 /** Giờ địa phương dạng yyyy-MM-ddTHH:mm cho ô datetime-local. */
@@ -71,7 +75,10 @@ export function BatchManager({ batch }: { batch: BatchView }) {
       setForm({ key: "", title: "", description: "", occurredAt: localNow(), temperatureC: "", images: [] });
       router.refresh();
     } catch (err) {
-      if (err instanceof ApiError) toast({ kind: "error", title: err.message });
+      if (err instanceof ApiError) {
+        toast({ kind: "error", title: err.status === 409 ? "Xung đột dữ liệu (409)" : "Không lưu được", description: err.message });
+        if (err.status === 409) router.refresh();
+      }
     } finally {
       setSaving(false);
     }
@@ -83,7 +90,12 @@ export function BatchManager({ batch }: { batch: BatchView }) {
       toast({ kind: "success", title: "Đã xóa mốc" });
       router.refresh();
     } catch (err) {
-      toast({ kind: "error", title: err instanceof ApiError ? `${err.status} · ${err.message}` : "Có lỗi" });
+      if (err instanceof ApiError) {
+        toast({ kind: "error", title: err.status === 409 ? "Nhật ký đã khóa (409)" : "Không xóa được", description: err.message });
+        if (err.status === 409) router.refresh();
+      } else {
+        toast({ kind: "error", title: "Có lỗi" });
+      }
     }
   }
 
@@ -110,11 +122,63 @@ export function BatchManager({ batch }: { batch: BatchView }) {
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-sm text-datnung">{batch.batchCode}</span>
             <Badge tone={locked ? "celadon" : "gold"}>{locked ? <><Lock className="size-3" /> Đã khóa {batch.lockedAt ? formatDate(batch.lockedAt) : ""}</> : "Đang sản xuất"}</Badge>
-            {batch.quote && <Badge tone="cobalt">Đơn {batch.quote.requestCode}</Badge>}
+            {batch.quote && (
+              <Link href={`/dashboard/artisan/quotes/${batch.quote.requestCode}`} className="hover:opacity-85">
+                <Badge tone="cobalt">Đơn {batch.quote.requestCode} ↗</Badge>
+              </Link>
+            )}
           </div>
           <h1 className="mt-2">{batch.batchTitle}</h1>
           <p className="text-sm text-tro">{formatNumber(batch.quantityProduced)} sản phẩm · {formatNumber(batch.scanCount)} lượt quét QR</p>
         </div>
+
+        {/* Tiến độ 6 công đoạn chuẩn: chạm để chọn nhanh công đoạn tiếp theo */}
+        <Card className="p-4">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <p className="text-sm font-semibold">Tiến độ 6 công đoạn chuẩn</p>
+            <span className="font-mono text-xs text-datnung">
+              {STAGE_TEMPLATES.filter((t) => doneKeys.has(t.key)).length}/{STAGE_TEMPLATES.length}
+            </span>
+          </div>
+          <ol className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {STAGE_TEMPLATES.map((t, idx) => {
+              const done = doneKeys.has(t.key);
+              const required = REQUIRED_STAGE_KEYS.includes(t.key);
+              const selected = !locked && form.key === t.key;
+              return (
+                <li key={t.key}>
+                  <button
+                    type="button"
+                    disabled={locked}
+                    onClick={() => applyTemplate(t.key)}
+                    className={cn(
+                      "flex min-h-12 w-full items-center gap-2 rounded-[var(--radius-tile)] border px-3 py-2 text-left text-xs transition-colors",
+                      done
+                        ? "border-ngoc/40 bg-ngoc-nhat/60 text-ngoc"
+                        : selected
+                          ? "border-datnung bg-datnung-nhat/60 text-datnung-dam"
+                          : "border-vua bg-nga/50 text-tro hover:border-datnung/40 hover:text-muc",
+                      locked && "cursor-default opacity-90",
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-bold",
+                        done ? "bg-ngoc text-giay" : selected ? "bg-datnung text-on" : "bg-nga-sau text-tro",
+                      )}
+                    >
+                      {done ? <Check className="size-3" aria-hidden /> : idx + 1}
+                    </span>
+                    <span className="min-w-0 flex-1 leading-tight">
+                      <span className="block truncate font-semibold">{t.title}</span>
+                      {required && !done && <span className="text-[10px] text-datnung">Bắt buộc trước khi khóa</span>}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </Card>
 
         <section>
           <h3 className="mb-4 text-2xl">Nhật ký ({batch.stages.length} mốc)</h3>
@@ -129,7 +193,10 @@ export function BatchManager({ batch }: { batch: BatchView }) {
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
                         <p className="text-[13px] tabular text-tro">{formatDate(s.occurredAt, true)}{s.temperatureC ? ` · ${formatNumber(s.temperatureC)}°C` : ""}</p>
-                        <p className="text-lg font-semibold">{s.title}</p>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className="text-lg font-semibold">{s.title}</p>
+                          {s.isAddendum && <Badge tone="gold">Ghi chú bổ sung</Badge>}
+                        </div>
                       </div>
                       {!locked && (
                         <button onClick={() => removeStage(s.id)} className="text-tro hover:text-datnung" aria-label={`Xóa mốc ${s.title}`}><Trash2 className="size-4" /></button>
@@ -205,6 +272,28 @@ export function BatchManager({ batch }: { batch: BatchView }) {
             <Button className="mt-3 w-full" variant="celadon" disabled={missing.length > 0} onClick={() => setConfirmComplete(true)}><Lock className="size-4" /> Hoàn tất & khóa nhật ký</Button>
           </Card>
         )}
+        <Card className="p-5">
+          <div className="flex items-center justify-between gap-2">
+            <p className="font-medium">Sản phẩm dùng chung QR</p>
+            <Badge tone="ash">{batch.products.length}</Badge>
+          </div>
+          <p className="mt-1 text-xs text-tro">Các sản phẩm gắn vào lô đều dùng chung mã QR <span className="font-mono">{batch.batchCode}</span>.</p>
+          {batch.products.length > 0 && (
+            <ul className="mt-3 space-y-2 border-t border-vua pt-3 text-sm">
+              {batch.products.map((p) => (
+                <li key={p.id}>
+                  <Link href={`/dashboard/artisan/products/${p.id}`} className="flex items-center justify-between gap-2 hover:text-datnung">
+                    <span className="truncate font-medium">{p.name}</span>
+                    <Badge tone={p.isPublished ? "celadon" : "ash"}>{p.isPublished ? "Công khai" : "Nháp"}</Badge>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+          <ButtonLink href={`/dashboard/artisan/products/new?batch=${batch.id}`} variant="outline" size="sm" className="mt-3 w-full">
+            <Plus className="size-4" /> Thêm sản phẩm gắn lô này
+          </ButtonLink>
+        </Card>
       </aside>
 
       <ConfirmDialog open={confirmComplete} onClose={() => setConfirmComplete(false)} onConfirm={complete} loading={completing} title="Khóa nhật ký lô?" confirmLabel="Hoàn tất & khóa">

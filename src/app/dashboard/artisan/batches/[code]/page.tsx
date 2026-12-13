@@ -11,7 +11,11 @@ export default async function BatchDetailPage({ params }: { params: Promise<{ co
   const user = await pageRequireRole(`/dashboard/artisan/batches/${code}`, "ARTISAN");
   const batch = await prisma.productBatch.findUnique({
     where: { batchCode: code },
-    include: { quoteRequest: { select: { requestCode: true, organizationName: true } }, artisan: { select: { workshopName: true } } },
+    include: {
+      quoteRequest: { select: { requestCode: true, organizationName: true } },
+      artisan: { select: { workshopName: true } },
+      products: { select: { id: true, name: true, isPublished: true }, orderBy: { createdAt: "desc" } },
+    },
   });
   // Lô của xưởng khác: trả 404 thay vì lộ sự tồn tại (chống IDOR)
   if (!batch || batch.artisanId !== user.artisanId) notFound();
@@ -21,6 +25,7 @@ export default async function BatchDetailPage({ params }: { params: Promise<{ co
       // Gắn lại component khi số mốc thay đổi để biểu mẫu tự gợi ý công đoạn kế tiếp
       key={`${asStages(batch.productionStages).length}-${batch.status}`}
       batch={{
+        id: batch.id,
         batchCode: batch.batchCode,
         batchTitle: batch.batchTitle,
         status: batch.status,
@@ -30,6 +35,7 @@ export default async function BatchDetailPage({ params }: { params: Promise<{ co
         qrCodeDataUrl: batch.qrCodeDataUrl,
         workshopName: batch.artisan.workshopName,
         quote: batch.quoteRequest,
+        products: batch.products,
         stages: asStages(batch.productionStages),
       }}
     />

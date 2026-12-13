@@ -119,11 +119,40 @@ async function main() {
   }
 
   console.log("\nNghệ nhân và Ban quản lý");
-  for (const [persona, path] of [["artisan", "/dashboard/artisan"], ["admin", "/dashboard/admin"]]) {
-    const cookie = await dangNhapDemo(persona);
-    if (!cookie) continue;
-    const { status } = await lay(path, cookie);
-    ghi(status === 200, `GET ${path}`, status === 200 ? "" : `HTTP ${status}`);
+  const ngheNhan = await dangNhapDemo("artisan");
+  if (ngheNhan) {
+    const artisanPages = [
+      "/dashboard/artisan",
+      "/dashboard/artisan/batches",
+      "/dashboard/artisan/batches/new",
+      "/dashboard/artisan/products",
+      "/dashboard/artisan/products/new",
+      "/dashboard/artisan/quotes",
+      "/dashboard/artisan/bookings",
+      "/dashboard/artisan/reviews",
+      "/dashboard/artisan/stats",
+      "/dashboard/artisan/profile",
+      "/dashboard/artisan/account",
+      "/dashboard/artisan/notifications",
+    ];
+    for (const path of artisanPages) {
+      const { status } = await lay(path, ngheNhan);
+      ghi(status === 200, `GET ${path}`, status === 200 ? "" : `HTTP ${status}`);
+    }
+    for (const apiPath of ["/api/me/batches", "/api/me/products", "/api/me/workshop"]) {
+      const { status } = await lay(apiPath, ngheNhan);
+      ghi(status === 200, `GET ${apiPath}`, status === 200 ? "" : `HTTP ${status}`);
+    }
+    const adminPage = await lay("/dashboard/admin", ngheNhan);
+    ghi(adminPage.status === 307 && adminPage.location.includes("/forbidden"), "RBAC: Nghệ nhân vào /dashboard/admin bị chặn", `HTTP ${adminPage.status} → ${adminPage.location}`);
+    const adminApi = await lay("/api/admin/stats", ngheNhan);
+    ghi(adminApi.status === 403, "RBAC: Nghệ nhân gọi /api/admin/stats nhận 403", `HTTP ${adminApi.status}`);
+  }
+
+  const admin = await dangNhapDemo("admin");
+  if (admin) {
+    const { status } = await lay("/dashboard/admin", admin);
+    ghi(status === 200, "GET /dashboard/admin", status === 200 ? "" : `HTTP ${status}`);
   }
 
   console.log(`\n${dat} mục đạt, ${loi.length} mục lỗi.`);

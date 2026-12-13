@@ -10,6 +10,7 @@ export const batchCreateSchema = z.object({
   kilnType: z.string().trim().min(3).max(120),
   peakTempC: z.coerce.number().int().min(600).max(1400),
   firingDurationHr: z.coerce.number().int().min(1).max(120),
+  quoteRequestId: z.string().min(1).nullable().optional(),
 });
 export type BatchCreateInput = z.infer<typeof batchCreateSchema>;
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AlertTriangle, Lock } from "lucide-react";
 import { api, ApiError, zodFieldErrors } from "@/lib/api-client";
 import { bidSchema } from "@/lib/validators/quote";
 import { formatDate, formatNumber, formatVnd } from "@/lib/format";
@@ -29,6 +30,7 @@ export function BidForm({ quote, bid, onSaved }: { quote: QuoteView; bid?: Quote
     proposalNote: bid?.proposalNote ?? "",
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [conflict, setConflict] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   const total = typeof form.offeredPricePerUnit === "number" && typeof form.committedQuantity === "number" ? form.offeredPricePerUnit * form.committedQuantity : 0;
@@ -40,6 +42,7 @@ export function BidForm({ quote, bid, onSaved }: { quote: QuoteView; bid?: Quote
     if (!parsed.success) return setErrors(zodFieldErrors(parsed.error.issues));
     if (parsed.data.committedQuantity > quote.quantity) return setErrors({ committedQuantity: `Tối đa ${formatNumber(quote.quantity)} sản phẩm.` });
     setErrors({});
+    setConflict(null);
     setLoading(true);
     try {
       if (bid && bid.status === "PENDING") {
@@ -54,8 +57,14 @@ export function BidForm({ quote, bid, onSaved }: { quote: QuoteView; bid?: Quote
     } catch (err) {
       if (err instanceof ApiError) {
         setErrors(err.fieldErrors);
-        toast({ kind: "error", title: err.status === 409 ? "Không lưu được (409)" : "Không lưu được", description: err.message });
-        if (err.status === 409) await onSaved();
+        if (err.status === 409) {
+          setConflict(err.message);
+          setEditing(false);
+          toast({ kind: "error", title: "Xung đột dữ liệu (409)", description: err.message });
+          await onSaved();
+        } else {
+          toast({ kind: "error", title: "Không lưu được", description: err.message });
+        }
       }
     } finally {
       setLoading(false);
@@ -64,31 +73,60 @@ export function BidForm({ quote, bid, onSaved }: { quote: QuoteView; bid?: Quote
 
   async function withdraw() {
     if (!bid) return;
+    setConflict(null);
     setLoading(true);
     try {
       await api(`/api/bids/${bid.id}`, { method: "DELETE", body: { version: bid.version } });
       toast({ kind: "success", title: "Đã rút chào giá" });
       await onSaved();
     } catch (err) {
-      toast({ kind: "error", title: err instanceof ApiError ? err.message : "Có lỗi" });
+      if (err instanceof ApiError && err.status === 409) {
+        setConflict(err.message);
+        setEditing(false);
+        toast({ kind: "error", title: "Xung đột dữ liệu (409)", description: err.message });
+        await onSaved();
+      } else {
+        toast({ kind: "error", title: err instanceof ApiError ? err.message : "Có lỗi" });
+      }
     } finally {
       setLoading(false);
     }
   }
 
+  const conflictAlert = conflict && (
+    <div role="alert" className="mb-4 flex gap-3 rounded-[var(--radius-tile)] border border-datnung/50 bg-datnung-nhat p-3.5 text-sm">
+      <AlertTriangle className="mt-0.5 size-4 shrink-0 text-datnung" aria-hidden />
+      <div>
+        <p className="font-semibold text-datnung">409 Conflict – chào giá đã bị khóa hoặc thay đổi</p>
+        <p className="mt-0.5 text-muc/80">{conflict}</p>
+      </div>
+    </div>
+  );
+
   if (bid && !editing) {
     return (
       <Card className="p-5">
+        {conflictAlert}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Badge tone={bid.status === "ACCEPTED" ? "celadon" : bid.status === "PENDING" ? "gold" : "ash"}>{STATUS_LABEL[bid.status]}</Badge>
           <span className="font-mono text-xs text-tro">bid v{bid.version}</span>
         </div>
-        <dl className="mt-4 grid grid-cols-3 gap-3 text-sm">
+        <dl className="mt-4 grid grid-cols-1 gap-3 text-sm sm:grid-cols-3">
           <div><dt className="text-tro">Đơn giá</dt><dd className="font-mono">{formatVnd(bid.offeredPricePerUnit)}</dd></div>
           <div><dt className="text-tro">{bid.status === "ACCEPTED" ? "Được phân bổ" : "Nhận làm"}</dt><dd className="font-mono">{formatNumber(bid.allocatedQuantity ?? bid.committedQuantity)}</dd></div>
           <div><dt className="text-tro">Số ngày</dt><dd className="font-mono">{bid.estimatedDays}</dd></div>
         </dl>
         <p className="mt-3 text-sm text-tro">{bid.proposalNote}</p>
+        {!editable && (
+          <p className="mt-3 flex items-center gap-1.5 text-xs text-tro">
+            <Lock className="size-3.5 shrink-0" aria-hidden />
+            {bid.status === "ACCEPTED"
+              ? "Chào giá đã trúng thầu và được khóa theo phân bổ của khách."
+              : bid.status === "REJECTED"
+                ? "Khách hàng đã chốt đơn với xưởng khác nên chào giá này đã đóng."
+                : "Yêu cầu báo giá đã đóng, không thể chỉnh sửa chào giá."}
+          </p>
+        )}
         {editable && bid.status === "PENDING" && (
           <div className="mt-4 flex gap-2">
             <Button size="sm" variant="outline" onClick={() => setEditing(true)}>Sửa chào giá</Button>
@@ -99,10 +137,11 @@ export function BidForm({ quote, bid, onSaved }: { quote: QuoteView; bid?: Quote
     );
   }
 
-  if (!editable) return <Card className="p-5 text-sm text-tro">Yêu cầu này đã đóng nhận chào giá.</Card>;
+  if (!editable) return <Card className="p-5 text-sm text-tro">{conflictAlert}Yêu cầu này đã đóng nhận chào giá.</Card>;
 
   return (
     <Card className="space-y-4 p-5">
+      {conflictAlert}
       <div className="grid gap-4 sm:grid-cols-3">
         <Field label="Đơn giá" htmlFor="price" error={errors.offeredPricePerUnit} required hint={`Ngân sách khách: ${formatVnd(quote.targetBudgetPerUnit)}`}>
           <MoneyInput id="price" value={form.offeredPricePerUnit} onChange={(v) => setForm({ ...form, offeredPricePerUnit: v })} invalid={!!errors.offeredPricePerUnit} />
