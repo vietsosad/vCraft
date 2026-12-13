@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import { Plus, RotateCcw, Search, X } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Eye, EyeOff, Plus, RotateCcw, Search, X } from "lucide-react";
 import type { GlazeType } from "@prisma/client";
 import type { MediaImage } from "@/lib/types";
+import { api, ApiError } from "@/lib/api-client";
 import { CATEGORIES, GLAZES, GLAZE_KEYS, categoryLabel } from "@/lib/constants";
 import { formatVnd } from "@/lib/format";
 import { cn } from "@/lib/cn";
@@ -12,6 +13,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { Badge, Card, EmptyState } from "@/components/ui/primitives";
 import { Input, Select } from "@/components/ui/form";
 import { VImage } from "@/components/ui/vimage";
+import { useToast } from "@/components/ui/toast";
 
 export type ArtisanProductItem = {
   id: string;
@@ -40,22 +42,30 @@ function foldVi(value: string) {
 }
 
 /**
- * Danh sách sản phẩm của xưởng với tìm kiếm không dấu, lọc theo trạng thái / dòng men / phân loại và sắp xếp.
+ * Danh sách sản phẩm của xưởng với tìm kiếm không dấu, lọc theo trạng thái / dòng men / phân loại,
+ * sắp xếp và bật/tắt nhanh trạng thái công khai qua fetch không tải lại trang.
  */
-export function ProductsExplorer({ products }: { products: ArtisanProductItem[] }) {
+export function ProductsExplorer({ products, verified = true }: { products: ArtisanProductItem[]; verified?: boolean }) {
+  const toast = useToast();
+  const [items, setItems] = useState(products);
+  const [busyId, setBusyId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<StatusFilter>("ALL");
   const [glaze, setGlaze] = useState<"" | GlazeType>("");
   const [category, setCategory] = useState("");
   const [sort, setSort] = useState<SortBy>("newest");
 
-  const publishedCount = useMemo(() => products.filter((p) => p.isPublished).length, [products]);
-  const draftCount = products.length - publishedCount;
+  useEffect(() => {
+    setItems(products);
+  }, [products]);
+
+  const publishedCount = useMemo(() => items.filter((p) => p.isPublished).length, [items]);
+  const draftCount = items.length - publishedCount;
   const hasFilters = Boolean(query.trim() || status !== "ALL" || glaze || category || sort !== "newest");
 
   const filtered = useMemo(() => {
     const q = foldVi(query);
-    const list = products.filter((p) => {
+    const list = items.filter((p) => {
       if (status === "PUBLISHED" && !p.isPublished) return false;
       if (status === "DRAFT" && p.isPublished) return false;
       if (glaze && p.glazeType !== glaze) return false;
@@ -73,7 +83,26 @@ export function ProductsExplorer({ products }: { products: ArtisanProductItem[] 
     else if (sort === "name-asc") sorted.sort((a, b) => a.name.localeCompare(b.name, "vi"));
     else sorted.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
     return sorted;
-  }, [products, query, status, glaze, category, sort]);
+  }, [items, query, status, glaze, category, sort]);
+
+  async function togglePublish(p: ArtisanProductItem) {
+    if (!verified && !p.isPublished) {
+      toast({ kind: "info", title: "Xưởng đang chờ BQL duyệt", description: "Sản phẩm chỉ hiển thị công khai sau khi hồ sơ xưởng được duyệt." });
+      return;
+    }
+    const next = !p.isPublished;
+    setBusyId(p.id);
+    setItems((prev) => prev.map((x) => (x.id === p.id ? { ...x, isPublished: next } : x)));
+    try {
+      await api(`/api/me/products/${p.id}/publish`, { method: "PATCH", body: { isPublished: next } });
+      toast({ kind: "success", title: next ? "Đã công khai sản phẩm" : "Đã chuyển về bản nháp", description: p.name });
+    } catch (err) {
+      setItems((prev) => prev.map((x) => (x.id === p.id ? { ...x, isPublished: !next } : x)));
+      toast({ kind: "error", title: err instanceof ApiError ? err.message : "Không cập nhật được trạng thái" });
+    } finally {
+      setBusyId(null);
+    }
+  }
 
   function resetFilters() {
     setQuery("");
@@ -83,7 +112,7 @@ export function ProductsExplorer({ products }: { products: ArtisanProductItem[] 
     setSort("newest");
   }
 
-  if (products.length === 0) {
+  if (items.length === 0) {
     return (
       <EmptyState
         title="Phòng trưng bày đang trống"
@@ -98,7 +127,7 @@ export function ProductsExplorer({ products }: { products: ArtisanProductItem[] 
   }
 
   const statusTabs: Array<{ key: StatusFilter; label: string }> = [
-    { key: "ALL", label: `Tất cả (${products.length})` },
+    { key: "ALL", label: `Tất cả (${items.length})` },
     { key: "PUBLISHED", label: `Công khai (${publishedCount})` },
     { key: "DRAFT", label: `Nháp (${draftCount})` },
   ];
@@ -127,7 +156,7 @@ export function ProductsExplorer({ products }: { products: ArtisanProductItem[] 
           ))}
         </div>
         <p className="text-sm text-tro">
-          Đang hiện <strong className="text-muc">{filtered.length}</strong> / {products.length} tác phẩm
+          Đang hiện <strong className="text-muc">{filtered.length}</strong> / {items.length} tác phẩm
         </p>
       </div>
 
@@ -204,11 +233,8 @@ export function ProductsExplorer({ products }: { products: ArtisanProductItem[] 
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((p) => (
-            <li key={p.id}>
-              <Link
-                href={`/dashboard/artisan/products/${p.id}`}
-                className="tile glaze flex h-full gap-3 bg-su p-3.5 transition-colors hover:border-datnung/50"
-              >
+            <li key={p.id} className="tile glaze flex h-full flex-col justify-between gap-3 bg-su p-3.5 transition-colors hover:border-datnung/50">
+              <Link href={`/dashboard/artisan/products/${p.id}`} className="flex gap-3">
                 <VImage image={p.images[0]} ratio="1/1" sizes="88px" className="w-[88px] shrink-0 rounded" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-serif text-lg font-semibold leading-tight">{p.name}</p>
@@ -223,6 +249,26 @@ export function ProductsExplorer({ products }: { products: ArtisanProductItem[] 
                   </div>
                 </div>
               </Link>
+              <div className="flex items-center justify-between border-t border-vua pt-2.5 text-xs">
+                <button
+                  type="button"
+                  disabled={busyId === p.id}
+                  onClick={() => void togglePublish(p)}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-[4px] border px-2.5 py-1 font-medium transition-colors",
+                    p.isPublished
+                      ? "border-vua text-tro hover:border-datnung/40 hover:text-muc"
+                      : verified
+                        ? "border-ngoc/40 bg-ngoc-nhat/60 text-ngoc hover:bg-ngoc-nhat"
+                        : "cursor-not-allowed border-vua text-tro/60",
+                  )}
+                >
+                  {p.isPublished ? <><EyeOff className="size-3.5" aria-hidden /> Chuyển nháp</> : <><Eye className="size-3.5" aria-hidden /> Công khai ngay</>}
+                </button>
+                <Link href={`/dashboard/artisan/products/${p.id}`} className="font-semibold text-datnung hover:underline">
+                  Chỉnh sửa →
+                </Link>
+              </div>
             </li>
           ))}
         </ul>

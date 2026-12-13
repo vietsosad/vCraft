@@ -1,7 +1,7 @@
 import "server-only";
 import type { GlazeType } from "@prisma/client";
 import { prisma } from "@/lib/db";
-import { BadRequestError, NotFoundError } from "@/lib/errors";
+import { BadRequestError, ForbiddenError, NotFoundError } from "@/lib/errors";
 import { slugify, toSearchText, cleanText } from "@/lib/text";
 import { GLAZES, categoryLabel } from "@/lib/constants";
 import type { ProductInput } from "@/lib/validators/catalog";
@@ -66,6 +66,14 @@ export async function updateProduct(user: SessionUser & { artisanId: string }, i
   const workshop = await prisma.artisanProfile.findUniqueOrThrow({ where: { id: user.artisanId }, select: { workshopName: true } });
   const slug = existing.name === input.name ? existing.slug : await uniqueProductSlug(input.name, id);
   return prisma.product.update({ where: { id }, data: { ...toData(user, input, workshop.workshopName), slug } });
+}
+
+export async function setProductPublished(user: SessionUser & { artisanId: string }, id: string, isPublished: boolean) {
+  await getOwnProduct(user.artisanId, id);
+  if (isPublished && !user.artisanVerified) {
+    throw new ForbiddenError("Hồ sơ xưởng đang chờ Ban quản lý duyệt, chưa thể công khai sản phẩm.");
+  }
+  return prisma.product.update({ where: { id }, data: { isPublished }, select: { id: true, isPublished: true } });
 }
 
 export async function deleteProduct(artisanId: string, id: string) {

@@ -38,7 +38,7 @@ export default async function ArtisanProductsPage() {
         }
         className="mb-0"
       />
-      <ProductsExplorer products={products} />
+      <ProductsExplorer products={products} verified={user.artisanVerified} />
     </div>
   );
 }
